@@ -135,6 +135,20 @@ test('every verified office and official is listed on /offices/ and /fil/offices
   }
 });
 
+test('every verified profile fact is on /about/ and /fil/about/; unverified ones are not', async ({
+  page,
+}) => {
+  const facts = readList<{ status: string; id: string; value: string | null }>('profile');
+  for (const path of ['/about/', '/fil/about/']) {
+    await page.goto(path);
+    for (const fact of facts) {
+      if (isVerified(fact)) await expect(page.locator('#profile'), path).toContainText(fact.value!);
+    }
+    const shown = await page.locator('#profile dd').count();
+    expect(shown, path).toBe(facts.filter(isVerified).length);
+  }
+});
+
 test('unverified officials are not shown on /offices/ or /fil/offices/', async ({ page }) => {
   const unverified = readList<{ status: string; name: string }>('officials').filter(
     (o) => !isVerified(o),

@@ -8,7 +8,8 @@ import SourceNote from '../SourceNote.astro';
 import NotStated from '../guide/NotStated.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { census, charter, formatNumber } from '../../lib/site-facts';
-import { listBarangays } from '../../lib/data';
+import { listBarangays, listProfile } from '../../lib/data';
+import { sourceHref } from '../../lib/guide';
 
 interface Props {
   lang: Lang;
@@ -16,7 +17,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const dataLang = lang === 'en' ? undefined : 'en';
-const barangays = await listBarangays();
+const [barangays, profile] = await Promise.all([listBarangays(), listProfile()]);
 // One source note per distinct source; the verified barangays share one PSA table.
 const sources = [...new Map(barangays.map((b) => [b.source, b])).values()];
 // One census year for every row goes in the column head instead of 33 repeats.
@@ -77,6 +78,32 @@ const stats = [
           </div>
         ))}
       </div>
+      {profile.length > 0 && (
+        <dl
+          id="profile"
+          class="mt-8 grid gap-x-10 border-t border-edge min-[40rem]:grid-cols-2 min-[72rem]:grid-cols-4"
+        >
+          {profile.map((fact) => (
+            <div class="border-b border-edge py-4">
+              <dt class="text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase">
+                {t(lang, `about.profile.${fact.id}`)}
+              </dt>
+              <dd class="mt-1">
+                <span class="block text-[1.15rem] font-bold tabular-nums" lang={dataLang}>
+                  {fact.value}
+                </span>
+                <a
+                  href={sourceHref(fact.source!, fact.source_pages)}
+                  rel="external"
+                  class="mt-1 inline-block text-[0.8125rem] text-accent underline"
+                >
+                  {t(lang, 'source.label')}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   </section>
 

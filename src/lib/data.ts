@@ -3,6 +3,7 @@ import { isPublishable, isPublished } from './publishing';
 import type { BarangayData } from './schemas/barangay';
 import type { OfficeData } from './schemas/office';
 import { positions, type OfficialData } from './schemas/official';
+import { profileFacts, type ProfileData } from './schemas/profile';
 import { resourceGroups, type ResourceData } from './schemas/resource';
 import type { ServiceData } from './schemas/service';
 import type { TourismSpotData } from './schemas/tourism';
@@ -13,6 +14,7 @@ export type Office = OfficeData;
 export type Official = OfficialData;
 export type Barangay = BarangayData;
 export type Resource = ResourceData;
+export type ProfileFact = ProfileData & { value: string };
 
 function checkIds(entries: { id: string; data: { id: string } }[], dir: string): void {
   for (const entry of entries) {
@@ -115,4 +117,12 @@ export async function listResources(): Promise<Resource[]> {
         resourceGroups.indexOf(a.group) - resourceGroups.indexOf(b.group) ||
         a.label.en.localeCompare(b.label.en),
     );
+}
+
+/** Verified profile facts with a value, in `profileFacts` order (#98). */
+export async function listProfile(): Promise<ProfileFact[]> {
+  return (await getCollection('profile'))
+    .map((entry) => entry.data)
+    .filter((fact): fact is ProfileFact => isPublished(fact) && fact.value !== null)
+    .sort((a, b) => profileFacts.indexOf(a.id) - profileFacts.indexOf(b.id));
 }

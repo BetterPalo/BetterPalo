@@ -4,6 +4,7 @@ import type { z } from 'astro/zod';
 import { barangaySchema } from './lib/schemas/barangay';
 import { officeSchema } from './lib/schemas/office';
 import { officialSchema } from './lib/schemas/official';
+import { profileSchema } from './lib/schemas/profile';
 import { resourceSchema } from './lib/schemas/resource';
 import { serviceSchema } from './lib/schemas/service';
 import { tourismSpotSchema } from './lib/schemas/tourism';
@@ -52,6 +53,7 @@ export const collections = {
   officials: list('officials', officialSchema),
   barangays: list('barangays', barangaySchema),
   resources: list('resources', resourceSchema),
+  profile: list('profile', profileSchema),
   sampleOffices: sampleList('offices', officeSchema),
   sampleOfficials: sampleList('officials', officialSchema),
   sampleBarangays: sampleList('barangays', barangaySchema),

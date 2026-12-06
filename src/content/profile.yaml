@@ -1,0 +1,63 @@
+# Municipal profile for the About page (#98). Official sources only: the PSA
+# (PSGC and census tables), DOF-BLGF, DILG, or the LGU. `value` is the source's
+# own wording. Checked on 2026-12-06 via web search, with the lead's
+# standing approval to verify non-guide data that way.
+- id: region
+  value: 'Eastern Visayas (Region VIII)'
+  source: 'https://psa.gov.ph/classification/psgc/provinces/0800000000'
+  source_level: 2
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: 'PSA PSGC region page. psa.gov.ph returns a bot challenge to scripts; the region name was read from the page title in search results.'
+
+- id: province
+  value: 'Leyte'
+  source: 'https://psa.gov.ph/classification/psgc/citimuni/0803700000'
+  source_level: 2
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: 'PSA PSGC listing of the cities and municipalities of Leyte (0803700000), which includes Palo.'
+
+- id: land-area
+  value: '221.27 km²'
+  source: 'https://psa.gov.ph/system/files/phcd/2022-12/2010-2015-2020%2520Population%2520Density_Table%2520A_Using%25202013%2520Land%2520Areas_12%2520July%25202021.pdf'
+  source_level: 2
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: 'PSA population density table, Table A, using the 2013 land areas (PDF dated 12 July 2021). Wikipedia gives 80.19 km² as land area; it is not an official source, and the PSA figure is the one published here.'
+
+- id: income-class
+  value: null
+  source: 'https://psa.gov.ph/classification/psgc/barangays/0803739000'
+  source_level: 2
+  retrieved: 2026-12-06
+  verified_by: null
+  last_verified: null
+  status: needs_confirmation
+  notes: 'Official sources disagree: the PSA PSGC page reads 1st class, while BLGF MC 020-2024 Annex A (DOF DO 074-2024 under RA 11964) seemed to read 3rd in a garbled extraction. Read Annex A by hand before publishing.'
+
+- id: district
+  value: null
+  source: null
+  source_level: null
+  retrieved: 2026-12-06
+  verified_by: null
+  last_verified: null
+  status: needs_confirmation
+  notes: 'No current official House or COMELEC source found. Secondary sources place Palo in the 1st District of Leyte.'
+
+- id: psgc
+  value: '0803739000'
+  source: 'https://psa.gov.ph/classification/psgc/barangays/0803739000'
+  source_level: 2
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: 'PSA PSGC page for the Municipality of Palo; it also gives the correspondence code 083739000.'
