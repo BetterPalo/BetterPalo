@@ -3,7 +3,7 @@ title: Next guide batch
 ---
 
 The shortlist for the second batch of service guides (#96), picked from the
-[Charter inventory](citizens-charter-2026-inventory.md). Twelve guides are
+[Charter inventory](/research/citizens-charter-2026-inventory). Twelve guides are
 published. This list says which ten to transcribe next and in what order.
 
 Nothing here is a guide yet. Each one is transcribed as `needs_confirmation`

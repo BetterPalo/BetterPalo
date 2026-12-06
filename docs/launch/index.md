@@ -8,11 +8,11 @@ boxes, not when the kit is written.
 
 | Kit | Issue | Who |
 | --- | --- | --- |
-| [Readiness tracker](readiness.md) | #57 | `@Zyxavy` |
-| [Domain switch](domain-switch.md) | #12 | `@Zyxavy`, infrastructure members |
-| [Real-phone test](phone-test.md) | #60 | Anyone with a mid-range Android phone |
-| [Usability test script](usability-test.md) | #58 | Two team members per session |
-| [Filipino review list](filipino-review.md) | #59 | A fluent Filipino reader |
-| [Announcement draft](announcement.md) | #61 | `@Zyxavy` |
-| [Tourism photo brief](tourism-photos.md) | #64 | Anyone, with `@Zyxavy` for permissions |
-| [BPLS online test](bpls-test.md) | #85 | Someone with a real business |
+| [Readiness tracker](/launch/readiness) | #57 | `@Zyxavy` |
+| [Domain switch](/launch/domain-switch) | #12 | `@Zyxavy`, infrastructure members |
+| [Real-phone test](/launch/phone-test) | #60 | Anyone with a mid-range Android phone |
+| [Usability test script](/launch/usability-test) | #58 | Two team members per session |
+| [Filipino review list](/launch/filipino-review) | #59 | A fluent Filipino reader |
+| [Announcement draft](/launch/announcement) | #61 | `@Zyxavy` |
+| [Tourism photo brief](/launch/tourism-photos) | #64 | Anyone, with `@Zyxavy` for permissions |
+| [BPLS online test](/launch/bpls-test) | #85 | Someone with a real business |

@@ -232,7 +232,8 @@ ADR 0010 under "Future direction".
   uploaded, so it cannot deploy.
 - After a deploy, `pnpm smoke` checks the live site, its security headers, the
   stylesheet, `robots.txt`, the sitemap, and the custom 404.
-- Security and cache headers come from `public/_headers`.
+- Security and cache headers come from `public/_headers`. Missing pages are
+  served by `404.html` through `not_found_handling` in `wrangler.jsonc`.
 
 ### Who gets told, and where
 
@@ -245,5 +246,3 @@ ADR 0010 under "Future direction".
 Anyone can watch the `incident` label to get every one of these. Cloudflare
 Web Analytics (cookieless) is the traffic view; see `docs/maintainers.md` for
 how to turn it on.
- Missing pages are
-  served by `404.html` through `not_found_handling` in `wrangler.jsonc`.
