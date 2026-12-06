@@ -172,7 +172,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
   </section>
 
   <section
-    class="border-t border-edge bg-canvas-alt py-section"
+    class="inv-flag border-t border-edge py-section"
     aria-labelledby="offices-officials-title"
   >
     <div class="wrap">
@@ -180,6 +180,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
         id="offices-officials-title"
         title={t(lang, 'offices.officialsA')}
         highlight={t(lang, 'offices.officialsB')}
+        highlightClass="text-paper"
         sub={t(lang, 'offices.officialsBody')}
       />
       {officials.length === 0 ? (
@@ -200,7 +201,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
                   ]}
                 >
                   {group.map((official) => (
-                    <li class="bg-surface p-5">
+                    <li class="bg-paper p-5 text-ink [--accent:var(--color-flag)] [--fg-soft:var(--color-muted)]">
                       <span class="block text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase">
                         {t(lang, `offices.position.${official.position}`)}
                       </span>
