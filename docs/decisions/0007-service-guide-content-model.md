@@ -49,6 +49,8 @@ fields.
 | `complaint_procedure` | string or null | As stated in the source |
 | `effective_date` | date or null | Only when it differs from `edition`, for example after an ordinance changes a fee |
 | `notes` | string or null | Limits of the source, such as "official source could not be accessed" |
+| `updated` | date or null | When a published fact last changed. See "Revision: update date" |
+| `update_note` | string or null | One line on what changed in that update |
 | `source_pages` | string or null | PDF page numbers of this service in `source`, for example `"225–227"`. Optional; see "Revision: source pages" |
 
 Rules:
@@ -134,6 +136,24 @@ them back out of a URL.
 
 Decided on 2026-11-14 (#33). It is a data-model change, so it needs two
 approvals, from the lead and @STR4T-coder, before it is in force.
+
+## Revision: update date (2026-12-06)
+
+Why: a guide shows when it was last verified, but not when its facts last
+changed. When the next Charter edition changes a fee, a resident should see
+"updated on …" and what changed (#95).
+
+Format: `updated` is a date and `update_note` is one plain line. Both default to
+`null`. Whoever changes a published fact (a fee, a step, a requirement, an
+office) sets `updated` to that day and writes the note. Re-checking a guide
+without changing it only moves `last_verified`. The guide page shows the line
+next to "Last verified" only when `updated` is set.
+
+Rejected alternative: derive the date from git history at build time. Git
+cannot tell a fact change from a verification or formatting commit, and CI's
+shallow clone would give every guide the date of the latest commit.
+
+Decided on 2026-12-06 by the lead (#95).
 
 ## Consequences
 

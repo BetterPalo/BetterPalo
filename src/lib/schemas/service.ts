@@ -78,6 +78,10 @@ export const serviceSchema = z
     complaint_procedure: stated,
     effective_date: date,
     notes: stated,
+    // When the guide's facts last changed (a fee, a step, a requirement), not when
+    // they were re-checked. null until a change after publishing (#95, ADR 0007).
+    updated: date.default(null),
+    update_note: optionalStated,
 
     // Provenance (ADR 0006). Names must not change.
     source: z.url().nullable(),

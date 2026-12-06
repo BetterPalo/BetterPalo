@@ -176,6 +176,20 @@ test('the language switch maps the guide page EN to FIL and back', async ({ page
   expect(new URL(page.url()).pathname).toBe(EN);
 });
 
+test('a guide with an update date says when and what changed', async ({ page }) => {
+  await page.goto(EN);
+  const updated = page.locator('#guide-updated');
+  await expect(updated).toContainText('Details updated');
+  await expect(updated.locator('time')).toHaveAttribute('datetime', '2026-11-20');
+  await expect(updated).toContainText('Fictional fee change');
+});
+
+test('a guide without an update date shows no update line', async ({ page }) => {
+  // Real guides have not changed since publishing, so none sets `updated`.
+  await page.goto('/services/cedula/');
+  await expect(page.locator('#guide-updated')).toHaveCount(0);
+});
+
 test('guide pages override the og tags; other pages use their own title and URL', async ({
   page,
 }) => {

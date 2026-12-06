@@ -66,6 +66,13 @@ const ogDescription = [
           <NotStated lang={lang} />
         )}
       </p>
+      {service.updated && (
+        <p id="guide-updated" class="mt-1 text-sm text-fg-soft">
+          <b>{t(lang, 'guide.updated')}</b>{' '}
+          <time datetime={isoDate(service.updated)}>{formatDate(service.updated, lang)}</time>
+          {service.update_note && <span lang={dataLang}>: {service.update_note}</span>}
+        </p>
+      )}
       <GuideShare lang={lang} pageUrl={pageUrl} />
     </PageHero>
 

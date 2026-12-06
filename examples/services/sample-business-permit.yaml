@@ -66,6 +66,8 @@ application_channels:
 complaint_procedure: Write to the sample complaints desk (fictional).
 effective_date: null
 notes: Fictional sample for template testing.
+updated: 2026-11-20
+update_note: Fictional fee change, to test the update line.
 
 source: https://example.org/sample-citizens-charter.pdf
 source_pages: '12–13'
