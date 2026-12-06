@@ -46,6 +46,7 @@
           "decisions/0014-lgu-configuration-seam",
           "decisions/0016-one-approval-for-every-change",
           "decisions/0017-verification-by-data-risk",
+          "decisions/0018-offline-reading",
           "decisions/0015-wider-scope"
         ]
       }

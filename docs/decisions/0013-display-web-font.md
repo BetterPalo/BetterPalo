@@ -1,6 +1,6 @@
 # 0013: One self-hosted display font for headlines
 
-- Status: Proposed
+- Status: Accepted (2026-12-06)
 - Date: 2026-11-12
 - Supersedes: the "Web fonts: rejected for v1" line and the "system font stack,
   no web fonts" styling choice in [ADR 0010](0010-technology-stack-and-hosting.md).
