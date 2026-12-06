@@ -7,6 +7,19 @@ import { lgu } from '../config/lgu';
 
 export const REPO_URL = lgu.repoUrl;
 export const REPORT_URL = `${REPO_URL}/issues/new?template=data-correction.yml`;
+/**
+ * The data-correction form with the page filled in (#94). GitHub prefills issue
+ * form fields from query params named by field id. Only page facts go in; the
+ * resident still writes the report and chooses what to send.
+ */
+export function reportUrlFor(page: { title: string; url: string; source?: string }): string {
+  const url = new URL(REPORT_URL);
+  url.searchParams.set('title', `[data] ${page.title}`);
+  url.searchParams.set('page', `${page.title}: ${page.url}`);
+  if (page.source) url.searchParams.set('source', page.source);
+  return url.href;
+}
+
 export const BUG_REPORT_URL = `${REPO_URL}/issues/new?template=bug-report.yml`;
 export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const BETTERGOV_URL = 'https://bettergov.ph';

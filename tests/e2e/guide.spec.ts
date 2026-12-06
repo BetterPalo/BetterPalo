@@ -97,6 +97,19 @@ test('the directory links to the cedula guide in both languages', async ({ page 
   await expect(page.locator(`main a[href="${FIL}"]`).first()).toBeVisible();
 });
 
+test('the report links are prefilled with this guide', async ({ page }) => {
+  await page.goto(EN);
+  for (const link of [
+    page.locator('#guide-report'),
+    page.getByRole('complementary').getByRole('link'),
+  ]) {
+    const url = new URL((await link.getAttribute('href'))!);
+    expect(url.searchParams.get('template')).toBe('data-correction.yml');
+    expect(url.searchParams.get('page')).toContain(pageUrl(EN));
+    expect(url.searchParams.get('source')).toMatch(/#page=225$/);
+  }
+});
+
 test('the source link opens the Charter at page 225', async ({ page }) => {
   await page.goto(EN);
   const source = page.locator('#guide-source');

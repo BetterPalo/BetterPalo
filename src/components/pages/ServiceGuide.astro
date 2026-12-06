@@ -11,6 +11,8 @@ import { t, type Lang } from '../../i18n/ui';
 import { formatDate, isoDate } from '../../lib/guide';
 import type { Service } from '../../lib/data';
 import { localizedPath } from '../../lib/routes';
+import { reportUrlFor } from '../../lib/site';
+import { sourceHref } from '../../lib/guide';
 
 interface Props {
   lang: Lang;
@@ -22,6 +24,11 @@ const { lang, service } = Astro.props;
 // The guide content is English on the Filipino page, so it is tagged `en` (D6).
 const dataLang = lang === 'en' ? undefined : 'en';
 const pageUrl = new URL(localizedPath(lang, `/services/${service.id}/`), lgu.siteUrl).href;
+const report = reportUrlFor({
+  title: service.name,
+  url: pageUrl,
+  source: service.source ? sourceHref(service.source, service.source_pages) : undefined,
+});
 const lastVerified = service.last_verified ? formatDate(service.last_verified, lang) : null;
 const ogDescription = [
   service.office ?? service.name,
@@ -37,6 +44,7 @@ const ogDescription = [
   description={service.description}
   width="full"
   og={{ title: service.name, description: ogDescription, url: pageUrl }}
+  report={report}
 >
   <article data-guide>
     <PageHero
@@ -68,6 +76,6 @@ const ogDescription = [
 
     <GuideSheet lang={lang} service={service} />
     <GuideDetails lang={lang} service={service} />
-    <GuideSource lang={lang} service={service} pageUrl={pageUrl} />
+    <GuideSource lang={lang} service={service} pageUrl={pageUrl} report={report} />
   </article>
 </Base>
