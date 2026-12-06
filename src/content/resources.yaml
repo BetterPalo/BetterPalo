@@ -13,7 +13,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Bare IP over HTTP; the LGU has not confirmed this address (#24). palo-leyte.gov.ph did not respond on 2026-11-18. Checked 2026-11-21 with curl: 200.'
+  notes: 'Bare IP over HTTP; the LGU has not confirmed this address (#24). palo-leyte.gov.ph did not respond on 2026-11-18. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: the page loads and calls itself the Municipality of Palo, but no official page names this IP; a DTI CMCI profile names palo.gov.ph instead, which did not resolve.'
 
 - id: citizens-charter
   group: official
@@ -28,7 +28,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: '2nd Edition. Same host as the LGU site. Checked 2026-11-21 with curl: 200.'
+  notes: '2nd Edition. Same host as the LGU site. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: the PDF loads, but no official page names this host or file.'
 
 - id: sangguniang-bayan
   group: official
@@ -43,7 +43,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Not a .gov.ph domain. Its hotlines are placeholders; never use them. Checked 2026-11-21 with curl: 200.'
+  notes: 'Not a .gov.ph domain. Its hotlines are placeholders; never use them. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: the page loads and calls itself the Sangguniang Bayan site, but no official page names palosb.com.'
 
 - id: psa
   group: official
@@ -54,11 +54,11 @@
   source: 'https://psa.gov.ph'
   source_level: 2
   source_pages: null
-  retrieved: 2026-11-18
-  verified_by: null
-  last_verified: null
-  status: needs_confirmation
-  notes: 'Cloudflare challenge (403) to curl and the test browser on 2026-11-18; open it by hand before verifying. Checked 2026-11-21 with curl: 403 (bot challenge; open by hand before verifying).'
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: "Checked 2026-12-06 via web search: psa.gov.ph is the PSA's own domain and its pages are live; it still shows a bot challenge to scripts."
 
 - id: compass
   group: official
@@ -73,7 +73,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'URL supplied by the lead. Checked 2026-11-21 with curl: 200.'
+  notes: 'URL supplied by the lead. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it.'
 
 - id: compass-palo
   group: official
@@ -88,7 +88,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'URL supplied by the lead. Checked 2026-11-21 with curl: 200.'
+  notes: 'URL supplied by the lead. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it, and the snapshot data was not visible.'
 
 - id: psa-certificates
   group: other-agency
@@ -98,14 +98,14 @@
   purpose: { en: 'Order copies online', fil: 'Umorder ng kopya online' }
   agency: 'PSA'
   url: 'https://psahelpline.ph/'
-  source: 'https://psahelpline.ph/'
+  source: 'https://psa.gov.ph/psahelpline'
   source_level: 2
   source_pages: null
-  retrieved: 2026-11-21
-  verified_by: null
-  last_verified: null
-  status: needs_confirmation
-  notes: "Confirm against psa.gov.ph that psahelpline.ph is PSA's own service before verifying. Checked 2026-11-21 with curl: 200."
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: "Checked 2026-12-06 via web search: the PSA's own site lists PSAHelpline as its authorized channel for ordering birth, marriage and death certificates."
 
 - id: national-id
   group: other-agency
@@ -121,7 +121,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: '200 in the test browser on 2026-11-18 (curl got 403). Checked 2026-11-21 with curl: 403 (bot challenge; open by hand before verifying).'
+  notes: '200 in the test browser on 2026-11-18 (curl got 403). Checked 2026-11-21 with curl: 403 (bot challenge; open by hand before verifying). Checked 2026-12-06 via web search: returned 403 and no PSA page linking philsys.gov.ph was confirmed.'
 
 - id: passport
   group: other-agency
@@ -130,14 +130,14 @@
   purpose: { en: 'Passport appointments', fil: 'Appointment para sa pasaporte' }
   agency: 'DFA'
   url: 'https://passport.gov.ph'
-  source: 'https://passport.gov.ph'
+  source: 'https://consular.dfa.gov.ph/passport?id=75'
   source_level: 2
   source_pages: null
-  retrieved: 2026-11-18
-  verified_by: null
-  last_verified: null
-  status: needs_confirmation
-  notes: 'Cloudflare challenge (403) on 2026-11-18; open it by hand before verifying. Checked 2026-11-21 with curl: 403 (bot challenge; open by hand before verifying).'
+  retrieved: 2026-12-06
+  verified_by: Zyxavy
+  last_verified: 2026-12-06
+  status: verified
+  notes: 'Checked 2026-12-06 via web search: the DFA consular site sends applicants to passport.gov.ph for passport appointments; it still shows a bot challenge to scripts.'
 
 - id: lto
   group: other-agency
@@ -157,7 +157,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200, redirects to https://portal.lto.gov.ph/ords/f?p=1200:HOME::::::.'
+  notes: 'Checked 2026-11-21 with curl: 200, redirects to https://portal.lto.gov.ph/ords/f?p=1200:HOME::::::. Checked 2026-12-06 via web search: loads as the LTMS Online Portal, but only third-party guides name it; no LTO page linking it was found.'
 
 - id: philhealth
   group: other-agency
@@ -173,7 +173,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but no independent official page naming the URL was found.'
 
 - id: sss
   group: other-agency
@@ -189,7 +189,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but no independent official page naming the URL was found.'
 
 - id: gsis
   group: other-agency
@@ -206,7 +206,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: returned a request-rejected page and no live page was confirmed.'
 
 - id: pag-ibig
   group: other-agency
@@ -222,7 +222,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: live per search, but only third-party pages link to it.'
 
 - id: nbi-clearance
   group: other-agency
@@ -238,7 +238,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but no independent official page naming the URL was found.'
 
 - id: bir
   group: other-agency
@@ -258,7 +258,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but no independent official page naming the URL was found.'
 
 - id: dswd
   group: other-agency
@@ -278,4 +278,4 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'Checked 2026-11-21 with curl: 200.'
+  notes: 'Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but no independent official page naming the URL was found.'
