@@ -26,6 +26,20 @@
         "pages": ["maintainers", "labels"]
       },
       {
+        "group": "Launch",
+        "pages": [
+          "launch/index",
+          "launch/readiness",
+          "launch/domain-switch",
+          "launch/phone-test",
+          "launch/usability-test",
+          "launch/filipino-review",
+          "launch/announcement",
+          "launch/tourism-photos",
+          "launch/bpls-test"
+        ]
+      },
+      {
         "group": "Research",
         "pages": ["research/citizens-charter-2026-inventory", "research/next-guide-batch"]
       },
