@@ -21,6 +21,8 @@ interface Props {
   og?: { title: string; description: string; url: string };
   /** Prefilled "report a wrong detail" link for this page (guides pass one). */
   report?: string;
+  /** Put this page in the search index. Only guides and offices are searchable (#34). */
+  searchable?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   width = 'prose',
   og,
   report,
+  searchable = false,
 } = Astro.props;
 // Built from the configured site URL, never the request host, so workers.dev and
 // the final domain do not compete in search results (#91).
@@ -84,6 +87,7 @@ const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : undefined;
     <main
       id="main"
       tabindex="-1"
+      data-pagefind-body={searchable ? '' : undefined}
       class:list={[
         'flex-1 outline-none',
         width === 'prose' && 'mx-auto w-full max-w-2xl px-4 py-6',

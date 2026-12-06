@@ -1,0 +1,172 @@
+---
+// Search over service guides and office pages (#34), on Pagefind's JS API so the
+// results use the house list style instead of Pagefind's default UI. The index
+// is built by `pagefind --site dist` and only holds pages marked searchable in
+// Base (guides and offices). Pagefind picks the index from <html lang>, so the
+// Filipino page searches the Filipino pages. Without JavaScript the page says so
+// and links to the directory.
+import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
+import PageHero from '../PageHero.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { localizedPath } from '../../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const servicesHref = localizedPath(lang, '/services/');
+---
+
+<Base title={t(lang, 'search.title')} lang={lang} description={t(lang, 'search.lead')} width="full">
+  <PageHero
+    id="search-title"
+    eyebrow={t(lang, 'search.eyebrow')}
+    title={t(lang, 'search.title')}
+    lead={t(lang, 'search.lead')}
+  />
+
+  <div class="wrap pb-section">
+    <search class="max-w-3xl">
+      <form
+        id="search-form"
+        method="get"
+        class="border border-t-[6px] border-edge border-t-frame bg-surface p-[clamp(1.25rem,3vw,2rem)] shadow-lift"
+      >
+        <label for="search-q" class="mb-3 block font-bold">
+          {t(lang, 'search.label')}
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="search-q"
+            name="q"
+            type="search"
+            autocomplete="off"
+            enterkeyhint="search"
+            placeholder={t(lang, 'home.find.placeholder')}
+            class="min-w-0 flex-1 border border-edge bg-canvas-alt px-4 py-3.5 text-[1.05rem] text-fg focus:border-transparent focus:outline-3 focus:outline-offset-0 focus:outline-accent"
+          />
+          <button
+            type="submit"
+            class="inline-flex min-h-12 shrink-0 items-center gap-2 bg-accent px-5 font-bold text-on-accent hover:brightness-110"
+          >
+            <Icon name="search" class="size-5" />
+            <span class="max-[30rem]:sr-only">{t(lang, 'home.find.submit')}</span>
+          </button>
+        </div>
+      </form>
+
+      <p
+        id="search-status"
+        class="mt-6 font-bold"
+        role="status"
+        aria-live="polite"
+        data-idle={t(lang, 'search.idle')}
+        data-loading={t(lang, 'search.loading')}
+        data-none={t(lang, 'search.none')}
+        data-one={t(lang, 'search.one')}
+        data-many={t(lang, 'search.many')}
+        data-more={t(lang, 'search.more')}
+        data-error={t(lang, 'search.error')}
+      >
+        {t(lang, 'search.idle')}
+      </p>
+      <ol id="search-results" class="mt-4 grid gap-3"></ol>
+      <p id="search-browse" class="mt-6 text-fg-soft">
+        {t(lang, 'search.browseLead')}{' '}
+        <a href={servicesHref} class="font-bold text-accent underline">
+          {t(lang, 'home.find.browse')}
+        </a>
+      </p>
+      <noscript>
+        <p class="mt-4 border border-edge bg-canvas-alt p-4">{t(lang, 'search.noscript')}</p>
+      </noscript>
+    </search>
+  </div>
+</Base>
+
+<script>
+  interface PagefindResult {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  }
+  interface Pagefind {
+    search: (q: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] }>;
+  }
+
+  const form = document.querySelector<HTMLFormElement>('#search-form')!;
+  const input = document.querySelector<HTMLInputElement>('#search-q')!;
+  const status = document.querySelector<HTMLElement>('#search-status')!;
+  const list = document.querySelector<HTMLOListElement>('#search-results')!;
+  const MAX = 10;
+
+  let pagefind: Promise<Pagefind> | undefined;
+  // The bundle only exists after `pnpm build`; a variable path keeps Vite from resolving it.
+  const bundle = '/pagefind/pagefind.js';
+  const load = () => (pagefind ??= import(/* @vite-ignore */ bundle) as Promise<Pagefind>);
+
+  const say = (key: string, n = 0, q = '') =>
+    (status.textContent = (status.dataset[key] ?? '').replace('%n', String(n)).replace('%q', q));
+
+  function card(r: PagefindResult): HTMLLIElement {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = r.url;
+    a.className =
+      'group block border border-edge bg-surface px-4 py-3.5 no-underline transition-[border-color,translate,box-shadow] duration-200 ease-lift hover:-translate-y-[3px] hover:border-accent hover:shadow-lift';
+    const title = document.createElement('b');
+    title.className =
+      'block font-display text-[1.1rem] leading-snug tracking-title text-fg group-hover:text-accent';
+    title.textContent = r.meta.title ?? r.url;
+    const excerpt = document.createElement('span');
+    excerpt.className = 'search-excerpt mt-1 block text-[0.9375rem] text-fg-soft';
+    // Pagefind escapes the page text before adding <mark>, so this is safe as HTML.
+    excerpt.innerHTML = r.excerpt;
+    const path = document.createElement('span');
+    path.className = 'mt-1 block text-[0.8125rem] text-accent';
+    path.textContent = decodeURI(new URL(r.url, location.origin).pathname);
+    a.append(title, excerpt, path);
+    li.append(a);
+    return li;
+  }
+
+  async function run(q: string) {
+    list.replaceChildren();
+    if (!q) return say('idle');
+    say('loading');
+    try {
+      const { results } = await (await load()).search(q);
+      const data = await Promise.all(results.slice(0, MAX).map((r) => r.data()));
+      list.replaceChildren(...data.map(card));
+      const n = results.length;
+      say(n === 0 ? 'none' : n === 1 ? 'one' : n > MAX ? 'more' : 'many', n, q);
+    } catch {
+      say('error');
+    }
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const q = input.value.trim();
+    const url = new URL(location.href);
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    void run(q);
+  });
+
+  // A search sent from the home page or a shared link arrives as ?q=.
+  const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  input.value = initial;
+  void run(initial);
+</script>
+
+<style>
+  :global(.search-excerpt mark) {
+    background: var(--color-sun-light);
+    color: var(--color-ink);
+    padding: 0 0.1em;
+  }
+</style>

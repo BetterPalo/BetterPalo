@@ -51,7 +51,7 @@ const findHref = localizedPath(lang, SEARCH_PATH);
         />
         {t(lang, 'site.name')}
       </span>
-      <span class="hidden border-l border-paper/30 pl-4 font-display text-[1.15rem] font-extrabold tracking-display text-sun min-[40rem]:block">
+      <span class="hidden border-l border-paper/30 pl-4 font-display text-[1.15rem] font-extrabold tracking-display text-sun min-[40rem]:block min-[66rem]:max-[90rem]:hidden">
         {t(lang, 'site.place')}
       </span>
     </a>
@@ -113,9 +113,9 @@ const findHref = localizedPath(lang, SEARCH_PATH);
           variant="sun"
           size="compact"
           icon="search"
-          class="hidden min-[30rem]:inline-flex"
+          class="max-[30rem]:hidden"
         >
-          {t(lang, 'nav.find')}
+          <span class="max-[90rem]:sr-only">{t(lang, 'nav.find')}</span>
         </Button>
       )}
     </div>
@@ -196,6 +196,7 @@ const findHref = localizedPath(lang, SEARCH_PATH);
 
     .site-menu a {
       padding: 0;
+      white-space: nowrap;
       color: color-mix(in srgb, var(--color-paper) 82%, transparent);
       font-size: 0.9375rem;
     }

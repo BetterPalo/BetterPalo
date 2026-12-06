@@ -85,12 +85,8 @@ test('the home page only links to guides that exist', async ({ page }) => {
   }
 
   await page.goto('/');
-  // No search page yet: the card links to the directory instead of a form.
-  await expect(page.getByRole('search')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Browse the services directory' })).toHaveAttribute(
-    'href',
-    '/services/',
-  );
+  // The search page exists, so the hero card is a form that sends ?q= to it.
+  await expect(page.locator('form[action="/search/"] input[name="q"]')).toBeVisible();
 });
 
 test('every internal link on the home page resolves', async ({ page }) => {

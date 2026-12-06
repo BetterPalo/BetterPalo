@@ -395,6 +395,20 @@ const en = {
   'offices.position.sb-member': '{council} Member',
 
   // Services directory (/services/)
+  'search.title': 'Search',
+  'search.eyebrow': 'Search',
+  'search.lead': 'Search the service guides and the office directory.',
+  'search.label': 'What do you need to do?',
+  'search.idle': 'Type a service, a document, or an office.',
+  'search.loading': 'Searching…',
+  'search.none': 'No guide or office matches “%q”. Try another word, or browse the directory.',
+  'search.one': '1 result for “%q”',
+  'search.many': '%n results for “%q”',
+  'search.more': '%n results for “%q”. The first 10 are shown.',
+  'search.error': 'Search is not available right now. Browse the directory instead.',
+  'search.browseLead': 'Not sure what it is called?',
+  'search.noscript':
+    'Search needs JavaScript. Every guide is also listed in the services directory.',
   'servicesDir.title': 'Services',
   'servicesDir.eyebrow': 'Services',
   'servicesDir.lead': 'Every verified service guide, grouped by office.',
@@ -798,6 +812,21 @@ const fil: Partial<Record<Key, string>> = {
   'offices.position.sb-member': 'Kagawad ng {council}',
 
   // Services directory
+  'search.title': 'Maghanap',
+  'search.eyebrow': 'Maghanap',
+  'search.lead': 'Hanapin sa mga gabay sa serbisyo at sa direktoryo ng mga opisina.',
+  'search.label': 'Ano ang kailangan mong gawin?',
+  'search.idle': 'Mag-type ng serbisyo, dokumento, o opisina.',
+  'search.loading': 'Naghahanap…',
+  'search.none':
+    'Walang gabay o opisinang tugma sa “%q”. Subukan ang ibang salita, o tingnan ang direktoryo.',
+  'search.one': '1 resulta para sa “%q”',
+  'search.many': '%n resulta para sa “%q”',
+  'search.more': '%n resulta para sa “%q”. Ang unang 10 ang ipinapakita.',
+  'search.error': 'Hindi magagamit ang paghahanap ngayon. Tingnan na lang ang direktoryo.',
+  'search.browseLead': 'Hindi sigurado sa tawag dito?',
+  'search.noscript':
+    'Kailangan ng JavaScript ang paghahanap. Nakalista rin ang bawat gabay sa direktoryo ng mga serbisyo.',
   'servicesDir.title': 'Mga serbisyo',
   'servicesDir.eyebrow': 'Mga serbisyo',
   'servicesDir.lead': 'Bawat napapatunayang gabay sa serbisyo, nakagrupo ayon sa opisina.',

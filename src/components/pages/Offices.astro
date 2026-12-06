@@ -31,6 +31,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
   lang={lang}
   description={t(lang, 'offices.lead')}
   width="full"
+  searchable
 >
   <PageHero
     id="offices-title"
@@ -105,7 +106,11 @@ const council = officials.filter((o) => o.position === 'sb-member');
                 class="grid scroll-mt-24 gap-x-10 gap-y-4 border-b border-edge py-7 target:bg-mist/50 min-[52rem]:grid-cols-[1.4fr_1fr]"
               >
                 <div>
-                  <h3 class="text-[1.35rem] leading-[1.1] tracking-title" lang={dataLang}>
+                  <h3
+                    id={`office-${o.id}-name`}
+                    class="text-[1.35rem] leading-[1.1] tracking-title"
+                    lang={dataLang}
+                  >
                     {o.name}
                   </h3>
                   <p class="mt-2 max-w-160 text-fg-soft">

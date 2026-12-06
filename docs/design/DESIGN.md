@@ -385,10 +385,12 @@ chosen by the team 2026-12-06), clipped to its circle wherever it appears.
   right. It is an `<aside>` landmark labelled "Site notice".
 - **Nav:** sticky, deep flag blue at 96% opacity with a light blur, 4.25rem tall.
   The BetterPalo seal and Inter Tight wordmark sit on the left, with a sun-colored
-  "Palo, Leyte" subtitle from 40rem up. 600-weight links at 82% white, full
-  white on hover. On the right: an EN/FIL segmented switch (current language
-  filled white) and a sun "Find a service" button, hidden under 30rem. Below
-  66rem the links fold into a native popover menu (a button with
+  "Palo, Leyte" subtitle from 40rem up, hidden again from 66rem to 90rem to
+  make room for the inline links. 600-weight links at 82% white, full white on
+  hover, never wrapping. On the right: an EN/FIL segmented switch (current
+  language filled white) and a sun "Find a service" button, hidden under 30rem
+  and icon-only (with a screen-reader label) under 90rem. Below 66rem the links
+  fold into a native popover menu (a button with
   `popovertarget`), which needs no JavaScript and closes on Escape or an
   outside tap. Nav links show only for pages that exist; the Find button shows
   once the search page exists.
