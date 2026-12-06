@@ -2,7 +2,7 @@
 title: Soft launch announcement (draft)
 ---
 
-For #61. A draft for the lead to edit. Post it only when every other
+For #61. A draft for `@Zyxavy` to edit. Post it only when every other
 gate in #57 is done.
 
 ## Rules

@@ -73,7 +73,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'URL supplied by the lead. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it.'
+  notes: 'URL supplied by @Zyxavy. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it.'
 
 - id: compass-palo
   group: official
@@ -88,7 +88,7 @@
   verified_by: null
   last_verified: null
   status: needs_confirmation
-  notes: 'URL supplied by the lead. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it, and the snapshot data was not visible.'
+  notes: 'URL supplied by @Zyxavy. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it, and the snapshot data was not visible.'
 
 - id: psa-certificates
   group: other-agency

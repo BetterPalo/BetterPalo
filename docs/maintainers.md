@@ -244,13 +244,13 @@ smoke test as the `deploy` job every hour against
 - Cloudflare Web Analytics stays the traffic analytics; this is an uptime and
   correctness check, not traffic analytics.
 - A failed deploy opens its own `incident` issue, "Production deploy failed",
-  assigned to the infrastructure members and the lead. Close it by hand once a
+  assigned to the infrastructure members and `@Zyxavy`. Close it by hand once a
   deploy succeeds. See "Who gets told, and where" in `docs/architecture.md`.
 
 ### Turning on Cloudflare Web Analytics
 
 Web Analytics needs no cookies and no consent banner, which fits the privacy
-rules in the project charter. The lead or an infrastructure member does this
+rules in the project charter. `@Zyxavy` or an infrastructure member does this
 once, in the Cloudflare dashboard:
 
 1. Go to **Analytics & Logs > Web Analytics** and choose **Add a site**.

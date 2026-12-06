@@ -5,7 +5,7 @@ title: Domain switch checklist
 For #12. Do the steps in order. The site keeps working on workers.dev until
 step 4 is deployed.
 
-1. **Register** `betterpalo.org` in Cloudflare Registrar (lead).
+1. **Register** `betterpalo.org` in Cloudflare Registrar (`@Zyxavy`).
 2. **Attach** it to the Worker: Workers & Pages > betterpalo > Settings >
    Domains & Routes > Add > Custom domain > `betterpalo.org`. Cloudflare
    creates the DNS record and certificate. Add `www.betterpalo.org` too, or

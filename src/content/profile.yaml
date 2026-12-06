@@ -1,6 +1,6 @@
 # Municipal profile for the About page (#98). Official sources only: the PSA
 # (PSGC and census tables), DOF-BLGF, DILG, or the LGU. `value` is the source's
-# own wording. Checked on 2026-12-06 via web search, with the lead's
+# own wording. Checked on 2026-12-06 via web search, with @Zyxavy's
 # standing approval to verify non-guide data that way.
 - id: region
   value: 'Eastern Visayas (Region VIII)'

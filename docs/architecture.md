@@ -239,7 +239,7 @@ ADR 0010 under "Future direction".
 | Event | Where it shows | Who is notified |
 | --- | --- | --- |
 | A CI or deploy job fails | The run turns red; the run summary explains the rollback | GitHub emails the person who pushed |
-| A deploy fails | An issue titled "Production deploy failed", labelled `incident` (a repeat failure comments on it) | The assignees: `@Rurur8`, `@STR4T-coder`, and the lead `@Zyxavy`, who can roll back |
+| A deploy fails | An issue titled "Production deploy failed", labelled `incident` (a repeat failure comments on it) | The assignees: `@Rurur8`, `@STR4T-coder`, and `@Zyxavy`, who can roll back |
 | The hourly smoke test fails | An issue titled "Production smoke test failed", labelled `incident`, closed automatically when the site is back | The assignees: `@Rurur8` and `@STR4T-coder` |
 
 Anyone can watch the `incident` label to get every one of these. Cloudflare

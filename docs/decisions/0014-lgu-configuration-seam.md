@@ -2,7 +2,7 @@
 
 - Status: Accepted (2026-12-06)
 - Date: 2026-11-14
-- Approval: the lead (@Zyxavy) approved on 2026-12-06.
+- Approval: @Zyxavy approved on 2026-12-06.
 
 ## Context
 

@@ -153,7 +153,7 @@ Rejected alternative: derive the date from git history at build time. Git
 cannot tell a fact change from a verification or formatting commit, and CI's
 shallow clone would give every guide the date of the latest commit.
 
-Decided on 2026-12-06 by the lead (#95).
+Decided on 2026-12-06 by `@Zyxavy` (#95).
 
 ## Consequences
 

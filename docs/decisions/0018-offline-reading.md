@@ -4,7 +4,7 @@ title: "0018: Offline reading for guides already opened"
 
 - Status: Accepted (2026-12-06)
 - Date: 2026-12-06
-- Approval: the lead (@Zyxavy) approved on 2026-12-06.
+- Approval: @Zyxavy approved on 2026-12-06.
 - Issue: [#93](https://github.com/betterpalo/betterpalo/issues/93)
 
 ## Context

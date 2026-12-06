@@ -433,7 +433,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # The person who pushed gets GitHub's email; the incident issue also reaches
-      # the infrastructure members and the lead, who can roll back (#11).
+      # the infrastructure members and @Zyxavy, who can roll back (#11).
       - name: Open or update an incident issue for the failed deploy
         if: failure()
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
