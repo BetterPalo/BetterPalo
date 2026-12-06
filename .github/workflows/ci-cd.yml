@@ -264,6 +264,10 @@ jobs:
       vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # issues: write lets a failed deploy open an incident issue (#11).
+    permissions:
+      contents: read
+      issues: write
     environment:
       name: production
       url: ${{ vars.PRODUCTION_URL }}
@@ -427,3 +431,57 @@ jobs:
             echo 'pnpm exec wrangler rollback <version-id>'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # The person who pushed gets GitHub's email; the incident issue also reaches
+      # the infrastructure members and the lead, who can roll back (#11).
+      - name: Open or update an incident issue for the failed deploy
+        if: failure()
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          ROLLED_BACK: ${{ env.ROLLED_BACK }}
+        with:
+          script: |
+            const title = 'Production deploy failed';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const state =
+              process.env.ROLLED_BACK === 'true'
+                ? 'The smoke test failed twice, so production was rolled back automatically.'
+                : 'Production may be serving a broken version, and no automatic rollback ran.';
+            const body = [
+              `The deploy of ${context.sha.slice(0, 7)} failed. ${state}`,
+              '',
+              `Run: ${runUrl}`,
+              '',
+              'Roll back if needed:',
+              '```sh',
+              'pnpm exec wrangler deployments list',
+              'pnpm exec wrangler rollback <version-id>',
+              '```',
+              '',
+              'Close this issue once a deploy succeeds.',
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'incident',
+              per_page: 100,
+            });
+            const existing = open.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: `Failed again.\n\n${body}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['incident'],
+                assignees: ['Rurur8', 'STR4T-coder', 'Zyxavy'],
+              });
+            }

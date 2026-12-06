@@ -243,6 +243,27 @@ smoke test as the `deploy` job every hour against
 - It can be run by hand from the **Actions** tab (`workflow_dispatch`).
 - Cloudflare Web Analytics stays the traffic analytics; this is an uptime and
   correctness check, not traffic analytics.
+- A failed deploy opens its own `incident` issue, "Production deploy failed",
+  assigned to the infrastructure members and the lead. Close it by hand once a
+  deploy succeeds. See "Who gets told, and where" in `docs/architecture.md`.
+
+### Turning on Cloudflare Web Analytics
+
+Web Analytics needs no cookies and no consent banner, which fits the privacy
+rules in the project charter. The lead or an infrastructure member does this
+once, in the Cloudflare dashboard:
+
+1. Go to **Analytics & Logs > Web Analytics** and choose **Add a site**.
+2. For the Worker on `betterpalo.betterpalogov.workers.dev`, pick automatic
+   setup if it is offered. Otherwise copy the JS snippet's token.
+3. With a token, add the beacon to `src/layouts/Base.astro` just before
+   `</body>`, as a `<script defer>` tag that loads
+   `https://static.cloudflareinsights.com/beacon.min.js` with
+   `data-cf-beacon='{"token": "<token>"}'`. Add `static.cloudflareinsights.com`
+   to the script sources if a Content-Security-Policy is ever added to
+   `public/_headers`.
+4. After the next deploy, check that page views arrive within a few minutes.
+5. Do it again for `betterpalo.org` after the domain switch (#12).
 
 ## Cloudflare
 
