@@ -5,6 +5,7 @@ import Icon from '../Icon.astro';
 import SourceNote from '../SourceNote.astro';
 import { t, type Key, type Lang } from '../../i18n/ui';
 import { hotlineOfficeIds, listHotlines } from '../../lib/data';
+import { telHref } from '../../lib/guide';
 import { localizedPath, routeExists } from '../../lib/routes';
 
 interface Props {
@@ -53,7 +54,7 @@ const more = routeExists('/offices/') ? localizedPath(lang, '/offices/') : undef
         {hotlines.map((h, i) => (
           <li>
             <a
-              href={`tel:${h.phone.replace(/(?!^\+)\D/g, '')}`}
+              href={telHref(h.phone)}
               class:list={[
                 'group flex h-full items-start gap-4 border p-4 no-underline transition-colors duration-160 ease-out',
                 i === 0

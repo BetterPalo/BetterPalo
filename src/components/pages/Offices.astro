@@ -7,6 +7,7 @@ import SourceNote from '../SourceNote.astro';
 import NotStated from '../guide/NotStated.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { listOffices, listOfficials, listServices } from '../../lib/data';
+import { telHref } from '../../lib/guide';
 import { localizedPath } from '../../lib/routes';
 
 interface Props {
@@ -23,7 +24,6 @@ const [verifiedOffices, officials, services] = await Promise.all([
 ]);
 const executive = officials.filter((o) => o.position !== 'sb-member');
 const council = officials.filter((o) => o.position === 'sb-member');
-const tel = (phone: string) => `tel:${phone.replace(/(?!^\+)\D/g, '')}`;
 ---
 
 <Base
@@ -65,7 +65,7 @@ const tel = (phone: string) => `tel:${phone.replace(/(?!^\+)\D/g, '')}`;
               </a>
               {o.phone !== null && (
                 <a
-                  href={tel(o.phone)}
+                  href={telHref(o.phone)}
                   class="shrink-0 font-bold whitespace-nowrap text-accent tabular-nums underline-offset-[0.2em] hover:underline"
                 >
                   {o.phone}
@@ -129,7 +129,7 @@ const tel = (phone: string) => `tel:${phone.replace(/(?!^\+)\D/g, '')}`;
                         {t(lang, 'offices.phone')}
                       </span>
                       <a
-                        href={tel(o.phone)}
+                        href={telHref(o.phone)}
                         class="inline-flex min-h-11 items-center gap-2 font-display text-[1.5rem] font-extrabold tracking-title text-accent tabular-nums no-underline hover:underline"
                       >
                         <Icon name="phone" class="size-5" />

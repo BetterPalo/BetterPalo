@@ -43,3 +43,8 @@ export function groupByOffice<T extends { office: string | null }>(items: T[]): 
   }
   return [...groups].sort(([a], [b]) => a.localeCompare(b));
 }
+
+/** "0910-042-6565" → "tel:09100426565": keep the digits and a leading +. */
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/(?!^\+)\D/g, '')}`;
+}

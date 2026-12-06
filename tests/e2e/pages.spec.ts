@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
@@ -79,6 +79,35 @@ test('every verified office with a phone shows it as a tel: link on /offices/ an
         `${path} ${o.id}`,
       ).toContainText(o.phone);
     }
+  }
+});
+
+test('a published guide shows its office phone as a tel: link', async ({ page }) => {
+  const phones = new Map(
+    readList<{ status: string; name: string; phone: string | null }>('offices').flatMap((o) =>
+      isVerified(o) && o.phone !== null ? [[o.name, o.phone] as const] : [],
+    ),
+  );
+  const guide = readdirSync('src/content/services')
+    .filter((f) => f.endsWith('.yaml') && !f.startsWith('_'))
+    .map((f) => ({
+      id: f.replace(/\.yaml$/, ''),
+      ...(parse(readFileSync(`src/content/services/${f}`, 'utf8')) as {
+        status: string;
+        office: string | null;
+      }),
+    }))
+    .find((s) => isVerified(s) && s.office !== null && phones.has(s.office));
+  test.skip(!guide, 'no published guide whose office has a verified phone');
+
+  for (const prefix of ['', '/fil']) {
+    await page.goto(`${prefix}/services/${guide!.id}/`);
+    const phone = phones.get(guide!.office!)!;
+    await expect(page.locator('#guide-phone')).toHaveAttribute(
+      'href',
+      `tel:${phone.replace(/(?!^\+)\D/g, '')}`,
+    );
+    await expect(page.locator('#guide-phone')).toHaveText(phone);
   }
 });
 
