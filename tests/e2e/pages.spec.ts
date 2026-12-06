@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
@@ -54,9 +54,15 @@ for (const path of ['/', '/fil/', '/sitemap/', '/fil/sitemap/']) {
   });
 }
 
-// The directory YAML lists, read so each check follows what the data says.
+// The directory YAML lists, read so each check follows what the data says. A
+// SAMPLE_CONTENT build also loads the fictional examples/ list, so read it too.
 function readList<T extends { status: string }>(name: string): T[] {
-  return parse(readFileSync(`src/content/${name}.yaml`, 'utf8')) as T[];
+  const read = (path: string) => parse(readFileSync(path, 'utf8')) as T[];
+  const sample = `examples/${name}.yaml`;
+  return [
+    ...read(`src/content/${name}.yaml`),
+    ...(process.env.SAMPLE_CONTENT === 'true' && existsSync(sample) ? read(sample) : []),
+  ];
 }
 
 const isVerified = (item: { status: string }) => item.status === 'verified';
