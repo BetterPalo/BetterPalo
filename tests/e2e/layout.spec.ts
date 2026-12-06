@@ -46,6 +46,20 @@ test('every indexed page names itself as canonical on the configured site URL', 
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });
 
+test('every page has a link-preview image that exists', async ({ page, request }) => {
+  await page.goto('/');
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toBe(new URL('/og.jpg', lgu.siteUrl).href);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  );
+  // The tag points at the production host; check the same path on the test server.
+  const response = await request.get(new URL(image!).pathname);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
+});
+
 test('the page is light by default, even on a dark device', async ({ browser }) => {
   const context = await browser.newContext({ colorScheme: 'dark' });
   const page = await context.newPage();
