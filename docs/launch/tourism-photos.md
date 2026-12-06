@@ -3,7 +3,7 @@ title: Tourism photo brief
 ---
 
 For #64. The tourism page has no photos because none of the portal's photos
-have clear terms ([licensing](/licensing)). Two ways to fix that.
+have clear terms ([licensing](../licensing.md)). Two ways to fix that.
 
 ## Option A: ask the LGU (best)
 
