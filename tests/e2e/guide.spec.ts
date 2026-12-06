@@ -110,6 +110,15 @@ test('the report links are prefilled with this guide', async ({ page }) => {
   }
 });
 
+test('the guide carries GovernmentService structured data', async ({ page }) => {
+  await page.goto(EN);
+  const json = await page.locator('script[type="application/ld+json"]').textContent();
+  const ld = JSON.parse(json!);
+  expect(ld['@type']).toBe('GovernmentService');
+  expect(ld.url).toBe(pageUrl(EN));
+  expect(ld.provider.name).toBe('Office of the Municipal Treasurer');
+});
+
 test('the source link opens the Charter at page 225', async ({ page }) => {
   await page.goto(EN);
   const source = page.locator('#guide-source');

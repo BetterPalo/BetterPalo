@@ -12,6 +12,7 @@ import { formatDate, isoDate } from '../../lib/guide';
 import type { Service } from '../../lib/data';
 import { localizedPath } from '../../lib/routes';
 import { reportUrlFor } from '../../lib/site';
+import { guideJsonLd, jsonForScript } from '../../lib/structured-data';
 import { sourceHref } from '../../lib/guide';
 
 interface Props {
@@ -47,6 +48,7 @@ const ogDescription = [
   report={report}
   searchable
 >
+  <script type="application/ld+json" set:html={jsonForScript(guideJsonLd(service, pageUrl, lgu))} />
   <article data-guide>
     <PageHero
       id="guide-title"

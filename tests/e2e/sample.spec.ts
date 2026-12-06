@@ -9,7 +9,8 @@ test.skip(process.env.SAMPLE_CONTENT !== 'true', 'needs a SAMPLE_CONTENT=true bu
 const EN = `/services/${SAMPLE_ID}/`;
 const FIL = `/fil/services/${SAMPLE_ID}/`;
 // The guide's report link is the data-correction form, prefilled with the guide (#94).
-const REPORT = /\/issues\/new\?template=data-correction\.yml&title=.+&page=.+sample-business-permit/;
+const REPORT =
+  /\/issues\/new\?template=data-correction\.yml&title=.+&page=.+sample-business-permit/;
 const SECTIONS = [
   'guide-where',
   'guide-bring',
