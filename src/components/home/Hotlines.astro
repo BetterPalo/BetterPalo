@@ -1,0 +1,103 @@
+---
+// Hotlines right under the hero, so a resident in trouble does not scroll.
+// Only verified offices with a phone show; numbers are the Charter's, cited below.
+import Icon from '../Icon.astro';
+import SourceNote from '../SourceNote.astro';
+import { t, type Key, type Lang } from '../../i18n/ui';
+import { hotlineOfficeIds, listHotlines } from '../../lib/data';
+import { telHref } from '../../lib/guide';
+import { localizedPath, routeExists } from '../../lib/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dataLang = lang === 'en' ? undefined : 'en';
+
+const label = {
+  mdrrmo: 'home.hotlines.mdrrmo',
+  traffic: 'home.hotlines.traffic',
+  health: 'home.hotlines.health',
+  'social-welfare': 'home.hotlines.welfare',
+} as const satisfies Record<(typeof hotlineOfficeIds)[number], Key>;
+
+const hotlines = await listHotlines();
+const first = hotlines[0];
+const more = routeExists('/offices/') ? localizedPath(lang, '/offices/') : undefined;
+---
+
+{hotlines.length > 0 && (
+  <section
+    id="hotlines"
+    class="border-y border-edge bg-canvas-alt py-10"
+    aria-labelledby="hotlines-title"
+  >
+    <div class="wrap">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+        <h2
+          id="hotlines-title"
+          class="text-[clamp(1.6rem,3vw,2.25rem)] leading-none tracking-display"
+        >
+          {t(lang, 'home.hotlines.a')} <span class="text-accent">{t(lang, 'home.hotlines.b')}</span>
+        </h2>
+        {more && (
+          <a
+            href={`${more}#directory`}
+            class="font-bold text-accent underline decoration-2 underline-offset-[0.3em]"
+          >
+            {t(lang, 'home.hotlines.more')}
+          </a>
+        )}
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {hotlines.map((h, i) => (
+          <li>
+            <a
+              href={telHref(h.phone)}
+              class:list={[
+                'group flex h-full items-start gap-4 border p-4 no-underline transition-colors duration-160 ease-out',
+                i === 0
+                  ? 'border-flag bg-flag text-paper hover:bg-flag-deep'
+                  : 'border-edge bg-surface text-fg hover:border-accent',
+              ]}
+            >
+              <span
+                class:list={[
+                  'grid size-11 shrink-0 place-items-center',
+                  i === 0 ? 'bg-paper/12 text-sun' : 'bg-mist text-flag',
+                ]}
+                aria-hidden="true"
+              >
+                <Icon name="phone" class="size-5" />
+              </span>
+              <span class="min-w-0">
+                <span class="block font-bold">{t(lang, label[h.id as keyof typeof label])}</span>
+                <span class="mt-1 block font-display text-[clamp(1.35rem,2vw,1.6rem)] leading-tight font-extrabold tracking-title whitespace-nowrap tabular-nums">
+                  {h.phone}
+                </span>
+                <span
+                  class:list={[
+                    'mt-1 block text-[0.8125rem]',
+                    i === 0 ? 'text-sky-ink' : 'text-fg-soft',
+                  ]}
+                  lang={dataLang}
+                >
+                  {h.name}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {first && (
+        <SourceNote
+          lang={lang}
+          source={first.source!}
+          pages={first.source_pages}
+          lastVerified={first.last_verified!}
+        />
+      )}
+    </div>
+  </section>
+)}

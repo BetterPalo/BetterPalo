@@ -6,9 +6,15 @@ import {
   isSinglePage,
   isoDate,
   sourceHref,
+  telHref,
 } from '../../src/lib/guide';
 
 describe('guide helpers', () => {
+  it('keeps only digits and a leading plus in tel: links', () => {
+    expect(telHref('0910-042-6565')).toBe('tel:09100426565');
+    expect(telHref('+63 (53) 123 4567')).toBe('tel:+63531234567');
+  });
+
   it('links to the first page of a recorded range', () => {
     expect(sourceHref('https://example.org/c.pdf', '225–227')).toBe(
       'https://example.org/c.pdf#page=225',

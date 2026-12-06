@@ -14,9 +14,11 @@ interface Props {
   lang: Lang;
   /** Published guides to suggest as shortcuts; empty until there are some. */
   popular: { href: string; label: string }[];
+  /** Show the jump link only when the hotlines section is on the page. */
+  hasHotlines: boolean;
 }
 
-const { lang, popular } = Astro.props;
+const { lang, popular, hasHotlines } = Astro.props;
 
 const hasSearch = routeExists(SEARCH_PATH);
 const searchHref = localizedPath(lang, SEARCH_PATH);
@@ -57,6 +59,15 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
           {t(lang, 'report.link')}
         </Button>
       </div>
+      {hasHotlines && (
+        <a
+          href="#hotlines"
+          class="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-accent underline decoration-2 underline-offset-[0.3em]"
+        >
+          <Icon name="phone" class="size-4" />
+          {t(lang, 'home.hero.hotlines')}
+        </a>
+      )}
     </div>
 
     <div class="border border-t-[6px] border-edge border-t-frame bg-surface p-[clamp(1.4rem,3vw,2.25rem)] shadow-lift">
@@ -116,7 +127,7 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
 </section>
 
 <style>
-  /* Faint blueprint grid behind the hero (DESIGN.md "Shapes"). */
+  /* Faint blueprint grid behind the hero (docs/design/DESIGN.md "Shapes"). */
   .hero-grid {
     background:
       linear-gradient(color-mix(in srgb, var(--color-flag) 6%, transparent) 1px, transparent 1px) 0

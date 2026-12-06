@@ -1,12 +1,13 @@
 ---
-// The four answers, on one printable sheet (DESIGN.md "Printable service sheet").
+// The four answers, on one printable sheet (docs/design/DESIGN.md "Printable service sheet").
 // Every empty answer reads "Not stated"; an empty fee list never reads as free.
 import GuideField from './GuideField.astro';
 import NotStated from './NotStated.astro';
 import IconWell from '../home/IconWell.astro';
 import SectionHead from '../SectionHead.astro';
 import { t, type Key, type Lang } from '../../i18n/ui';
-import type { Service } from '../../lib/data';
+import { listOffices, type Service } from '../../lib/data';
+import { telHref } from '../../lib/guide';
 
 interface Props {
   lang: Lang;
@@ -29,6 +30,8 @@ const requirementsHaveMissing = service.requirements.some(
 const feesHaveMissing = service.fees.some(
   (f) => f.purpose === null || f.where_to_pay === null || f.conditions === null,
 );
+// The handling office's verified phone (#97). No verified office, no number.
+const officePhone = (await listOffices()).find((o) => o.name === service.office)?.phone ?? null;
 const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location == null);
 ---
 
@@ -65,6 +68,17 @@ const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location =
                 valueLang={dataLang}
               />
             ))
+          )}
+          {officePhone !== null && (
+            <GuideField lang={lang} label={t(lang, 'guide.where.phone')}>
+              <a
+                id="guide-phone"
+                href={telHref(officePhone)}
+                class="inline-flex min-h-11 items-center font-bold text-accent tabular-nums underline"
+              >
+                {officePhone}
+              </a>
+            </GuideField>
           )}
         </dl>
         {whereHasMissing && (

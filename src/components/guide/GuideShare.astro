@@ -16,7 +16,7 @@ const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
 const messengerHref = `fb-messenger://share/?link=${url}`;
 ---
 
-<div id="guide-share" class="no-print mt-6" data-url={pageUrl}>
+<div id="guide-share" class="no-print mt-6" data-url={pageUrl} data-pagefind-ignore>
   <div class="flex flex-wrap gap-3">
     <Button href={facebookHref} variant="line" icon="ne" target="_blank" rel="external noopener">
       {t(lang, 'guide.share.facebook')}

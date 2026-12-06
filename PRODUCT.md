@@ -12,7 +12,8 @@ Astro 7 (static output), TypeScript, Tailwind CSS v4, Pagefind search,
 hosted on Cloudflare Workers static assets. System font stack for body text;
 one self-hosted display font (Inter Tight 800, Latin subset) for headlines.
 See `docs/decisions/0010-technology-stack-and-hosting.md` and
-`docs/decisions/0013-display-web-font.md`. Visual system: `DESIGN.md`.
+`docs/decisions/0013-display-web-font.md`. Visual system: `docs/design/DESIGN.md` (full) and
+`DESIGN.md` (its compact map for design agents).
 
 ## Users
 

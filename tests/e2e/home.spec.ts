@@ -18,13 +18,24 @@ test('home page has one heading and every section', async ({ page }) => {
     'Popular services.',
     `${lgu.name} at a glance.`,
     'Offices and where to go.',
-    'How a guide gets made.',
     'Check it against the official source.',
     'Get in touch, or pitch in.',
     `Know ${lgu.name}? Help write its guides.`,
   ]) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
   }
+});
+
+test('hotlines are tap-to-call links with their source', async ({ page }) => {
+  await page.goto('/');
+  const hotlines = page.getByRole('region', { name: 'Hotlines, one tap away.' });
+  // The section shows only when a matching office with a phone is verified.
+  test.skip((await hotlines.count()) === 0, 'no verified hotline');
+  const calls = hotlines.locator('a[href^="tel:"]');
+  expect(await calls.count()).toBeGreaterThan(0);
+  await expect(calls.first()).toHaveAttribute('href', /^tel:\+?\d+$/);
+  await expect(hotlines.locator('a[rel="external"]')).toBeVisible();
+  await expect(hotlines.locator('time')).toBeVisible();
 });
 
 test('the facts come from the Charter and the census', async ({ page }) => {
@@ -74,12 +85,8 @@ test('the home page only links to guides that exist', async ({ page }) => {
   }
 
   await page.goto('/');
-  // No search page yet: the card links to the directory instead of a form.
-  await expect(page.getByRole('search')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Browse the services directory' })).toHaveAttribute(
-    'href',
-    '/services/',
-  );
+  // The search page exists, so the hero card is a form that sends ?q= to it.
+  await expect(page.locator('form[action="/search/"] input[name="q"]')).toBeVisible();
 });
 
 test('every internal link on the home page resolves', async ({ page }) => {

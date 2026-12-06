@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
@@ -54,9 +54,15 @@ for (const path of ['/', '/fil/', '/sitemap/', '/fil/sitemap/']) {
   });
 }
 
-// The directory YAML lists, read so each check follows what the data says.
+// The directory YAML lists, read so each check follows what the data says. A
+// SAMPLE_CONTENT build also loads the fictional examples/ list, so read it too.
 function readList<T extends { status: string }>(name: string): T[] {
-  return parse(readFileSync(`src/content/${name}.yaml`, 'utf8')) as T[];
+  const read = (path: string) => parse(readFileSync(path, 'utf8')) as T[];
+  const sample = `examples/${name}.yaml`;
+  return [
+    ...read(`src/content/${name}.yaml`),
+    ...(process.env.SAMPLE_CONTENT === 'true' && existsSync(sample) ? read(sample) : []),
+  ];
 }
 
 const isVerified = (item: { status: string }) => item.status === 'verified';
@@ -82,6 +88,35 @@ test('every verified office with a phone shows it as a tel: link on /offices/ an
   }
 });
 
+test('a published guide shows its office phone as a tel: link', async ({ page }) => {
+  const phones = new Map(
+    readList<{ status: string; name: string; phone: string | null }>('offices').flatMap((o) =>
+      isVerified(o) && o.phone !== null ? [[o.name, o.phone] as const] : [],
+    ),
+  );
+  const guide = readdirSync('src/content/services')
+    .filter((f) => f.endsWith('.yaml') && !f.startsWith('_'))
+    .map((f) => ({
+      id: f.replace(/\.yaml$/, ''),
+      ...(parse(readFileSync(`src/content/services/${f}`, 'utf8')) as {
+        status: string;
+        office: string | null;
+      }),
+    }))
+    .find((s) => isVerified(s) && s.office !== null && phones.has(s.office));
+  test.skip(!guide, 'no published guide whose office has a verified phone');
+
+  for (const prefix of ['', '/fil']) {
+    await page.goto(`${prefix}/services/${guide!.id}/`);
+    const phone = phones.get(guide!.office!)!;
+    await expect(page.locator('#guide-phone')).toHaveAttribute(
+      'href',
+      `tel:${phone.replace(/(?!^\+)\D/g, '')}`,
+    );
+    await expect(page.locator('#guide-phone')).toHaveText(phone);
+  }
+});
+
 test('every verified office and official is listed on /offices/ and /fil/offices/', async ({
   page,
 }) => {
@@ -103,6 +138,20 @@ test('every verified office and official is listed on /offices/ and /fil/offices
     if (officials.length > 0) {
       await expect(page.locator('#officials-pending'), path).toHaveCount(0);
     }
+  }
+});
+
+test('every verified profile fact is on /about/ and /fil/about/; unverified ones are not', async ({
+  page,
+}) => {
+  const facts = readList<{ status: string; id: string; value: string | null }>('profile');
+  for (const path of ['/about/', '/fil/about/']) {
+    await page.goto(path);
+    for (const fact of facts) {
+      if (isVerified(fact)) await expect(page.locator('#profile'), path).toContainText(fact.value!);
+    }
+    const shown = await page.locator('#profile dd').count();
+    expect(shown, path).toBe(facts.filter(isVerified).length);
   }
 });
 

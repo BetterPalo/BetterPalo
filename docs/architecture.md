@@ -234,3 +234,15 @@ ADR 0010 under "Future direction".
   stylesheet, `robots.txt`, the sitemap, and the custom 404.
 - Security and cache headers come from `public/_headers`. Missing pages are
   served by `404.html` through `not_found_handling` in `wrangler.jsonc`.
+
+### Who gets told, and where
+
+| Event | Where it shows | Who is notified |
+| --- | --- | --- |
+| A CI or deploy job fails | The run turns red; the run summary explains the rollback | GitHub emails the person who pushed |
+| A deploy fails | An issue titled "Production deploy failed", labelled `incident` (a repeat failure comments on it) | The assignees: `@Rurur8`, `@STR4T-coder`, and `@Zyxavy`, who can roll back |
+| The hourly smoke test fails | An issue titled "Production smoke test failed", labelled `incident`, closed automatically when the site is back | The assignees: `@Rurur8` and `@STR4T-coder` |
+
+Anyone can watch the `incident` label to get every one of these. Cloudflare
+Web Analytics (cookieless) is the traffic view; see `docs/maintainers.md` for
+how to turn it on.

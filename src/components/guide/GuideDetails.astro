@@ -73,7 +73,7 @@ const classificationKey = {
         )}
       </div>
 
-      <div id="guide-steps">
+      <div id="guide-steps" class="lg:col-span-2">
         <h3 class="text-[1.35rem] leading-[1.1] tracking-title">{t(lang, 'guide.steps')}</h3>
         {service.steps.length === 0 ? (
           <p class="mt-3">
@@ -82,30 +82,34 @@ const classificationKey = {
         ) : (
           <ol class="mt-3 grid gap-3">
             {service.steps.map((s) => (
-              <li class="border border-edge bg-surface p-4">
+              <li class="grid gap-x-6 gap-y-2 border border-edge bg-surface p-4 md:grid-cols-[4.5rem_1fr]">
                 <p class="text-[0.8125rem] font-bold tracking-label text-accent uppercase">
                   {t(lang, 'guide.step')} {s.step}
                 </p>
-                <dl class="mt-2 grid gap-1 text-sm">
+                <dl class="grid gap-3 text-sm md:grid-cols-[1.3fr_1.3fr_1fr_0.55fr]">
                   <GuideField
+                    stacked
                     lang={lang}
                     label={t(lang, 'guide.step.applicant')}
                     value={s.applicant_action}
                     valueLang={dataLang}
                   />
                   <GuideField
+                    stacked
                     lang={lang}
                     label={t(lang, 'guide.step.office')}
                     value={s.office_action}
                     valueLang={dataLang}
                   />
                   <GuideField
+                    stacked
                     lang={lang}
                     label={t(lang, 'guide.step.responsible')}
                     value={s.responsible}
                     valueLang={dataLang}
                   />
                   <GuideField
+                    stacked
                     lang={lang}
                     label={t(lang, 'guide.step.maxTime')}
                     value={s.max_time}

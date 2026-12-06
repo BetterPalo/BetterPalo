@@ -17,11 +17,29 @@ interface Props {
    * the page's own sections run edge to edge, as the White Portal home does.
    */
   width?: 'prose' | 'full';
-  /** Link-preview tags. Only guide pages pass them, so other pages get none. */
+  /** Link-preview overrides. Other pages use their title, description and canonical URL. */
   og?: { title: string; description: string; url: string };
+  /** Prefilled "report a wrong detail" link for this page (guides pass one). */
+  report?: string;
+  /** Put this page in the search index. Only guides and offices are searchable (#34). */
+  searchable?: boolean;
 }
 
-const { title, lang = 'en', description, noindex = false, width = 'prose', og } = Astro.props;
+const {
+  title,
+  lang = 'en',
+  description,
+  noindex = false,
+  width = 'prose',
+  og,
+  report,
+  searchable = false,
+} = Astro.props;
+// Built from the configured site URL, never the request host, so workers.dev and
+// the final domain do not compete in search results (#91).
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// One branded preview image for every page, drawn by `pnpm og:image` (#90).
+const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -33,11 +51,25 @@ const { title, lang = 'en', description, noindex = false, width = 'prose', og } 
     <meta name="theme-color" content="#00226e" />
     <title>{title} · {t(lang, 'site.name')}</title>
     {description && <meta name="description" content={description} />}
-    {og && <meta property="og:title" content={og.title} />}
-    {og && <meta property="og:description" content={og.description} />}
-    {og && <meta property="og:url" content={og.url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t(lang, 'site.name')} />
+    <meta property="og:title" content={og?.title ?? title} />
+    {(og?.description ?? description) && (
+      <meta property="og:description" content={og?.description ?? description} />
+    )}
+    {(og?.url ?? canonical) && <meta property="og:url" content={og?.url ?? canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content={t(lang, 'og.imageAlt')} />}
+    <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {!noindex && canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <!-- Start the display font with the stylesheet, so headings do not reflow when it arrives. -->
     <link rel="preload" href={interTight} as="font" type="font/woff2" crossorigin />
@@ -49,12 +81,13 @@ const { title, lang = 'en', description, noindex = false, width = 'prose', og } 
     >
       {t(lang, 'site.skip')}
     </a>
-    <SiteNotice lang={lang} />
+    <SiteNotice lang={lang} report={report} />
     <SiteHeader lang={lang} />
     <slot name="below-header" />
     <main
       id="main"
       tabindex="-1"
+      data-pagefind-body={searchable ? '' : undefined}
       class:list={[
         'flex-1 outline-none',
         width === 'prose' && 'mx-auto w-full max-w-2xl px-4 py-6',

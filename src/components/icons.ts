@@ -1,5 +1,5 @@
 /**
- * Stroke icons on a 24px grid, 2px stroke, square caps (DESIGN.md "Icons").
+ * Stroke icons on a 24px grid, 2px stroke, square caps (docs/design/DESIGN.md "Icons").
  * Path data comes from the White Portal draft.
  */
 export const iconPaths = {
@@ -24,6 +24,8 @@ export const iconPaths = {
   right: 'M4 12h15M13 6l6 6-6 6',
   down: 'M12 4v15M6 13l6 6 6-6',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20',
+  phone:
+    'M5 3.5h4l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2v4a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z',
   pin: 'M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21ZM12 12.3a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
   doc: 'M8 4h8l3 3v13H5V4h3M9 3h6v3H9zM8.5 11.5h7M8.5 15h7M8.5 18h4',
   peso: 'M8 20V4h5a4 4 0 0 1 0 8H8M5 7.5h14M5 10.5h14',

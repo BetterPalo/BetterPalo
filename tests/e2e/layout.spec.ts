@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { lgu } from '../../src/config/lgu';
 
 // The shared layout from #35: notice, header, footer on every page, in both
 // themes. Add new pages to this list as they are built.
@@ -29,6 +30,34 @@ test.describe('light theme on a dark device', () => {
       expect(results.violations).toEqual([]);
     });
   }
+});
+
+test('every indexed page names itself as canonical on the configured site URL', async ({
+  page,
+}) => {
+  for (const path of ['/', '/fil/', '/services/', '/fil/offices/']) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute(
+      'href',
+      new URL(path, lgu.siteUrl).href,
+    );
+  }
+  await page.goto('/this-page-does-not-exist');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
+test('every page has a link-preview image that exists', async ({ page, request }) => {
+  await page.goto('/');
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toBe(new URL('/og.jpg', lgu.siteUrl).href);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  );
+  // The tag points at the production host; check the same path on the test server.
+  const response = await request.get(new URL(image!).pathname);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('image/jpeg');
 });
 
 test('the page is light by default, even on a dark device', async ({ browser }) => {

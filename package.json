@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
     "smoke": "node scripts/smoke-test.mjs",
-    "init:lgu": "node scripts/init-lgu.mjs"
+    "init:lgu": "node scripts/init-lgu.mjs",
+    "og:image": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.4",

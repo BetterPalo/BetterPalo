@@ -1,5 +1,5 @@
 ---
-// The unofficial-status strip at the top of every page (DESIGN.md
+// The unofficial-status strip at the top of every page (docs/design/DESIGN.md
 // "Navigation"). An <aside> so it sits in a landmark, and outside Pagefind's
 // index so search results do not all start with it.
 import { t, type Lang } from '../i18n/ui';
@@ -7,9 +7,11 @@ import { REPORT_URL } from '../lib/site';
 
 interface Props {
   lang: Lang;
+  /** A prefilled report link for this page; the blank form otherwise. */
+  report?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, report = REPORT_URL } = Astro.props;
 ---
 
 <aside
@@ -21,7 +23,7 @@ const { lang } = Astro.props;
     <p>
       <b class="font-bold text-sun">{t(lang, 'notice.lead')}</b> {t(lang, 'notice.body')}
     </p>
-    <a href={REPORT_URL} class="font-semibold text-paper underline">
+    <a href={report} class="font-semibold text-paper underline">
       {t(lang, 'report.link')}
     </a>
   </div>

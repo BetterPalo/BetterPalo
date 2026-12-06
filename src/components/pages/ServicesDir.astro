@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../Icon.astro';
 import PageHero from '../PageHero.astro';
 import { listServices } from '../../lib/data';
 import { formatDate, groupByOffice, isoDate } from '../../lib/guide';
@@ -61,46 +62,60 @@ const srcLang = lang === 'fil' ? 'en' : undefined;
         )}
       </div>
     ) : (
-      groups.map(([office, guides], index) => (
-        <section
-          class="mt-10 first:mt-0"
-          data-office={office}
-          aria-labelledby={`services-office-${index}`}
-        >
-          <h2
-            id={`services-office-${index}`}
-            class="font-display text-xl"
-            lang={office ? srcLang : undefined}
+      <div class="border-t border-edge">
+        {groups.map(([office, guides], index) => (
+          <section
+            class="grid gap-x-12 gap-y-3 border-b border-edge py-7 min-[52rem]:grid-cols-[0.8fr_1.2fr]"
+            data-office={office}
+            aria-labelledby={`services-office-${index}`}
           >
-            {office || t(lang, 'missing.stated')}
-          </h2>
-          <ul class="mt-3 grid gap-3 sm:grid-cols-2">
-            {guides.map((service) => (
-              <li>
-                <a
-                  href={localizedPath(lang, `/services/${service.id}/`)}
-                  class="block border border-edge bg-canvas p-4 no-underline hover:border-accent"
-                >
-                  <b class="font-display tracking-title" lang={srcLang}>
-                    {service.name}
-                  </b>
-                  <span class="mt-1 block text-sm text-fg-soft" lang={srcLang}>
-                    {service.office}
-                  </span>
-                  {service.last_verified && (
-                    <span class="mt-1 block text-xs text-fg-soft">
-                      {t(lang, 'guide.lastVerified')}{' '}
-                      <time datetime={isoDate(service.last_verified)}>
-                        {formatDate(service.last_verified, lang)}
-                      </time>
+            <div>
+              <h2
+                id={`services-office-${index}`}
+                class="text-[1.35rem] leading-[1.1] tracking-title"
+                lang={office ? srcLang : undefined}
+              >
+                {office || t(lang, 'missing.stated')}
+              </h2>
+              <p class="mt-1 text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase tabular-nums">
+                {guides.length}{' '}
+                {t(lang, guides.length === 1 ? 'servicesDir.guide' : 'servicesDir.guides')}
+              </p>
+            </div>
+            <ul class="grid gap-2">
+              {guides.map((service) => (
+                <li>
+                  <a
+                    href={localizedPath(lang, `/services/${service.id}/`)}
+                    class="group flex items-center justify-between gap-4 border border-edge bg-surface px-4 py-3.5 no-underline transition-[border-color,translate,box-shadow] duration-200 ease-lift hover:-translate-y-[3px] hover:border-accent hover:shadow-lift"
+                  >
+                    <span class="min-w-0">
+                      <b
+                        class="block font-display text-[1.1rem] leading-snug tracking-title text-fg group-hover:text-accent"
+                        lang={srcLang}
+                      >
+                        {service.name}
+                      </b>
+                      {service.last_verified && (
+                        <span class="mt-1 block text-[0.8125rem] text-fg-soft">
+                          {t(lang, 'guide.lastVerified')}{' '}
+                          <time datetime={isoDate(service.last_verified)}>
+                            {formatDate(service.last_verified, lang)}
+                          </time>
+                        </span>
+                      )}
                     </span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
+                    <Icon
+                      name="right"
+                      class="size-5 shrink-0 text-accent transition-transform duration-160 ease-out group-hover:translate-x-0.5"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     )}
   </section>
 </Base>

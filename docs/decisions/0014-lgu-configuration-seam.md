@@ -1,8 +1,8 @@
 # 0014: LGU configuration seam for template reuse
 
-- Status: Proposed
+- Status: Accepted (2026-12-06)
 - Date: 2026-11-14
-- Approval: requested from the lead and @STR4T-coder.
+- Approval: @Zyxavy approved on 2026-12-06.
 
 ## Context
 
