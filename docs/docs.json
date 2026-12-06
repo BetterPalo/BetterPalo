@@ -11,6 +11,7 @@
         "pages": [
           "index",
           "architecture",
+          "design/DESIGN",
           "data-sources",
           "page-review-checklist",
           "licensing",

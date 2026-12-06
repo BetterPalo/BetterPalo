@@ -10,13 +10,15 @@ interface Props {
   label: string;
   value?: string | null;
   valueLang?: string;
+  /** Label above the value, for narrow columns (the guide steps). */
+  stacked?: boolean;
 }
 
-const { lang, label, value, valueLang } = Astro.props;
+const { lang, label, value, valueLang, stacked = false } = Astro.props;
 ---
 
-<div class="grid gap-x-3 sm:grid-cols-[10rem_1fr]">
-  <dt class="font-bold">{label}</dt>
+<div class:list={['grid gap-x-3', stacked ? 'content-start' : 'sm:grid-cols-[10rem_1fr]']}>
+  <dt class:list={['font-bold', stacked && 'text-[0.8125rem] text-fg-soft']}>{label}</dt>
   <dd>
     {Astro.slots.has('default') ? (
       <slot />

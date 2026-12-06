@@ -61,6 +61,18 @@ export async function listOffices(): Promise<Office[]> {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Offices shown as home-page hotlines, in order of urgency (disaster response first). */
+export const hotlineOfficeIds = ['mdrrmo', 'traffic', 'health', 'social-welfare'] as const;
+
+/** Verified hotline offices that have a phone, in `hotlineOfficeIds` order. */
+export async function listHotlines(): Promise<(Office & { phone: string })[]> {
+  const offices = await listOffices();
+  return hotlineOfficeIds.flatMap((id) => {
+    const office = offices.find((o) => o.id === id);
+    return office?.phone ? [{ ...office, phone: office.phone }] : [];
+  });
+}
+
 /** Only verified items; the page says what is still being checked. */
 export async function listOfficials(): Promise<Official[]> {
   const [real, samples] = await Promise.all([

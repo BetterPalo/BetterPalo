@@ -133,11 +133,6 @@ const before: Array<[Lang, Key, string]> = [
   ['en', 'home.offices.population', 'Population (2024)'],
   [
     'en',
-    'home.step.1.body',
-    "Each service starts from its page in the Palo Citizen's Charter 2026.",
-  ],
-  [
-    'en',
     'home.sources.sub',
     'BetterPalo complements official channels; it does not replace them. These are the documents and sites behind every guide.',
   ],
@@ -234,11 +229,6 @@ const before: Array<[Lang, Key, string]> = [
     "Nakalista ayon sa opisina ang mga serbisyo ng munisipyo sa Citizen's Charter.",
   ],
   ['fil', 'home.offices.population', 'Populasyon (2024)'],
-  [
-    'fil',
-    'home.step.1.body',
-    "Nagsisimula ang bawat serbisyo sa pahina nito sa Palo Citizen's Charter 2026.",
-  ],
   [
     'fil',
     'home.sources.sub',

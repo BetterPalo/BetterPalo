@@ -1,19 +1,19 @@
 ---
-// Home page for both languages: the White Portal landing page (DESIGN.md).
+// Home page for both languages: the White Portal landing page (docs/design/DESIGN.md).
 // Facts come from src/lib/site-facts.ts. Shortcut chips and the sample-sheet
 // button come from published guides, so they stay hidden until there are some.
 import Base from '../../layouts/Base.astro';
 import Glance from '../home/Glance.astro';
 import GetInTouch from '../home/GetInTouch.astro';
 import Hero from '../home/Hero.astro';
-import HowItsMade from '../home/HowItsMade.astro';
+import Hotlines from '../home/Hotlines.astro';
 import OfficesSection from '../home/OfficesSection.astro';
 import PopularServices from '../home/PopularServices.astro';
 import SheetFeature from '../home/SheetFeature.astro';
 import Sources from '../home/Sources.astro';
 import Volunteer from '../home/Volunteer.astro';
 import { t, type Lang } from '../../i18n/ui';
-import { listServices } from '../../lib/data';
+import { listHotlines, listServices } from '../../lib/data';
 import { localizedPath } from '../../lib/routes';
 
 interface Props {
@@ -28,15 +28,16 @@ const popular = services.slice(0, 3).map((service) => ({
   label: service.name,
 }));
 const sampleHref = popular[0]?.href;
+const hasHotlines = (await listHotlines()).length > 0;
 ---
 
 <Base title={t(lang, 'home.title')} lang={lang} description={t(lang, 'home.lead')} width="full">
-  <Hero lang={lang} popular={popular} />
+  <Hero lang={lang} popular={popular} hasHotlines={hasHotlines} />
+  <Hotlines lang={lang} />
   <SheetFeature lang={lang} sampleHref={sampleHref} />
   <PopularServices lang={lang} />
   <Glance lang={lang} />
   <OfficesSection lang={lang} />
-  <HowItsMade lang={lang} />
   <Sources lang={lang} />
   <GetInTouch lang={lang} />
   <Volunteer lang={lang} />

@@ -102,15 +102,15 @@ async function audit() {
   );
   check('GET /sitemap-index.xml is XML', sitemap.body.includes('<sitemapindex'));
 
-  const favicon = await get('/favicon.svg');
+  const favicon = await get('/favicon.ico');
   check(
-    'GET /favicon.svg returns 200',
+    'GET /favicon.ico returns 200',
     favicon.response.status === 200,
     String(favicon.response.status),
   );
   check(
-    'GET /favicon.svg is an SVG',
-    (favicon.response.headers.get('content-type') ?? '').includes('image/svg+xml'),
+    'GET /favicon.ico is an icon',
+    (favicon.response.headers.get('content-type') ?? '').includes('icon'),
     favicon.response.headers.get('content-type') ?? 'no Content-Type',
   );
 

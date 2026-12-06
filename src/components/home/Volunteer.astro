@@ -1,6 +1,8 @@
 ---
-// Closing call to action: a flag-and-sun poster beside the volunteer pitch.
+// Closing call to action: the BetterPalo seal on a flag-blue poster beside the volunteer pitch.
+import { Image } from 'astro:assets';
 import Button from '../Button.astro';
+import seal from '../../assets/seal.png';
 import { t, type Lang } from '../../i18n/ui';
 import { localizedPath, routeExists } from '../../lib/routes';
 import { REPO_URL } from '../../lib/site';
@@ -20,7 +22,13 @@ const href = routeExists('/contribute/') ? localizedPath(lang, '/contribute/') :
       class="relative mx-auto grid aspect-square w-full max-w-88 place-items-center overflow-hidden bg-flag"
       aria-hidden="true"
     >
-      <img src="/favicon.svg" alt="" width="512" height="512" class="w-[86%]" />
+      <Image
+        src={seal}
+        alt=""
+        widths={[300, 512]}
+        sizes="(min-width: 58rem) 19rem, 76vw"
+        class="w-[86%] [clip-path:circle(50%)]"
+      />
     </div>
     <div>
       <h2 id="cta-title" class="text-[clamp(2rem,4.6vw,3.75rem)] leading-[0.98] tracking-display">

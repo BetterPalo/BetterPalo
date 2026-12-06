@@ -27,7 +27,7 @@ total transfer for a service guide, and at most 60 KB of HTML and CSS per page.
   body stay on the system font stack.
 - No other weights, styles, or families. Adding one needs a new ADR that shows
   its size against the budget.
-- `DESIGN.md` is where the type scale and tracking live.
+- `docs/design/DESIGN.md` is where the type scale and tracking live.
 
 ## Consequences
 

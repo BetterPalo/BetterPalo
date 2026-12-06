@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
 /* Display face: Inter Tight 800, Latin subset only (~23 KB woff2). Body text stays on the
-   system stack. See DESIGN.md "Typography" and the ADR 0010 font amendment. */
+   system stack. See docs/design/DESIGN.md "Typography" and the ADR 0010 font amendment. */
 @import '@fontsource/inter-tight/latin-800.css';
 
-/* White Portal design tokens. DESIGN.md is the normative spec; change both together. */
+/* White Portal design tokens. docs/design/DESIGN.md is the normative spec; change both together. */
 
 @theme {
   /* Square-edged system: no rounded corners anywhere. */
@@ -255,7 +255,7 @@
   [data-guide] h2 + p {
     display: none;
   }
-  /* DESIGN.md "Printable service sheet": uppercase flag-blue labels with icons. */
+  /* docs/design/DESIGN.md "Printable service sheet": uppercase flag-blue labels with icons. */
   [data-guide] [data-sheet-card] h3 {
     color: var(--color-flag);
     text-transform: uppercase;

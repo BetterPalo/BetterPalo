@@ -1,7 +1,9 @@
 ---
-// Sticky site header (DESIGN.md "Navigation"): brand, primary nav, EN/FIL
+// Sticky site header (docs/design/DESIGN.md "Navigation"): brand, primary nav, EN/FIL
 // switch, and the Find button. The menu is a native popover, so it opens with
 // no JavaScript; from 66rem the same list shows inline.
+import { Image } from 'astro:assets';
+import seal from '../assets/seal.png';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { languages, t, type Lang } from '../i18n/ui';
@@ -39,7 +41,14 @@ const findHref = localizedPath(lang, SEARCH_PATH);
   <div class="mx-auto flex min-h-17 max-w-wrap items-center gap-2 px-gutter sm:gap-4">
     <a href={home} class="flex shrink-0 items-center gap-4 text-paper no-underline">
       <span class="flex items-center gap-2 font-display text-[1.15rem] font-extrabold tracking-display">
-        <img src="/favicon.svg" alt="" width="512" height="512" class="size-10" />
+        <Image
+          src={seal}
+          alt=""
+          width={40}
+          densities={[1, 2]}
+          class="size-10 [clip-path:circle(50%)]"
+          loading="eager"
+        />
         {t(lang, 'site.name')}
       </span>
       <span class="hidden border-l border-paper/30 pl-4 font-display text-[1.15rem] font-extrabold tracking-display text-sun min-[40rem]:block">

@@ -117,7 +117,7 @@ sources.
 | `docs/data-sources.md` | Keep the source hierarchy and rules; empty the register and source leads and add your own |
 | `docs/research/` | Palo's Charter inventory. Delete it and write your own inventory |
 | `docs/decisions/` | The decision history of this project. ADRs 0006, 0007, 0010, 0012, 0013, and 0014 describe design you inherit and can stay as reference. Palo-specific ADRs (0005, 0009) should be rewritten or removed. Number your own decisions from where you start |
-| `PRODUCT.md`, `DESIGN.md` | Rewrite `PRODUCT.md`. `DESIGN.md` is the visual system; keep it, or restyle it in `src/styles/global.css` and update the document to match |
+| `PRODUCT.md`, `docs/design/DESIGN.md`, `DESIGN.md` | Rewrite `PRODUCT.md`. `docs/design/DESIGN.md` is the visual system and `DESIGN.md` is its compact map; keep them, or restyle in `src/styles/global.css` and update both to match |
 | `README.md`, `CONTRIBUTING.md` | Describe your project. Keep the set-up steps |
 
 ## Step 4: GitHub settings
