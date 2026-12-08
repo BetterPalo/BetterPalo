@@ -2,14 +2,13 @@
 title: Contrast audit
 ---
 
-A written WCAG 2.1 AA contrast check of the White Portal pairings (#5). axe
-already passes on every page in the e2e suite, but axe only checks the text it
-can see in one render. This table covers every color pairing the design system
-allows, including hover states and the ones axe cannot measure, such as text on
-a blended background.
+A WCAG 2.1 AA contrast check of selected White Portal color pairs (#5).
+The ratios compare colors from `src/styles/global.css`. Use a browser to
+check the actual adjacent colors when a control has a transparent background
+or appears over artwork.
 
-Checked on 2026-12-06 against the tokens in `src/styles/global.css`, with the
-WCAG 2.1 relative-luminance formula. Rerun this when a token changes.
+Ratios checked on 2026-12-08 with the WCAG 2.1 relative luminance formula.
+Recheck the affected pairings when a token or surface changes.
 
 ## Thresholds
 
@@ -19,7 +18,8 @@ WCAG 2.1 relative-luminance formula. Rerun this when a token changes.
 
 ## Results
 
-All pairings pass. The lowest text pairing is the search placeholder at 4.99:1.
+The listed text pairings pass. The default focus ring needs a stronger color
+where it sits against wash.
 
 | Pairing | Where | Foreground | Background | Ratio | Needs | Result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ All pairings pass. The lowest text pairing is the search placeholder at 4.99:1.
 | Notice bar "Unofficial." | Every page | `#fcd116` sun | `#0a0a0a` ink | 13.45 | 4.5 | Pass |
 | Notice bar report link | Every page | `#ffffff` paper | `#0a0a0a` ink | 19.80 | 4.5 | Pass |
 | Search placeholder | Home and search forms | `#6b6b66` | `#f4f7fc` wash | 4.99 | 4.5 | Pass |
-| Placeholder on dark fields | Reserved for Night | `#9a9a94` | `#161718` ink-raised | 6.35 | 4.5 | Pass |
+| Placeholder on dark fields | Ink section role | `#9a9a94` | `#161718` ink-raised | 6.35 | 4.5 | Pass |
 | Body text | Everywhere | `#0a0a0a` ink | `#ffffff` paper | 19.80 | 4.5 | Pass |
 | Muted text | Leads, sources, dates | `#5a5a58` muted | `#ffffff` paper | 6.91 | 4.5 | Pass |
 | Muted text on wash | Wash bands | `#5a5a58` muted | `#f4f7fc` wash | 6.44 | 4.5 | Pass |
@@ -45,7 +45,10 @@ All pairings pass. The lowest text pairing is the search placeholder at 4.99:1.
 | Bright accent on ink | `inv` bands, footer tagline | `#0096ff` flag-bright | `#0a0a0a` ink | 6.42 | 4.5 | Pass |
 | Footer text | Footer | `#b4b4b0` stone | `#0a0a0a` ink | 9.52 | 4.5 | Pass |
 | Text on bright fills | `on-accent` in `inv` bands | `#0a0a0a` ink | `#0096ff` flag-bright | 6.42 | 4.5 | Pass |
-| Focus ring on paper | Every focusable element | `#0096ff` flag-bright | `#ffffff` paper | 3.09 | 3 (non-text) | Pass |
+| Text on yellow fills | `on-accent` in `inv-flag` bands | `#00226e` flag-deep | `#fcd116` sun | 9.82 | 4.5 | Pass |
+| Focus ring on paper | Default outline against paper | `#0096ff` flag-bright | `#ffffff` paper | 3.09 | 3 (non-text) | Pass |
+| Focus ring on wash | Default outline against wash | `#0096ff` flag-bright | `#f4f7fc` wash | 2.87 | 3 (non-text) | Fail |
+| Focus ring on flag blue | Default outline against blue | `#0096ff` flag-bright | `#0038a8` flag | 3.19 | 3 (non-text) | Pass |
 | Focus ring on the nav | Header controls | `#0096ff` flag-bright | `#00226e` flag-deep | 4.68 | 3 (non-text) | Pass |
 
 ## Pairings that are not allowed

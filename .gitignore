@@ -14,6 +14,7 @@ CLAUDE.md
 .claude
 .codex
 skills-lock.json
+.agents
 
 # Build output
 dist/
