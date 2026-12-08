@@ -1,5 +1,6 @@
 ---
 title: Usability test script
+hidden: true
 ---
 
 Archived script for [#58](https://github.com/BetterPalo/BetterPalo/issues/58).

@@ -1,5 +1,6 @@
 ---
 title: Soft launch announcement (draft)
+hidden: true
 ---
 
 Archived draft for [#61](https://github.com/BetterPalo/BetterPalo/issues/61).
