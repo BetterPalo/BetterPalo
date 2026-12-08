@@ -5,6 +5,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteNotice from '../components/SiteNotice.astro';
 import { t, type Lang } from '../i18n/ui';
+import { defaultLang } from '../i18n/locales';
+import type { Service } from '../lib/data';
 
 interface Props {
   title: string;
@@ -23,17 +25,19 @@ interface Props {
   report?: string;
   /** Put this page in the search index. Only guides and offices are searchable (#34). */
   searchable?: boolean;
+  guide?: Service;
 }
 
 const {
   title,
-  lang = 'en',
+  lang = defaultLang,
   description,
   noindex = false,
   width = 'prose',
   og,
   report,
   searchable = false,
+  guide,
 } = Astro.props;
 // Built from the configured site URL, never the request host, so workers.dev and
 // the final domain do not compete in search results (#91).
@@ -82,7 +86,7 @@ const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : undefined;
       {t(lang, 'site.skip')}
     </a>
     <SiteNotice lang={lang} report={report} />
-    <SiteHeader lang={lang} />
+    <SiteHeader lang={lang} guide={guide} />
     <slot name="below-header" />
     <main
       id="main"

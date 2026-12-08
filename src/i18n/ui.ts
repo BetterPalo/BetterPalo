@@ -1,13 +1,12 @@
 import { lgu } from '../config/lgu';
+import { defaultLang, type Lang } from './locales';
+
+export type { Lang } from './locales';
 import { fillPlaceholders, placeholderValues, type LguConfig } from '../lib/lgu';
 
 // Strings may use the placeholders in `placeholders` (src/lib/lgu.ts), written as {place},
 // {lguPhrase}, and so on. `t()` fills them from src/config/lgu.ts. Never write an LGU name,
 // province, or figure in this file.
-
-export const languages = { en: 'English', fil: 'Filipino' } as const;
-export type Lang = keyof typeof languages;
-export const defaultLang: Lang = 'en';
 
 const en = {
   'site.name': '{brand}',
@@ -1173,9 +1172,9 @@ export interface Lookup {
 export function lookup(lang: Lang, key: string): Lookup | undefined {
   const fallback = (en as Record<string, string>)[key];
   if (fallback === undefined) return undefined;
-  if (lang === 'en') return { text: fillPlaceholders(fallback, values.en), translated: true };
-  const value = (fil as Record<string, string>)[key];
-  return value === undefined
-    ? { text: fillPlaceholders(fallback, values.fil), translated: false }
-    : { text: fillPlaceholders(value, values.fil), translated: true };
+  const value = ui[lang][key as Key];
+  return {
+    text: fillPlaceholders(value ?? fallback, values[lang]),
+    translated: lang === defaultLang || value !== undefined,
+  };
 }

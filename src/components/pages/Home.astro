@@ -14,7 +14,7 @@ import Sources from '../home/Sources.astro';
 import Volunteer from '../home/Volunteer.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { listHotlines, listServices } from '../../lib/data';
-import { localizedPath } from '../../lib/routes';
+import { guidePath } from '../../lib/routes';
 
 interface Props {
   lang: Lang;
@@ -24,7 +24,7 @@ const { lang } = Astro.props;
 
 const services = await listServices();
 const popular = services.slice(0, 3).map((service) => ({
-  href: localizedPath(lang, `/services/${service.id}/`),
+  href: guidePath(lang, service),
   label: service.name,
 }));
 const sampleHref = popular[0]?.href;

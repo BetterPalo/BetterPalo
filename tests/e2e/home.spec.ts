@@ -114,7 +114,7 @@ test('the Filipino home page is in Filipino and links to Filipino pages', async 
   ).toBeVisible();
   await expect(
     page.getByRole('region', { name: 'Mga sikat na serbisyo.' }).getByRole('link').first(),
-  ).toHaveAttribute('href', '/fil/services/');
+  ).toHaveAttribute('href', /^\/fil\/services\/(?:#[a-z-]+)?$/);
 });
 
 test('the home page has no accessibility violations on a phone and a laptop', async ({ page }) => {

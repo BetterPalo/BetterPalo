@@ -7,9 +7,9 @@ import Icon from '../Icon.astro';
 import SourceNote from '../SourceNote.astro';
 import NotStated from '../guide/NotStated.astro';
 import { t, type Lang } from '../../i18n/ui';
-import { listOffices, listOfficials, listServices } from '../../lib/data';
+import { listOfficials, listServiceDirectory } from '../../lib/data';
 import { telHref } from '../../lib/guide';
-import { localizedPath } from '../../lib/routes';
+import { guidePath } from '../../lib/routes';
 
 interface Props {
   lang: Lang;
@@ -18,10 +18,9 @@ interface Props {
 const { lang } = Astro.props;
 // Office and official names are English data on the Filipino page (D6).
 const dataLang = lang === 'en' ? undefined : 'en';
-const [verifiedOffices, officials, services] = await Promise.all([
-  listOffices(),
+const [{ offices: verifiedOffices }, officials] = await Promise.all([
+  listServiceDirectory(),
   listOfficials(),
-  listServices(),
 ]);
 const executive = officials.filter((o) => o.position !== 'sb-member');
 const council = officials.filter((o) => o.position === 'sb-member');
@@ -62,7 +61,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
         </h2>
         <p class="mt-3 max-w-160 text-fg-soft">{t(lang, 'offices.contactsNote')}</p>
         <ul class="mt-5 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
-          {verifiedOffices.map((o) => (
+          {verifiedOffices.map(({ office: o }) => (
             <li class="flex min-w-0 flex-col items-start justify-between gap-1 border-t border-edge py-3">
               <a
                 href={`#office-${o.id}`}
@@ -107,74 +106,71 @@ const council = officials.filter((o) => o.position === 'sb-member');
           </p>
         )}
         <ul id="offices-details" class="border-t border-edge">
-          {verifiedOffices.map((o) => {
-            const guides = services.filter((s) => s.office === o.name);
-            return (
-              <li
-                id={`office-${o.id}`}
-                class="grid gap-x-10 gap-y-4 border-b border-edge py-5 target:bg-mist/50 min-[52rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
-              >
-                <div>
-                  <h3
-                    id={`office-${o.id}-name`}
-                    class="text-[1.35rem] leading-[1.1] tracking-title"
-                    lang={dataLang}
-                  >
-                    {o.name}
-                  </h3>
-                  <p class="mt-2 max-w-160 text-fg-soft">
-                    {o.description !== null ? (
-                      <span lang={dataLang}>{o.description}</span>
-                    ) : (
-                      <NotStated lang={lang} />
-                    )}
+          {verifiedOffices.map(({ office: o, guides }) => (
+            <li
+              id={`office-${o.id}`}
+              class="grid gap-x-10 gap-y-4 border-b border-edge py-5 target:bg-mist/50 min-[52rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
+            >
+              <div>
+                <h3
+                  id={`office-${o.id}-name`}
+                  class="text-[1.35rem] leading-[1.1] tracking-title"
+                  lang={dataLang}
+                >
+                  {o.name}
+                </h3>
+                <p class="mt-2 max-w-160 text-fg-soft">
+                  {o.description !== null ? (
+                    <span lang={dataLang}>{o.description}</span>
+                  ) : (
+                    <NotStated lang={lang} />
+                  )}
+                </p>
+                <SourceNote
+                  lang={lang}
+                  source={o.source}
+                  pages={o.source_pages}
+                  lastVerified={o.last_verified}
+                />
+              </div>
+              <div class="grid content-start gap-4">
+                {o.phone !== null && (
+                  <p>
+                    <span class="block text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase">
+                      {t(lang, 'offices.phone')}
+                    </span>
+                    <a
+                      href={telHref(o.phone)}
+                      class="inline-flex min-h-11 items-center gap-2 font-display text-[1.5rem] font-extrabold tracking-title text-accent tabular-nums no-underline hover:underline"
+                    >
+                      <Icon name="phone" class="size-5" />
+                      {o.phone}
+                    </a>
                   </p>
-                  <SourceNote
-                    lang={lang}
-                    source={o.source!}
-                    pages={o.source_pages}
-                    lastVerified={o.last_verified!}
-                  />
-                </div>
-                <div class="grid content-start gap-4">
-                  {o.phone !== null && (
-                    <p>
-                      <span class="block text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase">
-                        {t(lang, 'offices.phone')}
-                      </span>
-                      <a
-                        href={telHref(o.phone)}
-                        class="inline-flex min-h-11 items-center gap-2 font-display text-[1.5rem] font-extrabold tracking-title text-accent tabular-nums no-underline hover:underline"
-                      >
-                        <Icon name="phone" class="size-5" />
-                        {o.phone}
-                      </a>
-                    </p>
-                  )}
-                  {guides.length > 0 && (
-                    <div>
-                      <span class="block text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase">
-                        {t(lang, 'offices.guides')}
-                      </span>
-                      <ul class="mt-1 grid gap-1">
-                        {guides.map((s) => (
-                          <li>
-                            <a
-                              href={localizedPath(lang, `/services/${s.id}/`)}
-                              class="group inline-flex items-start gap-1.5 font-semibold text-accent underline"
-                              lang={dataLang}
-                            >
-                              {s.name}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+                )}
+                {guides.length > 0 && (
+                  <div>
+                    <span class="block text-[0.8125rem] font-bold tracking-label text-fg-soft uppercase">
+                      {t(lang, 'offices.guides')}
+                    </span>
+                    <ul class="mt-1 grid gap-1">
+                      {guides.map((s) => (
+                        <li>
+                          <a
+                            href={guidePath(lang, s)}
+                            class="group inline-flex items-start gap-1.5 font-semibold text-accent underline"
+                            lang={dataLang}
+                          >
+                            {s.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
         </ul>
       </>
     )}
@@ -232,9 +228,9 @@ const council = officials.filter((o) => o.position === 'sb-member');
                       )}
                       <SourceNote
                         lang={lang}
-                        source={official.source!}
+                        source={official.source}
                         pages={official.source_pages}
-                        lastVerified={official.last_verified!}
+                        lastVerified={official.last_verified}
                       />
                     </li>
                   ))}

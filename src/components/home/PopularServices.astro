@@ -5,8 +5,8 @@ import IconWell from './IconWell.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { localizedPath, routeExists } from '../../lib/routes';
 import { formatNumber, servicesOf } from '../../lib/site-facts';
-import { listOffices, listServices } from '../../lib/data';
-import { groupServices, serviceCategories } from '../../lib/service-categories';
+import { listServiceDirectory } from '../../lib/data';
+import { serviceCategories } from '../../lib/service-directory';
 
 interface Props {
   lang: Lang;
@@ -16,8 +16,8 @@ const { lang } = Astro.props;
 
 const href = routeExists('/services/') ? localizedPath(lang, '/services/') : undefined;
 const DirectoryLink = href ? 'a' : 'div';
-const [services, offices] = await Promise.all([listServices(), listOffices()]);
-const publishedCategories = new Set(groupServices(services, offices).map(({ key }) => key));
+const { services, categories } = await listServiceDirectory();
+const publishedCategories = new Set(categories.map(({ key }) => key));
 
 const base = 'group flex h-full items-center gap-4 border px-6 py-[1.4rem] no-underline';
 const plain = 'border-edge bg-surface text-fg';

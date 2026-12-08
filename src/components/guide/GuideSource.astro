@@ -2,7 +2,6 @@
 // Where the guide comes from: the source link (opened at the first recorded page),
 // the edition and dates, the verifier, and the report link (ADR 0006).
 import GuideField from './GuideField.astro';
-import NotStated from './NotStated.astro';
 import Icon from '../Icon.astro';
 import SectionHead from '../SectionHead.astro';
 import { t, type Lang } from '../../i18n/ui';
@@ -37,21 +36,15 @@ const qrPath = qr.data
   />
 
   <div class="border border-t-6 border-edge border-t-frame bg-surface p-6">
-    {service.source !== null ? (
-      <a
-        id="guide-source-link"
-        href={sourceHref(service.source, service.source_pages)}
-        rel="external"
-        class="inline-flex items-center gap-2 font-bold text-accent underline decoration-2 wrap-anywhere"
-      >
-        {t(lang, 'guide.source.link')}
-        <Icon name="ne" class="size-4" />
-      </a>
-    ) : (
-      <p>
-        <NotStated lang={lang} />
-      </p>
-    )}
+    <a
+      id="guide-source-link"
+      href={sourceHref(service.source, service.source_pages)}
+      rel="external"
+      class="inline-flex items-center gap-2 font-bold text-accent underline decoration-2 wrap-anywhere"
+    >
+      {t(lang, 'guide.source.link')}
+      <Icon name="ne" class="size-4" />
+    </a>
 
     <dl class="mt-4 grid gap-1">
       <GuideField
@@ -70,12 +63,12 @@ const qrPath = qr.data
       <GuideField
         lang={lang}
         label={t(lang, 'guide.source.retrieved')}
-        value={service.retrieved ? formatDate(service.retrieved, lang) : null}
+        value={formatDate(service.retrieved, lang)}
       />
       <GuideField
         lang={lang}
         label={t(lang, 'guide.lastVerified')}
-        value={service.last_verified ? formatDate(service.last_verified, lang) : null}
+        value={formatDate(service.last_verified, lang)}
       />
       <GuideField
         lang={lang}

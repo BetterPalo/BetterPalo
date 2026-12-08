@@ -88,7 +88,7 @@ const stats = [
                   {fact.value}
                 </span>
                 <a
-                  href={sourceHref(fact.source!, fact.source_pages)}
+                  href={sourceHref(fact.source, fact.source_pages)}
                   rel="external"
                   class="mt-1 inline-block text-[0.8125rem] text-accent underline"
                 >
@@ -198,9 +198,9 @@ const stats = [
               {sources.map((b) => (
                 <SourceNote
                   lang={lang}
-                  source={b.source!}
+                  source={b.source}
                   pages={b.source_pages}
-                  lastVerified={b.last_verified!}
+                  lastVerified={b.last_verified}
                 />
               ))}
             </>

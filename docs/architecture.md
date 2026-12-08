@@ -32,11 +32,14 @@ src/
   lib/
     lgu.ts               config type, derived terms, placeholder values
     schemas/             Zod schemas (plain TypeScript, unit-tested)
-    publishing.ts        the verified-only publishing gate
+    publishing.ts        shared verification fields and published record types
     data.ts              the only module that reads content collections
+    service-directory.ts resolves published guides against verified offices
+    routes.ts            published page variants and sitemap entries
+    search-session.ts    query ordering and pagination for browser search
     guide.ts             helpers for the guide page: source page links, dates
     sample-content.ts    the SAMPLE_CONTENT flag (off by default)
-  i18n/ui.ts             interface strings for en and fil, with placeholders
+  i18n/                 locale metadata and interface strings with placeholders
   layouts/               page shells (Base.astro)
   components/            .astro components; React islands as .tsx (register
                          @astrojs/react in astro.config.mjs with the first one)
@@ -151,6 +154,14 @@ Never write a place name or a figure in `src/i18n/ui.ts`. Add a placeholder in
 - Every guide page shows its provenance fields (source, edition, pages,
   retrieved, last verified, verified by) and the report link.
 
+## Guide-to-office relationships
+
+The build matches the Charter's office name on a published guide to the verified
+office directory. One matching name supplies the same office to the guide
+sheet, office backlinks, and service categories. A missing or ambiguous match
+keeps the guide visible under Other offices without an assigned office contact
+or backlink. The guide still shows the Charter's wording.
+
 ## Rules that keep a backend easy to add
 
 v1 builds none of these. Following the rules means adding them later is a
@@ -210,6 +221,18 @@ ADR 0010 under "Future direction".
 - A service guide's Filipino page (`/fil/services/<id>/`) shows Filipino labels
   around the English guide content, with the `translation-pending` notice, until
   the guide is translated (#59).
+
+- Astro and the XML sitemap use the locale metadata in `src/i18n/locales.ts`.
+  The route inventory shares page availability between the language switch,
+  guide links, and the HTML sitemap. The switch uses the requested locale's
+  home when no matching route exists. A localized route can still show
+  source text marked as translation pending.
+
+## Search
+
+Pagefind loads in the browser on demand. The search session controls which
+query can publish results and where a failed page can be retried. The page
+handles the search URL, status text, and focus.
 
 ## Deployment
 

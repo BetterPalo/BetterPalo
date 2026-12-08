@@ -5,15 +5,16 @@ import GuideField from './GuideField.astro';
 import NotStated from './NotStated.astro';
 import IconWell from '../home/IconWell.astro';
 import { t, type Key, type Lang } from '../../i18n/ui';
-import { listOffices, type Service } from '../../lib/data';
+import type { Service } from '../../lib/data';
 import { telHref } from '../../lib/guide';
 
 interface Props {
   lang: Lang;
   service: Service;
+  officePhone: string | null;
 }
 
-const { lang, service } = Astro.props;
+const { lang, service, officePhone } = Astro.props;
 const dataLang = lang === 'en' ? undefined : 'en';
 
 const formKey = {
@@ -29,8 +30,6 @@ const requirementsHaveMissing = service.requirements.some(
 const feesHaveMissing = service.fees.some(
   (f) => f.purpose === null || f.where_to_pay === null || f.conditions === null,
 );
-// The handling office's verified phone (#97). No verified office, no number.
-const officePhone = (await listOffices()).find((o) => o.name === service.office)?.phone ?? null;
 const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location == null);
 ---
 

@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { guideVerificationFields } from '../publishing';
 
 /** A string the source states, or null when the source doesn't say. */
 const stated = z.string().trim().min(1).nullable();
@@ -106,15 +107,7 @@ export const serviceSchema = z
   })
   .superRefine((s, ctx) => {
     if (s.status !== 'verified') return;
-    const required = [
-      'source',
-      'edition',
-      'retrieved',
-      'verified_by',
-      'last_verified',
-      'office',
-    ] as const;
-    for (const key of required) {
+    for (const key of guideVerificationFields) {
       if (s[key] === null) {
         ctx.addIssue({
           code: 'custom',

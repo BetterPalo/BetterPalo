@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { verificationFields } from '../publishing';
 import { statuses } from './service';
 
 /** A string the source states, or null when the source doesn't say. */
@@ -131,8 +132,7 @@ export const tourismSpotSchema = z
       });
     }
     if (spot.status !== 'verified') return;
-    const required = ['source', 'retrieved', 'verified_by', 'last_verified'] as const;
-    for (const key of required) {
+    for (const key of verificationFields) {
       if (spot[key] === null) {
         ctx.addIssue({
           code: 'custom',

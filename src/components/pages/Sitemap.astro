@@ -1,81 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { languages, t, type Lang } from '../../i18n/ui';
+import { t, type Lang } from '../../i18n/ui';
 import { listServices } from '../../lib/data';
-import {
-  areaOf,
-  filVariantOf,
-  labelFor,
-  listEnglishPaths,
-  type Area,
-  type PageLabel,
-} from '../../lib/routes';
+import { areas, routeAlternates, sitemapEntries } from '../../lib/routes';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-
-/** The same page in the other language, when that page file exists. */
-interface Alternate {
-  path: string;
-  lang: Lang;
-  name: string;
-}
-
-/** One line of the sitemap, written for the language being read. */
-interface Entry {
-  /** URL in this language, falling back to English while it is untranslated. */
-  path: string;
-  alternate: Alternate | null;
-  label: PageLabel;
-  /** A quiet second line, such as the office a service guide belongs to. */
-  detail?: string;
-}
-
-const areas: Area[] = ['services', 'offices', 'about', 'site'];
-const services = await listServices();
-
-/** One line of the sitemap, in this language, for a page published in English. */
-function toEntry(enPath: string, label: PageLabel, detail?: string): Entry {
-  const fil = filVariantOf(enPath);
-  if (lang === 'en') {
-    return {
-      path: enPath,
-      alternate: fil ? { path: fil, lang: 'fil', name: languages.fil } : null,
-      label,
-      detail,
-    };
-  }
-  return {
-    path: fil ?? enPath,
-    alternate: fil ? { path: enPath, lang: 'en', name: languages.en } : null,
-    // An English label, or an English-only page, is pending translation here.
-    label: { ...label, pending: label.pending || fil === null },
-    detail,
-  };
-}
-
-const entries: Record<Area, Entry[]> = { services: [], offices: [], about: [], site: [] };
-
-// Static English pages come from the page files; the content collection below
-// lists the service guides, which are the pages that actually get built for it.
-for (const route of listEnglishPaths()) {
-  entries[areaOf(route)].push(toEntry(route, labelFor(lang, route)));
-}
-for (const service of services) {
-  entries.services.push(
-    toEntry(
-      `/services/${service.id}/`,
-      { text: service.name, pending: lang !== 'en' },
-      service.office ?? t(lang, 'missing.stated'),
-    ),
-  );
-}
-
-const otherLang: Lang = lang === 'en' ? 'fil' : 'en';
-const switchPath = (lang === 'en' ? filVariantOf('/sitemap/') : '/sitemap/') ?? '/sitemap/';
+const entries = sitemapEntries(lang, await listServices());
+const sitemapAlternates = routeAlternates(lang, '/sitemap/');
 ---
 
 <Base title={t(lang, 'sitemap.title')} lang={lang} description={t(lang, 'sitemap.lead')}>
@@ -84,14 +19,19 @@ const switchPath = (lang === 'en' ? filVariantOf('/sitemap/') : '/sitemap/') ?? 
 
   <p class="mt-3 text-sm text-fg-soft">
     {t(lang, 'sitemap.lang')}
-    <a
-      href={switchPath}
-      hreflang={otherLang}
-      lang={otherLang}
-      class="ml-1 underline underline-offset-2"
-    >
-      {languages[otherLang]}
-    </a>
+    {sitemapAlternates.map(
+      (alternate) =>
+        alternate.path && (
+          <a
+            href={alternate.path}
+            hreflang={alternate.lang}
+            lang={alternate.lang}
+            class="ml-1 underline underline-offset-2"
+          >
+            {alternate.name}
+          </a>
+        ),
+    )}
   </p>
 
   {areas.map((area) => (
@@ -100,7 +40,7 @@ const switchPath = (lang === 'en' ? filVariantOf('/sitemap/') : '/sitemap/') ?? 
         id={`area-${area}`}
         class="border-b border-edge pb-2 text-xs font-semibold tracking-label text-fg-soft uppercase"
       >
-        {t(lang, `sitemap.area.${area}` as Parameters<typeof t>[1])}
+        {t(lang, `sitemap.area.${area}`)}
       </h2>
       {entries[area].length === 0 ? (
         <p class="mt-3 text-sm text-fg-soft">{t(lang, 'sitemap.empty')}</p>
@@ -117,15 +57,18 @@ const switchPath = (lang === 'en' ? filVariantOf('/sitemap/') : '/sitemap/') ?? 
                 )}
                 {entry.detail && <span class="block text-sm text-fg-soft">{entry.detail}</span>}
               </div>
-              {entry.alternate && (
-                <a
-                  href={entry.alternate.path}
-                  hreflang={entry.alternate.lang}
-                  lang={entry.alternate.lang}
-                  class="shrink-0 text-xs font-medium text-fg-soft underline underline-offset-2"
-                >
-                  {entry.alternate.name}
-                </a>
+              {entry.alternates.map(
+                (alternate) =>
+                  alternate.path && (
+                    <a
+                      href={alternate.path}
+                      hreflang={alternate.lang}
+                      lang={alternate.lang}
+                      class="shrink-0 text-xs font-medium text-fg-soft underline underline-offset-2"
+                    >
+                      {alternate.name}
+                    </a>
+                  ),
               )}
             </li>
           ))}

@@ -3,11 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import PageHero from '../PageHero.astro';
 import PageLinks from '../PageLinks.astro';
-import { listOffices, listServices } from '../../lib/data';
+import { listServiceDirectory } from '../../lib/data';
 import { formatDate, isoDate } from '../../lib/guide';
-import { groupServices } from '../../lib/service-categories';
 import { t, type Lang } from '../../i18n/ui';
-import { localizedPath, routeExists } from '../../lib/routes';
+import { guidePath, localizedPath, routeExists } from '../../lib/routes';
 import { charter } from '../../lib/site-facts';
 
 interface Props {
@@ -16,10 +15,9 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const [services, offices] = await Promise.all([listServices(), listOffices()]);
-const categories = groupServices(services, offices);
+const { services, categories } = await listServiceDirectory();
 // Guide names and offices are English source text on the Filipino page.
-const srcLang = lang === 'fil' ? 'en' : undefined;
+const srcLang = lang === 'en' ? undefined : 'en';
 ---
 
 <Base
@@ -102,7 +100,7 @@ const srcLang = lang === 'fil' ? 'en' : undefined;
                   {guides.map((service) => (
                     <li>
                       <a
-                        href={localizedPath(lang, `/services/${service.id}/`)}
+                        href={guidePath(lang, service)}
                         class="group flex min-h-11 items-center justify-between gap-4 py-2 no-underline hover:text-accent"
                       >
                         <span class="min-w-0">

@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { directoryVerificationFields } from '../publishing';
 import { pageNumbers, pagesRunUpward, statuses } from './service';
 
 const stated = z.string().trim().min(1).nullable();
@@ -38,8 +39,7 @@ export type Provenance = {
 /** A verified item needs every provenance field and a level 1 to 3 source. */
 export function checkVerified(item: Provenance, ctx: z.RefinementCtx): void {
   if (item.status !== 'verified') return;
-  const required = ['source', 'source_level', 'retrieved', 'verified_by', 'last_verified'] as const;
-  for (const key of required) {
+  for (const key of directoryVerificationFields) {
     if (item[key] === null) {
       ctx.addIssue({
         code: 'custom',

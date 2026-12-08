@@ -94,6 +94,8 @@ const servicesHref = localizedPath(lang, '/services/');
 </Base>
 
 <script>
+  import { searchSession, type SearchState } from '../../lib/search-session';
+
   interface PagefindResult {
     url: string;
     excerpt: string;
@@ -103,20 +105,30 @@ const servicesHref = localizedPath(lang, '/services/');
     search: (q: string) => Promise<{ results: SearchHit[] }>;
   }
   type SearchHit = { data: () => Promise<PagefindResult> };
-  type SearchResults = { query: string; hits: SearchHit[]; shown: number };
 
   const form = document.querySelector<HTMLFormElement>('#search-form')!;
   const input = document.querySelector<HTMLInputElement>('#search-q')!;
   const status = document.querySelector<HTMLElement>('#search-status')!;
   const list = document.querySelector<HTMLOListElement>('#search-results')!;
   const more = document.querySelector<HTMLButtonElement>('#search-more')!;
-  const pageSize = 10;
-  let current: SearchResults | undefined;
-
   let pagefind: Promise<Pagefind> | undefined;
-  // The bundle only exists after `pnpm build`; a variable path keeps Vite from resolving it.
-  const bundle = '/pagefind/pagefind.js';
-  const load = () => (pagefind ??= import(/* @vite-ignore */ bundle) as Promise<Pagefind>);
+  let importAttempts = 0;
+  function load() {
+    if (pagefind) return pagefind;
+
+    // The bundle is generated after Astro builds. Use a fresh module URL after
+    // a failed import so a cached module failure cannot block another search.
+    const attempt = importAttempts++;
+    const bundle = new URL('/pagefind/pagefind.js', location.origin);
+    if (attempt) bundle.searchParams.set('retry', String(attempt));
+    pagefind = (import(/* @vite-ignore */ bundle.href) as Promise<Pagefind>).catch(
+      (error: unknown) => {
+        pagefind = undefined;
+        throw error;
+      },
+    );
+    return pagefind;
+  }
 
   function say(key: string, n = 0, q = '', shown = 0) {
     const values = { '%n': String(n), '%q': q, '%shown': String(shown) };
@@ -148,53 +160,43 @@ const servicesHref = localizedPath(lang, '/services/');
     return li;
   }
 
-  async function appendPage(search: SearchResults, moveFocus = false) {
-    more.setAttribute('aria-disabled', 'true');
-    if (moveFocus) say('loadingMore');
-    try {
-      const data = await Promise.all(
-        search.hits.slice(search.shown, search.shown + pageSize).map((hit) => hit.data()),
-      );
-      if (current !== search) return;
-      const cards = data.map(card);
-      list.append(...cards);
-      search.shown += cards.length;
-      const total = search.hits.length;
-      more.hidden = search.shown >= total;
-      say(
-        total === 0 ? 'none' : total === 1 ? 'one' : more.hidden ? 'many' : 'more',
-        total,
-        search.query,
-        search.shown,
-      );
-      if (moveFocus) cards[0]?.querySelector('a')?.focus();
-    } catch {
-      if (current === search) say(moveFocus ? 'moreError' : 'error');
-    } finally {
-      if (current === search) more.removeAttribute('aria-disabled');
+  function render(state: SearchState<PagefindResult>) {
+    if (!('results' in state)) {
+      list.replaceChildren();
+      more.hidden = true;
+      more.removeAttribute('aria-disabled');
+      say(state.kind);
+      return;
     }
+
+    const loading = state.kind === 'loadingMore';
+    more.hidden = state.results.length >= state.total;
+    if (loading) more.setAttribute('aria-disabled', 'true');
+    else more.removeAttribute('aria-disabled');
+
+    if (state.kind !== 'ready') {
+      say(state.kind);
+      return;
+    }
+
+    const cards = state.results.slice(list.children.length).map(card);
+    list.append(...cards);
+    const { total, query, results } = state;
+    say(
+      total === 0 ? 'none' : total === 1 ? 'one' : more.hidden ? 'many' : 'more',
+      total,
+      query,
+      results.length,
+    );
+    if (state.focusNew) cards[0]?.querySelector('a')?.focus();
   }
 
-  async function run(query: string) {
-    const search: SearchResults = { query, hits: [], shown: 0 };
-    current = search;
-    list.replaceChildren();
-    more.hidden = true;
-    if (!query) return say('idle');
-    say('loading');
-    try {
-      const { results } = await (await load()).search(query);
-      if (current !== search) return;
-      search.hits = results;
-      await appendPage(search);
-    } catch {
-      if (current === search) say('error');
-    }
-  }
+  const session = searchSession<PagefindResult>(async (query) => {
+    const { results } = await (await load()).search(query);
+    return results;
+  }, render);
 
-  more.addEventListener('click', () => {
-    if (current && !more.hasAttribute('aria-disabled')) void appendPage(current, true);
-  });
+  more.addEventListener('click', () => void session.showMore());
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -203,13 +205,13 @@ const servicesHref = localizedPath(lang, '/services/');
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     history.replaceState(null, '', url);
-    void run(q);
+    void session.search(q);
   });
 
   // A search sent from the home page or a shared link arrives as ?q=.
   const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
   input.value = initial;
-  void run(initial);
+  void session.search(initial);
 </script>
 
 <style>
