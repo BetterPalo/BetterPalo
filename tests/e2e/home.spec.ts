@@ -117,6 +117,28 @@ test('the Filipino home page is in Filipino and links to Filipino pages', async 
   ).toHaveAttribute('href', /^\/fil\/services\/(?:#[a-z-]+)?$/);
 });
 
+test('the hero sun rotates in view and pauses offscreen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const sun = page.locator('[data-hero-sun] svg');
+
+  await expect(sun).toHaveCSS('animation-play-state', 'running');
+  await expect
+    .poll(() => sun.evaluate((element) => Number.parseFloat(getComputedStyle(element).rotate)))
+    .toBeGreaterThan(0);
+
+  await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
+  await expect(sun).toHaveCSS('animation-play-state', 'paused');
+});
+
+test('the hero sun stays static when reduced motion is requested', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('[data-hero-sun] svg')).toHaveCSS('animation-name', 'none');
+});
+
 test('the home page has no accessibility violations on a phone and a laptop', async ({ page }) => {
   for (const [width, height] of [
     [360, 720],

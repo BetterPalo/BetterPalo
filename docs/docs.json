@@ -10,6 +10,7 @@
         "group": "Project",
         "pages": [
           "index",
+          "roadmap",
           "architecture",
           "design/DESIGN",
           "design/contrast-audit",

@@ -9,7 +9,8 @@ makes the decisions it does.
 
 Start with the [architecture](architecture.md) page for how the site is built, or
 the [charter](charter.md) for the scope and roles. The [decisions](decisions/0005-positioning-and-phased-roadmap.md)
-record each durable choice with its reasoning.
+record each durable choice with its reasoning. The [roadmap and TODOs](roadmap.md)
+cover the next release and ongoing maintenance.
 
 These pages are also published at
 [betterpalo-betterpalo.docs7.io](https://betterpalo-betterpalo.docs7.io). The

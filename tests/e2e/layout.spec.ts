@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { lgu } from '../../src/config/lgu';
 
 // The shared layout from #35: notice, header, footer on every page, in both
@@ -8,15 +8,9 @@ const pages = ['/', '/fil/', '/sitemap/', '/fil/sitemap/', '/this-page-does-not-
 
 const REPORT = /\/issues\/new\?template=data-correction\.yml$/;
 
-async function animationsDone(page: Page) {
-  await page.waitForFunction(() =>
-    document.getAnimations().every((animation) => animation.playState === 'finished'),
-  );
-}
-
 // The site is light only. Run on a dark device too, so the page must still look light.
 test.describe('light theme on a dark device', () => {
-  test.use({ colorScheme: 'dark' });
+  test.use({ colorScheme: 'dark', reducedMotion: 'reduce' });
 
   for (const path of pages) {
     test(`${path}: notice, report link, and no axe violations`, async ({ page }) => {
@@ -25,7 +19,6 @@ test.describe('light theme on a dark device', () => {
       await expect(notice).toBeVisible();
       await expect(notice.getByRole('link')).toHaveAttribute('href', REPORT);
 
-      await animationsDone(page);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
     });

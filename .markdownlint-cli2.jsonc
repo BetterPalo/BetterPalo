@@ -1,5 +1,10 @@
 {
   "ignores": [
+    ".agents/**",
+    ".claude/**",
+    ".codex/**",
+    ".impeccable/**",
+    "CLAUDE.md",
     "docs/superpowers/**",
     ".superpowers/**",
     ".github/PULL_REQUEST_TEMPLATE.md",

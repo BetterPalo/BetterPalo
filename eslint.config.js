@@ -9,6 +9,10 @@ import globals from 'globals';
 export default defineConfig(
   {
     ignores: [
+      '.agents/',
+      '.claude/',
+      '.codex/',
+      '.impeccable/',
       'dist/',
       '.astro/',
       '.wrangler/',

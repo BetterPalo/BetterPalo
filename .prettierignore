@@ -1,3 +1,7 @@
+.agents/
+.claude/
+.codex/
+.impeccable/
 dist/
 .astro/
 .wrangler/

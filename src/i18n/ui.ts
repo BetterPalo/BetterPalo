@@ -324,7 +324,7 @@ const en = {
   'resources.title': 'Official resources',
   'resources.eyebrow': 'Official sources',
   'resources.lead': 'The documents and sites behind every guide on {brand}.',
-  'resources.officialTitle': 'Official resources',
+  'resources.officialTitle': 'Government documents and websites',
   'resources.officialBody':
     'These are the sources we use. {brand} adds to them; it does not replace them.',
   'resources.open': 'Open',
@@ -779,7 +779,7 @@ const fil: Partial<Record<Key, string>> = {
   'resources.title': 'Mga opisyal na sanggunian',
   'resources.eyebrow': 'Mga opisyal na sanggunian',
   'resources.lead': 'Mga dokumento at site sa likod ng bawat gabay sa {brand}.',
-  'resources.officialTitle': 'Mga opisyal na sanggunian',
+  'resources.officialTitle': 'Mga dokumento at website ng pamahalaan',
   'resources.officialBody':
     'Ito ang mga sanggunian na ginagamit namin. Nakadagdag lang ang {brand}; hindi nito pinapalitan ang mga ito.',
   'resources.notHandledTitle': 'Hindi sakop ng pamahalaang {lguKind}',
