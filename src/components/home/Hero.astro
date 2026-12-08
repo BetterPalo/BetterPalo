@@ -27,10 +27,17 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
 
 <section
   aria-labelledby="hero-title"
-  class="hero-grid relative overflow-hidden border-b border-edge py-[clamp(3.5rem,8vw,6.5rem)]"
+  class="hero-grid relative border-b border-edge py-[clamp(3.5rem,8vw,6.5rem)]"
 >
-  <Sun class="pointer-events-none absolute -bottom-[30rem] -left-80 w-[min(56rem,120vw)] text-flag opacity-[0.06]" />
-  <div class="wrap relative grid items-center gap-x-16 gap-y-10 min-[62rem]:grid-cols-[1.1fr_0.9fr]">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute -bottom-[min(30rem,64vw)] -left-[min(20rem,65vw)] w-[min(56rem,120vw)]"
+      data-hero-sun
+    >
+      <Sun class="hero-sun block w-full text-flag opacity-[0.06]" />
+    </div>
+  </div>
+  <div class="wrap relative grid grid-cols-1 items-center gap-x-16 gap-y-10 min-[62rem]:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
     <div>
       <p class="mb-5 text-[0.8125rem] font-bold tracking-label text-accent uppercase">
         {t(lang, 'home.eyebrow')}
@@ -70,7 +77,7 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
       )}
     </div>
 
-    <div class="border border-t-[6px] border-edge border-t-frame bg-surface p-[clamp(1.4rem,3vw,2.25rem)] shadow-lift">
+    <div class="min-w-0 border border-t-[6px] border-edge border-t-frame bg-surface p-[clamp(1.4rem,3vw,2.25rem)] shadow-lift">
       {hasSearch ? (
         <search>
           <form action={searchHref} method="get" aria-labelledby="find-title">
@@ -91,7 +98,7 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
               <button
                 type="submit"
                 aria-label={t(lang, 'home.find.submit')}
-                class="grid min-h-12 w-[3.4rem] shrink-0 place-items-center bg-accent text-on-accent hover:brightness-110"
+                class="press-feedback grid min-h-12 w-[3.4rem] shrink-0 place-items-center bg-accent text-on-accent hover:bg-flag-deep"
               >
                 <Icon name="right" class="size-5" />
               </button>
@@ -126,7 +133,43 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
   </div>
 </section>
 
+<script>
+  const sun = document.querySelector<HTMLElement>('[data-hero-sun]');
+
+  if (sun) {
+    let inView = false;
+
+    const update = () => {
+      sun.toggleAttribute('data-sun-running', inView && !document.hidden);
+    };
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    }).observe(sun);
+
+    document.addEventListener('visibilitychange', update);
+  }
+</script>
+
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-grid :global(.hero-sun) {
+      transform-origin: center;
+      animation: turn-sun 96s linear infinite paused;
+    }
+
+    [data-sun-running] :global(.hero-sun) {
+      animation-play-state: running;
+    }
+
+    @keyframes turn-sun {
+      to {
+        rotate: 1turn;
+      }
+    }
+  }
+
   /* Faint blueprint grid behind the hero (docs/design/DESIGN.md "Shapes"). */
   .hero-grid {
     background:

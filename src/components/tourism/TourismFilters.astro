@@ -3,6 +3,7 @@
 // The tourism page's script reads the data attributes; without JavaScript the
 // page's <noscript> block hides this and lists every spot unfiltered.
 import { t, type Key, type Lang } from '../../i18n/ui';
+import Icon from '../Icon.astro';
 import {
   tourismCategoryGroups,
   type TourismCategory,
@@ -21,7 +22,8 @@ const { lang, categories, groups } = Astro.props;
 
 /** `aria-pressed` styling follows the design system's chip fill. */
 const chip =
-  'inline-flex min-h-9 items-center border border-edge bg-chip-bg px-3 py-1 text-sm font-semibold text-chip-fg transition-colors duration-160 ease-out hover:border-accent hover:bg-accent hover:text-on-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent pointer-coarse:min-h-11';
+  'group inline-flex min-h-9 items-center gap-1.5 border border-edge bg-chip-bg px-3 py-1 text-sm font-semibold text-chip-fg transition-colors duration-160 ease-out hover:border-accent hover:bg-accent hover:text-on-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent pointer-coarse:min-h-11';
+const selection = 'invisible size-3.5 group-aria-pressed:visible';
 
 const legend = 'mb-2 text-[0.8125rem] font-bold tracking-label text-accent uppercase';
 ---
@@ -37,10 +39,12 @@ const legend = 'mb-2 text-[0.8125rem] font-bold tracking-label text-accent upper
         aria-pressed="true"
         aria-label={t(lang, 'tourism.filters.allGroups')}
       >
+        <Icon name="check" class={selection} />
         {t(lang, 'tourism.filters.all')}
       </button>
       {groups.map((group) => (
         <button type="button" class={chip} data-filter-group={group} aria-pressed="false">
+          <Icon name="check" class={selection} />
           {t(lang, `tourism.group.${group}` as Key)}
         </button>
       ))}
@@ -57,6 +61,7 @@ const legend = 'mb-2 text-[0.8125rem] font-bold tracking-label text-accent upper
         aria-pressed="true"
         aria-label={t(lang, 'tourism.filters.allTypes')}
       >
+        <Icon name="check" class={selection} />
         {t(lang, 'tourism.filters.all')}
       </button>
       {categories.map((category) => (
@@ -67,6 +72,7 @@ const legend = 'mb-2 text-[0.8125rem] font-bold tracking-label text-accent upper
           data-group={tourismCategoryGroups[category]}
           aria-pressed="false"
         >
+          <Icon name="check" class={selection} />
           {t(lang, `tourism.cat.${category}` as Key)}
         </button>
       ))}

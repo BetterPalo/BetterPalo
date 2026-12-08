@@ -73,7 +73,6 @@ const ogDescription = [
           {service.update_note && <span lang={dataLang}>: {service.update_note}</span>}
         </p>
       )}
-      <GuideShare lang={lang} pageUrl={pageUrl} />
     </PageHero>
 
     {lang !== 'en' && (
@@ -85,6 +84,9 @@ const ogDescription = [
     )}
 
     <GuideSheet lang={lang} service={service} />
+    <div class="no-print wrap pb-section">
+      <GuideShare lang={lang} pageUrl={pageUrl} />
+    </div>
     <GuideDetails lang={lang} service={service} />
     <GuideSource lang={lang} service={service} pageUrl={pageUrl} report={report} />
   </article>

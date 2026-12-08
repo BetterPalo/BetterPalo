@@ -54,7 +54,7 @@ test('tile counts say they are Charter counts, not published guides', async ({ p
   await expect(tiles).toContainText('Grouped by the offices that handle them');
   // "112 services in the Charter" is readable by screen readers on the featured tile.
   await expect(tiles.getByText('services in the Charter')).toHaveCount(6);
-  await expect(tiles.getByRole('link', { name: /All services/ })).toHaveAttribute(
+  await expect(tiles.getByRole('link', { name: /Browse verified guides/ })).toHaveAttribute(
     'href',
     '/services/',
   );

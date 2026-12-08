@@ -205,7 +205,7 @@ flag blue for text.
   state of flag buttons. `flag-dark` is the in-between step, used for pressed
   states.
 - **Bright Flag Blue** (`flag-bright`): the accent on ink bands and the
-  default focus ring. Check the ring against its adjacent surface. See the
+  focus ring on dark and blue sections. See the
   [contrast audit](contrast-audit.md).
 
 ### Secondary
@@ -318,9 +318,8 @@ slight rotation, because it is drawn as a real piece of paper.
 
 ### Named Rules
 
-**The Hover-Lifts Rule.** A card you can click is flat at rest. On hover its
-border turns accent, it rises 3px, and it gains Lift, over 200ms with
-`ease-lift`. Cards you can't click never move.
+**The Stable Lists Rule.** Guide and search result cards change border color
+on hover. Their position stays fixed while residents scan the list.
 
 ## Shapes
 
@@ -346,8 +345,10 @@ chosen by the team 2026-12-06), clipped to its circle wherever it appears.
   Charter").
 - **Line:** 1px outline in the foreground role. It fills with that color on hover.
 - **Ghost:** white outline on the blue nav only.
-- **Focus:** the global default is a 3px `flag-bright` outline with a 3px
-  offset. Check the adjacent surface and keep an outline that reaches 3:1.
+- **Focus:** the global outline is 3px with a 3px offset. The `--focus-ring`
+  role uses flag blue on light surfaces and bright blue on dark surfaces.
+- **Press:** shared buttons scale to 0.97 on pointer press and settle in
+  140ms. Keyboard focus and reduced motion skip the scale.
 
 ### Chips
 

@@ -165,7 +165,7 @@ Rules:
 - The Tracking Floor Rule. Display tracking never goes below -0.04em.
 - The Two-Tone Rule. Use the accent for the highlighted phrase in a two-tone heading.
 - The Display-Only Font Rule. Use Inter Tight for headings, wordmarks, titles, and large figures.
-- The Hover-Lifts Rule. A card you can click is flat at rest.
+- The Stable Lists Rule. Guide and search cards stay in place on hover.
 Elevation:
 - Lift: 0 18px 40px -26px rgb(0 34 110 / 0.35)
 - Paper: 0 30px 60px -30px rgb(0 0 0 / 0.5)

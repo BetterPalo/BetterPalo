@@ -35,7 +35,7 @@ const officePhone = (await listOffices()).find((o) => o.name === service.office)
 const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location == null);
 ---
 
-<section id="guide-sheet" class="wrap pb-section" aria-labelledby="guide-sheet-title">
+<section id="guide-sheet" class="wrap pb-6" aria-labelledby="guide-sheet-title">
   <SectionHead
     id="guide-sheet-title"
     title={t(lang, 'guide.sheet.a')}

@@ -18,8 +18,8 @@ Recheck the affected pairings when a token or surface changes.
 
 ## Results
 
-The listed text pairings pass. The default focus ring needs a stronger color
-where it sits against wash.
+The listed text and focus pairings pass. The light focus outline uses flag
+blue against paper and wash.
 
 | Pairing | Where | Foreground | Background | Ratio | Needs | Result |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -46,8 +46,8 @@ where it sits against wash.
 | Footer text | Footer | `#b4b4b0` stone | `#0a0a0a` ink | 9.52 | 4.5 | Pass |
 | Text on bright fills | `on-accent` in `inv` bands | `#0a0a0a` ink | `#0096ff` flag-bright | 6.42 | 4.5 | Pass |
 | Text on yellow fills | `on-accent` in `inv-flag` bands | `#00226e` flag-deep | `#fcd116` sun | 9.82 | 4.5 | Pass |
-| Focus ring on paper | Default outline against paper | `#0096ff` flag-bright | `#ffffff` paper | 3.09 | 3 (non-text) | Pass |
-| Focus ring on wash | Default outline against wash | `#0096ff` flag-bright | `#f4f7fc` wash | 2.87 | 3 (non-text) | Fail |
+| Focus ring on paper | Default outline against paper | `#0038a8` flag | `#ffffff` paper | 9.85 | 3 (non-text) | Pass |
+| Focus ring on wash | Default outline against wash | `#0038a8` flag | `#f4f7fc` wash | 9.18 | 3 (non-text) | Pass |
 | Focus ring on flag blue | Default outline against blue | `#0096ff` flag-bright | `#0038a8` flag | 3.19 | 3 (non-text) | Pass |
 | Focus ring on the nav | Header controls | `#0096ff` flag-bright | `#00226e` flag-deep | 4.68 | 3 (non-text) | Pass |
 

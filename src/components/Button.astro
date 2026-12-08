@@ -48,7 +48,7 @@ const sizes = {
   href={href}
   type={href ? undefined : type}
   class:list={[
-    'group inline-flex items-center justify-center gap-2.5 border font-bold no-underline transition-colors duration-160 ease-out',
+    'group press-feedback inline-flex items-center justify-center gap-2.5 border font-bold no-underline',
     variants[variant],
     sizes[size],
     className,
@@ -59,7 +59,7 @@ const sizes = {
   {icon && (
     <Icon
       name={icon}
-      class="size-4 transition-transform duration-160 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      class="size-4 motion-safe:transition-[translate] motion-safe:duration-140 motion-safe:ease-feedback motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
     />
   )}
 </Tag>
