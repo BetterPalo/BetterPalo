@@ -2,8 +2,8 @@
 title: Filipino review list
 ---
 
-For #59. What a fluent Filipino reader checks, in order of how many people
-see it.
+The [Filipino review](https://github.com/BetterPalo/BetterPalo/issues/59) is
+deferred. A fluent Filipino reader can use this checklist when the review resumes.
 
 ## 1. Interface strings
 

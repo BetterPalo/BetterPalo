@@ -12,6 +12,8 @@ Thumbs.db
 logs/
 CLAUDE.md
 .claude
+.codex
+skills-lock.json
 
 # Build output
 dist/

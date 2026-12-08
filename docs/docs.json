@@ -32,9 +32,7 @@
           "launch/readiness",
           "launch/domain-switch",
           "launch/phone-test",
-          "launch/usability-test",
           "launch/filipino-review",
-          "launch/announcement",
           "launch/tourism-photos",
           "launch/bpls-test"
         ]

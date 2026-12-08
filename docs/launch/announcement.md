@@ -2,8 +2,8 @@
 title: Soft launch announcement (draft)
 ---
 
-For #61. A draft for `@Zyxavy` to edit. Post it only when every other
-gate in #57 is done.
+Archived draft for [#61](https://github.com/BetterPalo/BetterPalo/issues/61).
+The soft launch announcement plan was dropped.
 
 ## Rules
 
@@ -25,7 +25,7 @@ gate in #57 is done.
 > See a wrong detail? Tap "Report a wrong detail" on any page (it needs a
 > free GitHub account).
 >
-> [link]
+> Visit [BetterPalo](https://betterpalo.betterpalogov.workers.dev/).
 
 ## Filipino
 

@@ -2,7 +2,10 @@
 title: Usability test script
 ---
 
-For #58. Five or more residents, one at a time, about 15 minutes each. Two team
+Archived script for [#58](https://github.com/BetterPalo/BetterPalo/issues/58).
+The soft launch usability session was dropped.
+
+Five or more residents, one at a time, about 15 minutes each. Two team
 members: one reads the script, one takes notes. Use a mid-range Android phone
 over mobile data.
 

@@ -2,11 +2,10 @@
 
 A community-run, unofficial portal that makes Palo's government information and public services easier to find, understand, and verify.
 
-> **Status:** early development. The site is live and the pages, search index,
-> English and Filipino routing, and the deploy pipeline work. No service guides
-> are published yet; each one is added only after a second person has verified
-> it against the Citizen's Charter. The cedula guide is transcribed and waits for
-> its second check (#26).
+> **Status.** The site is live with verified service guides, printable sheets,
+> English and Filipino pages, and search. See the
+> [soft launch checklist](docs/launch/readiness.md) for the status of launch
+> checks.
 
 ## Use this as a template for your own LGU
 
@@ -18,8 +17,7 @@ start a portal for another municipality or city. It gives you:
   that every Philippine LGU publishes under RA 11032: a guide is published only
   with a source, an edition, a verifier, and a verification date, and the build
   fails otherwise;
-- English and Filipino routes, a sitemap, a 404 page, and a Pagefind search
-  index (the search page itself is still being built);
+- English and Filipino routes, a sitemap, a 404 page, and Pagefind search;
 - CI with unit, end-to-end, accessibility, and Lighthouse checks, a dependency
   audit, and a free deploy to Cloudflare Workers.
 
@@ -43,9 +41,9 @@ pnpm install
 pnpm dev          # http://localhost:4321
 ```
 
-Before you add your first guide, the services page shows an empty state and the
-build prints a warning that the `services` collection is empty. That is expected
-until you add one (copy [`src/content/services/_template.yaml`](src/content/services/_template.yaml)).
+When adapting the template, remove Palo's service guides. The services page then
+shows an empty state until you add a verified guide. Start with the
+[service guide template](src/content/services/_template.yaml).
 
 Before you open a pull request, run:
 
@@ -77,18 +75,18 @@ To deploy automatically from GitHub after every merge, follow
 
 ## What the Palo portal includes (v1)
 
-- Service guides (about 10 to 12), each fully verified: where to go, what to
-  bring, cost, and processing time.
+- Verified service guides covering where to go, what to bring, cost, and
+  processing time.
 - Offices and officials: elected officials, departments, what each does, where
   it is, and verified public contacts.
 - About Palo and barangays: municipal profile, the 33-barangay list, and PSA
   2024 census figures labeled by census year.
-- Official resources: links to the LGU site, the Citizen's Charter, the SB
-  site, BPLS (once confirmed), PSA, and COMPASS.
+- Hotlines and a tourism directory.
+- Official resources and links to agencies that handle national services.
 - Site basics: search (Pagefind), About, Accessibility, Contribute, Sitemap, an
   "unofficial" banner, and a "report a wrong detail" link.
 - English and Filipino. Anything untranslated is marked `translation-pending`.
-- Printable one-page service sheets (PDF or print CSS).
+- One-page service sheets that you can print or save as PDF.
 
 ## Not in v1
 
