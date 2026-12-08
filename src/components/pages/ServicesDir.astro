@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import PageHero from '../PageHero.astro';
+import PageLinks from '../PageLinks.astro';
 import { listOffices, listServices } from '../../lib/data';
 import { formatDate, isoDate } from '../../lib/guide';
 import { groupServices } from '../../lib/service-categories';
@@ -29,10 +30,16 @@ const srcLang = lang === 'fil' ? 'en' : undefined;
 >
   <PageHero
     id="services-title"
-    eyebrow={t(lang, 'servicesDir.eyebrow')}
     title={t(lang, 'servicesDir.title')}
     lead={t(lang, 'servicesDir.lead')}
-  />
+  >
+    {categories.length > 0 && (
+      <PageLinks
+        label={t(lang, 'nav.onPage')}
+        links={categories.map(({ key, title }) => ({ href: `#${key}`, label: t(lang, title) }))}
+      />
+    )}
+  </PageHero>
 
   <section class="wrap pb-section">
     {services.length === 0 ? (
@@ -63,18 +70,18 @@ const srcLang = lang === 'fil' ? 'en' : undefined;
         )}
       </div>
     ) : (
-      <div class="grid gap-10">
+      <div class="grid gap-8 sm:gap-10">
         {categories.map(({ key, title, offices: groups }) => (
           <section id={key} aria-labelledby={`services-category-${key}`}>
             <h2
               id={`services-category-${key}`}
-              class="border-b border-edge pb-3 text-2xl tracking-title text-accent"
+              class="border-b border-edge bg-canvas-alt px-3 py-3 text-xl tracking-title text-accent sm:px-4 sm:text-2xl"
             >
               {t(lang, title)}
             </h2>
             {groups.map(({ office, guides }, index) => (
               <section
-                class="grid gap-x-12 gap-y-3 border-b border-edge py-7 min-[52rem]:grid-cols-[0.8fr_1.2fr]"
+                class="grid gap-x-10 gap-y-2 border-b border-edge px-3 py-4 sm:px-4 min-[52rem]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
                 data-office={office}
                 aria-labelledby={`services-office-${key}-${index}`}
               >
@@ -91,12 +98,12 @@ const srcLang = lang === 'fil' ? 'en' : undefined;
                     {t(lang, guides.length === 1 ? 'servicesDir.guide' : 'servicesDir.guides')}
                   </p>
                 </div>
-                <ul class="grid gap-2">
+                <ul class="divide-y divide-edge">
                   {guides.map((service) => (
                     <li>
                       <a
                         href={localizedPath(lang, `/services/${service.id}/`)}
-                        class="group flex items-center justify-between gap-4 border border-edge bg-surface px-4 py-3.5 no-underline transition-colors duration-150 hover:border-accent"
+                        class="group flex min-h-11 items-center justify-between gap-4 py-2 no-underline hover:text-accent"
                       >
                         <span class="min-w-0">
                           <b

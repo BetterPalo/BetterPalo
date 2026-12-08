@@ -51,9 +51,16 @@ const legend = 'mb-2 text-[0.8125rem] font-bold tracking-label text-accent upper
     </div>
   </fieldset>
 
-  <fieldset class="min-w-0">
-    <legend class={legend}>{t(lang, 'tourism.filters.typeLegend')}</legend>
-    <div class="flex flex-wrap gap-2">
+  <details class="group/types min-w-0 border-t border-edge pt-2" data-tourism-types>
+    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 font-semibold text-accent [&::-webkit-details-marker]:hidden">
+      <Icon name="chevron-down" class="size-4 group-open/types:rotate-180" />
+      <span>{t(lang, 'tourism.filters.typeLegend')}</span>
+      <span class="ml-auto text-sm text-fg-soft" data-current-type>
+        {t(lang, 'tourism.filters.all')}
+      </span>
+    </summary>
+    <fieldset class="mt-2 flex min-w-0 flex-wrap gap-2">
+      <legend class="sr-only">{t(lang, 'tourism.filters.typeLegend')}</legend>
       <button
         type="button"
         class={chip}
@@ -76,6 +83,6 @@ const legend = 'mb-2 text-[0.8125rem] font-bold tracking-label text-accent upper
           {t(lang, `tourism.cat.${category}` as Key)}
         </button>
       ))}
-    </div>
-  </fieldset>
+    </fieldset>
+  </details>
 </div>

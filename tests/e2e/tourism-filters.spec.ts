@@ -15,6 +15,7 @@ test.describe('tourism filters', () => {
     const all = await page.locator('[data-spot]').count();
     const churchCount = await page.locator('[data-spot][data-categories~="church"]').count();
 
+    await page.locator('[data-tourism-types] > summary').click();
     await page.getByRole('button', { name: 'Churches', exact: true }).click();
     await expect(page.locator('[data-spot]:visible')).toHaveCount(churchCount);
     await expect(page.getByRole('status')).toContainText(`Spots shown: ${churchCount}`);

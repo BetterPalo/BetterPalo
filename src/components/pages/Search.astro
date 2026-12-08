@@ -20,12 +20,7 @@ const servicesHref = localizedPath(lang, '/services/');
 ---
 
 <Base title={t(lang, 'search.title')} lang={lang} description={t(lang, 'search.lead')} width="full">
-  <PageHero
-    id="search-title"
-    eyebrow={t(lang, 'search.eyebrow')}
-    title={t(lang, 'search.title')}
-    lead={t(lang, 'search.lead')}
-  />
+  <PageHero id="search-title" title={t(lang, 'search.title')} lead={t(lang, 'search.lead')} />
 
   <div class="wrap pb-section">
     <search class="max-w-3xl">
@@ -68,6 +63,7 @@ const servicesHref = localizedPath(lang, '/services/');
         data-one={t(lang, 'search.one')}
         data-many={t(lang, 'search.many')}
         data-more={t(lang, 'search.more')}
+        data-loading-more={t(lang, 'search.loadingMore')}
         data-error={t(lang, 'search.error')}
         data-more-error={t(lang, 'search.moreError')}
       >
@@ -78,10 +74,11 @@ const servicesHref = localizedPath(lang, '/services/');
         id="search-more"
         type="button"
         aria-controls="search-results"
-        class="press-feedback mt-4 min-h-11 border border-accent px-4 font-bold text-accent hover:bg-canvas-alt"
+        class="group press-feedback mt-4 min-h-11 border border-accent px-4 font-bold text-accent hover:bg-canvas-alt aria-disabled:cursor-wait aria-disabled:border-edge aria-disabled:bg-canvas-alt aria-disabled:text-fg-soft"
         hidden
       >
-        {t(lang, 'search.showMore')}
+        <span class="group-aria-disabled:hidden">{t(lang, 'search.showMore')}</span>
+        <span class="hidden group-aria-disabled:inline">{t(lang, 'search.loadingMore')}</span>
       </button>
       <p id="search-browse" class="mt-6 text-fg-soft">
         {t(lang, 'search.browseLead')}{' '}
@@ -153,6 +150,7 @@ const servicesHref = localizedPath(lang, '/services/');
 
   async function appendPage(search: SearchResults, moveFocus = false) {
     more.setAttribute('aria-disabled', 'true');
+    if (moveFocus) say('loadingMore');
     try {
       const data = await Promise.all(
         search.hits.slice(search.shown, search.shown + pageSize).map((hit) => hit.data()),

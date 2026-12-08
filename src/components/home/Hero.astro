@@ -144,7 +144,7 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
     };
 
     new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
+      inView = entry?.isIntersecting ?? false;
       update();
     }).observe(sun);
 
@@ -156,7 +156,7 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
   @media (prefers-reduced-motion: no-preference) {
     .hero-grid :global(.hero-sun) {
       transform-origin: center;
-      animation: turn-sun 96s linear infinite paused;
+      animation: turn-sun 4.5s linear forwards paused;
     }
 
     [data-sun-running] :global(.hero-sun) {
@@ -165,7 +165,7 @@ const servicesHref = routeExists('/services/') ? localizedPath(lang, '/services/
 
     @keyframes turn-sun {
       to {
-        rotate: 1turn;
+        rotate: 30deg;
       }
     }
   }

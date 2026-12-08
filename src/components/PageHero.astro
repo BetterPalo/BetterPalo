@@ -1,10 +1,8 @@
 ---
-// Page header for the secondary pages: tracked eyebrow, display h1, lede.
-// Same look as the About page and the home hero (docs/design/DESIGN.md "Typography").
+// Compact title and introduction for the secondary pages.
 interface Props {
   /** id for the h1, so the section can use aria-labelledby. */
   id: string;
-  eyebrow: string;
   title: string;
   lead: string;
   /** Set to `en` when the text is English content on a Filipino page. */
@@ -13,20 +11,19 @@ interface Props {
   leadLang?: string;
 }
 
-const { id, eyebrow, title, lead, titleLang, leadLang } = Astro.props;
+const { id, title, lead, titleLang, leadLang } = Astro.props;
 ---
 
-<section class="py-section" aria-labelledby={id}>
+<section class="pt-8 pb-7 sm:pt-12 sm:pb-10 lg:pt-14" aria-labelledby={id}>
   <div class="wrap">
-    <p class="mb-5 text-[0.8125rem] font-bold tracking-label text-accent uppercase">{eyebrow}</p>
     <h1
       id={id}
       lang={titleLang}
-      class="text-[clamp(2.5rem,6.2vw,5.25rem)] leading-[0.95] tracking-display"
+      class="max-w-[26ch] text-[clamp(2rem,4.5vw,4rem)] leading-[1.04] tracking-headline wrap-anywhere"
     >
       {title}
     </h1>
-    <p class="mt-6 max-w-xl text-[clamp(1.05rem,1.5vw,1.3rem)] text-fg-soft" lang={leadLang}>
+    <p class="mt-3 max-w-prose text-pretty text-fg-soft sm:mt-4" lang={leadLang}>
       {lead}
     </p>
     <slot />

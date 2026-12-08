@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
+import PageLinks from '../PageLinks.astro';
 import GuideDetails from '../guide/GuideDetails.astro';
 import GuideSheet from '../guide/GuideSheet.astro';
 import GuideShare from '../guide/GuideShare.astro';
@@ -52,7 +53,6 @@ const ogDescription = [
   <article data-guide>
     <PageHero
       id="guide-title"
-      eyebrow={t(lang, 'guide.eyebrow')}
       title={service.name}
       lead={service.office ?? t(lang, 'missing.stated')}
       titleLang={dataLang}
@@ -73,18 +73,30 @@ const ogDescription = [
           {service.update_note && <span lang={dataLang}>: {service.update_note}</span>}
         </p>
       )}
+      <PageLinks
+        label={t(lang, 'nav.onPage')}
+        links={[
+          { href: '#guide-bring', label: t(lang, 'home.q.bring') },
+          { href: '#guide-cost', label: t(lang, 'home.q.cost') },
+          { href: '#guide-steps', label: t(lang, 'guide.steps') },
+          { href: '#guide-source', label: t(lang, 'guide.jump.source') },
+        ]}
+      />
     </PageHero>
 
     {lang !== 'en' && (
-      <div class="wrap pb-8">
-        <p id="guide-pending" class="border border-edge bg-canvas-alt p-4">
+      <div class="wrap pb-5">
+        <p
+          id="guide-pending"
+          class="max-w-prose border border-edge bg-canvas-alt px-4 py-3 text-sm"
+        >
           <b>{t(lang, 'guide.pending.label')}</b> {t(lang, 'guide.pending.body')}
         </p>
       </div>
     )}
 
     <GuideSheet lang={lang} service={service} />
-    <div class="no-print wrap pb-section">
+    <div class="no-print wrap pb-8 sm:pb-10">
       <GuideShare lang={lang} pageUrl={pageUrl} />
     </div>
     <GuideDetails lang={lang} service={service} />

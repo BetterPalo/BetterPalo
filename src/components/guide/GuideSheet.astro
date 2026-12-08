@@ -4,7 +4,6 @@
 import GuideField from './GuideField.astro';
 import NotStated from './NotStated.astro';
 import IconWell from '../home/IconWell.astro';
-import SectionHead from '../SectionHead.astro';
 import { t, type Key, type Lang } from '../../i18n/ui';
 import { listOffices, type Service } from '../../lib/data';
 import { telHref } from '../../lib/guide';
@@ -36,16 +35,16 @@ const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location =
 ---
 
 <section id="guide-sheet" class="wrap pb-6" aria-labelledby="guide-sheet-title">
-  <SectionHead
-    id="guide-sheet-title"
-    title={t(lang, 'guide.sheet.a')}
-    highlight={t(lang, 'guide.sheet.b')}
-    sub={t(lang, 'guide.sheet.sub')}
-  />
+  <div class="mb-5 border-t border-edge pt-5 sm:mb-6">
+    <h2 id="guide-sheet-title" class="text-2xl leading-tight tracking-headline sm:text-3xl">
+      {t(lang, 'guide.sheet.a')} <span class="text-accent">{t(lang, 'guide.sheet.b')}</span>
+    </h2>
+    <p class="mt-2 max-w-prose text-fg-soft">{t(lang, 'guide.sheet.sub')}</p>
+  </div>
 
   <div class="grid items-start gap-4 md:grid-cols-2 print:grid-cols-2">
     <div class="grid gap-4">
-      <div id="guide-where" data-sheet-card class="border border-edge bg-surface p-6">
+      <div id="guide-where" data-sheet-card class="border border-edge bg-canvas-alt p-4 sm:p-6">
         <h3 class="flex items-center gap-3 text-[1.35rem] leading-[1.1] tracking-title">
           <IconWell name="pin" />
           {t(lang, 'home.q.where')}
@@ -86,7 +85,7 @@ const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location =
         )}
       </div>
 
-      <div id="guide-bring" data-sheet-card class="border border-edge bg-surface p-6">
+      <div id="guide-bring" data-sheet-card class="border border-edge bg-surface p-4 sm:p-6">
         <h3 class="flex items-center gap-3 text-[1.35rem] leading-[1.1] tracking-title">
           <IconWell name="doc" />
           {t(lang, 'home.q.bring')}
@@ -137,7 +136,7 @@ const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location =
     </div>
 
     <div class="grid gap-4">
-      <div id="guide-cost" data-sheet-card class="border border-edge bg-surface p-6">
+      <div id="guide-cost" data-sheet-card class="border border-edge bg-surface p-4 sm:p-6">
         <h3 class="flex items-center gap-3 text-[1.35rem] leading-[1.1] tracking-title">
           <IconWell name="peso" />
           {t(lang, 'home.q.cost')}
@@ -196,7 +195,7 @@ const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location =
         )}
       </div>
 
-      <div id="guide-time" data-sheet-card class="border border-edge bg-surface p-6">
+      <div id="guide-time" data-sheet-card class="border border-edge bg-canvas-alt p-4 sm:p-6">
         <h3 class="flex items-center gap-3 text-[1.35rem] leading-[1.1] tracking-title">
           <IconWell name="clock" />
           {t(lang, 'home.q.time')}

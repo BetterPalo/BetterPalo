@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
+import PageLinks from '../PageLinks.astro';
 import SectionHead from '../SectionHead.astro';
 import Icon from '../Icon.astro';
 import SourceNote from '../SourceNote.astro';
@@ -33,17 +34,23 @@ const council = officials.filter((o) => o.position === 'sb-member');
   width="full"
   searchable
 >
-  <PageHero
-    id="offices-title"
-    eyebrow={t(lang, 'offices.eyebrow')}
-    title={t(lang, 'offices.title')}
-    lead={t(lang, 'offices.lead')}
-  />
+  <PageHero id="offices-title" title={t(lang, 'offices.title')} lead={t(lang, 'offices.lead')}>
+    <PageLinks
+      label={t(lang, 'nav.onPage')}
+      links={[
+        ...(verifiedOffices.length > 0
+          ? [{ href: '#directory', label: t(lang, 'offices.jump.contacts') }]
+          : []),
+        { href: '#office-details', label: t(lang, 'offices.jump.details') },
+        { href: '#elected-officials', label: t(lang, 'offices.jump.officials') },
+      ]}
+    />
+  </PageHero>
 
   {verifiedOffices.length > 0 && (
     <section
       id="directory"
-      class="border-y border-edge bg-canvas-alt py-10"
+      class="border-y border-edge bg-canvas-alt py-7 sm:py-10"
       aria-labelledby="offices-index-title"
     >
       <div class="wrap">
@@ -54,12 +61,12 @@ const council = officials.filter((o) => o.position === 'sb-member');
           {t(lang, 'offices.indexA')} <span class="text-accent">{t(lang, 'offices.indexB')}</span>
         </h2>
         <p class="mt-3 max-w-160 text-fg-soft">{t(lang, 'offices.contactsNote')}</p>
-        <ul class="mt-6 grid gap-x-10 min-[52rem]:grid-cols-2">
+        <ul class="mt-5 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
           {verifiedOffices.map((o) => (
-            <li class="flex flex-col items-start gap-x-4 gap-y-1 border-b border-edge py-2.5 min-[40rem]:flex-row min-[40rem]:items-baseline min-[40rem]:justify-between">
+            <li class="flex min-w-0 flex-col items-start justify-between gap-1 border-t border-edge py-3">
               <a
                 href={`#office-${o.id}`}
-                class="min-w-0 text-fg no-underline hover:text-accent hover:underline"
+                class="font-semibold text-fg underline decoration-edge hover:text-accent hover:decoration-current"
                 lang={dataLang}
               >
                 {o.name}
@@ -67,8 +74,9 @@ const council = officials.filter((o) => o.position === 'sb-member');
               {o.phone !== null && (
                 <a
                   href={telHref(o.phone)}
-                  class="shrink-0 font-bold whitespace-nowrap text-accent tabular-nums underline-offset-[0.2em] hover:underline"
+                  class="inline-flex min-h-8 items-center gap-2 font-bold whitespace-nowrap text-accent tabular-nums underline-offset-[0.2em] hover:underline pointer-coarse:min-h-11"
                 >
+                  <Icon name="phone" class="size-4" />
                   {o.phone}
                 </a>
               )}
@@ -79,12 +87,13 @@ const council = officials.filter((o) => o.position === 'sb-member');
     </section>
   )}
 
-  <section class="wrap py-section" aria-labelledby="offices-details-title">
+  <section id="office-details" class="wrap py-8 sm:py-12" aria-labelledby="offices-details-title">
     <SectionHead
       id="offices-details-title"
       title={t(lang, 'offices.detailsA')}
       highlight={t(lang, 'offices.detailsB')}
       sub={t(lang, 'offices.noteBody')}
+      compact
     />
     {verifiedOffices.length === 0 ? (
       <p id="offices-details-pending" class="text-fg-soft">
@@ -103,7 +112,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
             return (
               <li
                 id={`office-${o.id}`}
-                class="grid scroll-mt-24 gap-x-10 gap-y-4 border-b border-edge py-7 target:bg-mist/50 min-[52rem]:grid-cols-[1.4fr_1fr]"
+                class="grid gap-x-10 gap-y-4 border-b border-edge py-5 target:bg-mist/50 min-[52rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
               >
                 <div>
                   <h3
@@ -172,7 +181,8 @@ const council = officials.filter((o) => o.position === 'sb-member');
   </section>
 
   <section
-    class="inv-flag border-t border-edge py-section"
+    id="elected-officials"
+    class="inv-flag border-t border-edge py-8 sm:py-12"
     aria-labelledby="offices-officials-title"
   >
     <div class="wrap">
@@ -182,6 +192,7 @@ const council = officials.filter((o) => o.position === 'sb-member');
         highlight={t(lang, 'offices.officialsB')}
         highlightClass="text-paper"
         sub={t(lang, 'offices.officialsBody')}
+        compact
       />
       {officials.length === 0 ? (
         <p id="officials-pending" class="text-fg-soft">

@@ -1,11 +1,10 @@
 ---
-// Service tiles. The numbers are Charter service counts, not published guides,
-// and the section says so.
+// Category tiles show Charter counts. The directory link counts published guides.
 import SectionHead from '../SectionHead.astro';
 import IconWell from './IconWell.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { localizedPath, routeExists } from '../../lib/routes';
-import { charter, formatNumber, servicesOf } from '../../lib/site-facts';
+import { formatNumber, servicesOf } from '../../lib/site-facts';
 import { listOffices, listServices } from '../../lib/data';
 import { groupServices, serviceCategories } from '../../lib/service-categories';
 
@@ -72,12 +71,9 @@ const feat = 'border-flag bg-flag text-paper';
           <span class="min-w-0">
             <h3 class="text-[1.35rem] leading-[1.1] tracking-title">{t(lang, 'home.tile.all')}</h3>
             <span class="mt-1 block text-[0.9375rem] text-sky-ink">
-              {t(lang, 'home.tile.all.d')}
+              {formatNumber(services.length)}{' '}
+              {t(lang, services.length === 1 ? 'servicesDir.guide' : 'servicesDir.guides')}
             </span>
-          </span>
-          <span class="ml-auto self-start text-[0.9375rem] font-extrabold text-sun tabular-nums">
-            {formatNumber(charter.services)}
-            <span class="sr-only"> {t(lang, 'home.tile.count')}</span>
           </span>
         </DirectoryLink>
       </li>

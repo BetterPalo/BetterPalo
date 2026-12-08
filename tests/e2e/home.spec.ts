@@ -48,16 +48,19 @@ test('the facts come from the Charter and the census', async ({ page }) => {
   await expect(glance).toContainText(String(lgu.census.barangays));
 });
 
-test('tile counts say they are Charter counts, not published guides', async ({ page }) => {
+test('category tiles distinguish Charter counts from the published guide count', async ({
+  page,
+}) => {
   await page.goto('/');
   const tiles = page.getByRole('region', { name: 'Popular services.' });
   await expect(tiles).toContainText('Grouped by the offices that handle them');
-  // "112 services in the Charter" is readable by screen readers on the featured tile.
-  await expect(tiles.getByText('services in the Charter')).toHaveCount(6);
-  await expect(tiles.getByRole('link', { name: /Browse verified guides/ })).toHaveAttribute(
-    'href',
-    '/services/',
-  );
+  await expect(tiles.getByText('services in the Charter')).toHaveCount(5);
+  const directory = tiles.getByRole('link', { name: /Browse verified guides/ });
+  await expect(directory).toHaveAttribute('href', '/services/');
+  const label = await directory.innerText();
+  await page.goto('/services/');
+  const published = await page.locator('main section[data-office] li').count();
+  expect(label).toMatch(new RegExp(`\\b${published} guides?\\b`));
 });
 
 test('the home page only links to guides that exist', async ({ page }) => {
