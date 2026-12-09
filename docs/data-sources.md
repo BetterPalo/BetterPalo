@@ -66,7 +66,9 @@ entries and nothing from them is published until it reaches the register.
 
 ## Link checks
 
-Automated reachability checks of the links in `src/content/resources.yaml`. A check is not a verification.
+Historical reachability checks for the resource directory. A check is not a
+verification. For the current transparency guide links, see the
+[transparency source checks](research/transparency-sources.md).
 
 | Resource | URL | Result | Checked | Notes |
 | --- | --- | --- | --- | --- |

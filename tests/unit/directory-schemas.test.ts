@@ -186,8 +186,10 @@ describe('isPublished', () => {
     expect(isPublished({ ...published, retrieved: null })).toBe(false);
   });
 
-  it('does not publish a directory record sourced from a research lead', () => {
-    expect(isPublished({ ...published, source_level: 4 })).toBe(false);
+  it('requires an integer source level from 1 to 3', () => {
+    for (const source_level of [0, 1.5, 4, NaN]) {
+      expect(isPublished({ ...published, source_level })).toBe(false);
+    }
   });
 });
 

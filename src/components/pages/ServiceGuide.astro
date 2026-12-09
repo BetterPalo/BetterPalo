@@ -8,7 +8,8 @@ import GuideShare from '../guide/GuideShare.astro';
 import GuideSource from '../guide/GuideSource.astro';
 import { lgu } from '../../config/lgu';
 import { t, type Lang } from '../../i18n/ui';
-import { formatDate, isoDate, sourceHref } from '../../lib/guide';
+import { formatDate, isoDate } from '../../lib/guide';
+import { pdfCitation } from '../../lib/pdf-citation';
 import type { Service } from '../../lib/data';
 import { guidePath } from '../../lib/routes';
 import { reportUrlFor } from '../../lib/site';
@@ -28,7 +29,7 @@ const pageUrl = new URL(guidePath(lang, service), lgu.siteUrl).href;
 const report = reportUrlFor({
   title: service.name,
   url: pageUrl,
-  source: sourceHref(service.source, service.source_pages),
+  source: pdfCitation(service.source, service.source_pages).href,
 });
 const lastVerified = formatDate(service.last_verified, lang);
 const ogDescription = `${service.office} · ${t(lang, 'guide.lastVerified')} ${lastVerified}`;

@@ -55,8 +55,9 @@ checker for the lead's transcriptions. When they are unavailable, the designer
 (`@jaimedesu`) checks instead, so the lead never checks their own work.
 
 Other data (tourism spots, statistics, officials, hotlines) can be verified by
-any one team member listed on this page, who records themselves in
-`verified_by`. A second check is encouraged
+any one team member listed on this page, who records their GitHub handle in
+`verified_by`. Update `recordReviewers` in `src/config/lgu.ts` when the roster
+changes. A second check is encouraged
 ([ADR 0017](decisions/0017-verification-by-data-risk.md)).
 
 ## Design files

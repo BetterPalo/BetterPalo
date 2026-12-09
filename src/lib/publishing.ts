@@ -27,13 +27,17 @@ export function isPublishable(service: ServiceData): service is PublishedGuide {
   );
 }
 
+export function directoryVerificationIssues(item: DirectoryRecord) {
+  const missing = directoryVerificationFields.filter((key) => item[key] == null);
+  const level = item.source_level;
+  const invalidLevel = level != null && !(Number.isInteger(level) && level >= 1 && level <= 3);
+  return { missing, invalidLevel };
+}
+
 export function isPublished<T extends DirectoryRecord>(item: T): item is PublishedRecord<T> {
-  return (
-    item.status === 'verified' &&
-    item.source_level !== null &&
-    item.source_level <= 3 &&
-    directoryVerificationFields.every((key) => item[key] !== null)
-  );
+  if (item.status !== 'verified') return false;
+  const { missing, invalidLevel } = directoryVerificationIssues(item);
+  return missing.length === 0 && !invalidLevel;
 }
 
 export function isVerifiedSpot(

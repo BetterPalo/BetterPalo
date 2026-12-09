@@ -180,9 +180,13 @@ Keep the number and title as printed and use the municipal council session
 date. Enter the original PDF URL and viewer pages in `source` and
 `source_pages`. Use an empty YAML list if there are no verified records.
 
-The transparency guide uses national portals. Set `transparency` in
-`src/config/lgu.ts` if you have a local COMPASS snapshot and a PhilGEPS
-example. The generic portal links work without this entry.
+Before you mark other data as verified, add the team members' GitHub handles
+to `recordReviewers` in `src/config/lgu.ts`. Enter the reviewer's handle in the
+record's `verified_by` field after they check the source.
+
+The transparency guide includes national portals. Add a checked COMPASS
+snapshot, a historical PhilGEPS example, or both under `transparency` in
+`src/config/lgu.ts`. For each link, record its check date as `YYYY-MM-DD`.
 
 ## Try the sample guide
 

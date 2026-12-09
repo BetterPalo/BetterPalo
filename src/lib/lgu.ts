@@ -12,6 +12,11 @@ export interface OfficeFact {
   services: number;
 }
 
+export interface CheckedSourceLink {
+  href: string;
+  checked: string;
+}
+
 /** Everything that identifies one LGU. Values live in `src/config/lgu.ts`. */
 export interface LguConfig {
   /** Place name only, for example "Palo". */
@@ -23,9 +28,11 @@ export interface LguConfig {
   siteUrl: string;
   repoUrl: string;
   officialSiteUrl: string;
+  /** Team handles eligible to verify data other than guide transcriptions. */
+  recordReviewers?: readonly string[];
   transparency?: {
-    compassSnapshot: string;
-    procurement: { buyer: string; example: string };
+    compassSnapshot?: CheckedSourceLink;
+    procurement?: { buyer: string; example: CheckedSourceLink };
   };
   charter: {
     title: string;

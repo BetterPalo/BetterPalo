@@ -3,80 +3,21 @@ import PageHero from '../PageHero.astro';
 import Icon from '../Icon.astro';
 import Base from '../../layouts/Base.astro';
 import { lgu } from '../../config/lgu';
-import { t, type Key, type Lang } from '../../i18n/ui';
+import { t, type Lang } from '../../i18n/ui';
 import { formatDate } from '../../lib/guide';
 import { localizedPath } from '../../lib/routes';
 import { reportUrlFor } from '../../lib/site';
+import { transparencySources } from '../../lib/transparency-sources';
 
 interface Props {
   lang: Lang;
 }
 
-interface Source {
-  id: 'compass' | 'coa' | 'dilg' | 'philgeps';
-  publisher: string;
-  links: { label: Key; href: string }[];
-  buyer?: string;
-}
-
 const { lang } = Astro.props;
 const title = t(lang, 'page.transparency');
 const lead = t(lang, 'transparency.lead');
-const date = '2026-12-08';
-const checked = formatDate(new Date(date), lang);
 const report = reportUrlFor({ title, url: new URL(Astro.url.pathname, lgu.siteUrl).href });
-const { compassSnapshot, procurement } = lgu.transparency ?? {};
-
-const sources: Source[] = [
-  {
-    id: 'compass',
-    publisher: 'Department of Budget and Management',
-    links: [
-      ...(compassSnapshot
-        ? [{ label: 'transparency.compass.snapshot' as const, href: compassSnapshot }]
-        : []),
-      { label: 'transparency.compass.portal', href: 'https://compass.gov.ph/' },
-    ],
-  },
-  {
-    id: 'coa',
-    publisher: 'Commission on Audit',
-    links: [
-      {
-        label: 'transparency.coa.archive',
-        href: 'https://www.coa.gov.ph/reports/annual-audit-reports/',
-      },
-    ],
-  },
-  {
-    id: 'dilg',
-    publisher: 'Department of the Interior and Local Government',
-    links: [
-      {
-        label: 'transparency.dilg.program',
-        href: 'https://sarangani.region12.dilg.gov.ph/program-and-projects/full-disclosure-policy/',
-      },
-    ],
-  },
-  {
-    id: 'philgeps',
-    publisher: 'Procurement Service, Department of Budget and Management',
-    buyer: procurement?.buyer,
-    links: [
-      {
-        label: 'transparency.philgeps.opportunities',
-        href: 'https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/SplashOpenOpportunitiesUI.aspx?ClickFrom=OpenOpp&menuIndex=3',
-      },
-      {
-        label: 'transparency.philgeps.awards',
-        href: 'https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/RecentAwardNoticeUI.aspx?menuIndex=3',
-      },
-      ...(procurement
-        ? [{ label: 'transparency.philgeps.example' as const, href: procurement.example }]
-        : []),
-    ],
-  },
-];
+const sources = transparencySources(lgu.transparency);
 ---
 
 <Base {title} {lang} description={lead} width="full" {report}>
@@ -102,7 +43,8 @@ const sources: Source[] = [
           <p class="mt-2 text-sm text-fg-soft">
             <span lang="en">{source.publisher}</span>
             <span class="block">
-              {t(lang, 'transparency.checked')} <time datetime={date}>{checked}</time>
+              {t(lang, 'transparency.checked')}{' '}
+              <time datetime={source.checked}>{formatDate(new Date(source.checked), lang)}</time>
             </span>
           </p>
           <p class="mt-4 text-fg">{t(lang, `transparency.${source.id}.guide`)}</p>

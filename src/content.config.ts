@@ -1,11 +1,12 @@
 import { defineCollection } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import { file, glob, type Loader } from 'astro/loaders';
 import type { z } from 'astro/zod';
 import { barangaySchema } from './lib/schemas/barangay';
 import { legislationSchema } from './lib/schemas/legislation';
 import { officeSchema } from './lib/schemas/office';
 import { officialSchema } from './lib/schemas/official';
 import { profileSchema } from './lib/schemas/profile';
+import { checkRecordReviewer, reviewerRosterKey } from './lib/schemas/record-review';
 import { resourceSchema } from './lib/schemas/resource';
 import { serviceSchema } from './lib/schemas/service';
 import { tourismSpotSchema } from './lib/schemas/tourism';
@@ -17,9 +18,18 @@ const services = defineCollection({
   schema: serviceSchema,
 });
 
+const tourismFiles = glob({ pattern: '**/[^_]*.yaml', base: './src/content/tourism' });
 const tourism = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.yaml', base: './src/content/tourism' }),
-  schema: tourismSpotSchema,
+  loader: {
+    name: 'reviewed-tourism',
+    load: (context) =>
+      tourismFiles.load({
+        ...context,
+        // Revalidate cached YAML when reviewer eligibility changes.
+        generateDigest: (data) => context.generateDigest({ reviewerRosterKey, data }),
+      }),
+  },
+  schema: tourismSpotSchema.superRefine(checkRecordReviewer),
 });
 
 // Fictional sample guides (examples/services/), for testing the template only.
@@ -32,15 +42,36 @@ const samples = defineCollection({
   schema: serviceSchema,
 });
 
+function datasetFile(name: string, dir: 'src/content' | 'examples'): Loader {
+  const loader = file(`${dir}/${name}.yaml`);
+  if (name !== 'legislation') return loader;
+
+  return {
+    ...loader,
+    load: (context) =>
+      loader.load({
+        ...context,
+        // Fail before Astro can overwrite a record with the same public ID.
+        config: { ...context.config, prerenderConflictBehavior: 'error' },
+      }),
+  };
+}
+
 // One YAML list per dataset (plan D5). The samples work the same way as `samples`.
-function list<S extends z.ZodType>(name: string, schema: S) {
-  return defineCollection({ loader: file(`src/content/${name}.yaml`), schema });
+function list<S extends z.ZodType<{ status: string; verified_by: string | null }>>(
+  name: string,
+  schema: S,
+) {
+  return defineCollection({
+    loader: datasetFile(name, 'src/content'),
+    schema: schema.superRefine(checkRecordReviewer),
+  });
 }
 
 function sampleList<S extends z.ZodType>(name: string, schema: S) {
   return defineCollection({
     loader: SAMPLE_CONTENT_ENABLED
-      ? file(`examples/${name}.yaml`)
+      ? datasetFile(name, 'examples')
       : { name: 'samples-off', load: async ({ store }) => store.clear() },
     schema,
   });

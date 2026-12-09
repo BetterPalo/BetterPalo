@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
-import { directoryVerificationFields } from '../publishing';
-import { pageNumbers, pagesRunUpward, statuses } from './service';
+import { directoryVerificationIssues } from '../publishing';
+import { statuses } from './service';
+import { sourcePagesSchema } from './source-pages';
 
 const stated = z.string().trim().min(1).nullable();
 
@@ -10,16 +11,7 @@ export const provenanceFields = {
   /** docs/data-sources.md level, 1 (LGU document) to 6 (community). */
   source_level: z.number().int().min(1).max(6).nullable(),
   /** PDF page numbers as in service guides ("224, 256"). */
-  source_pages: z
-    .string()
-    .trim()
-    .regex(pageNumbers, 'Use PDF page numbers like "225" or "225–227".')
-    .refine((pages) => !pageNumbers.test(pages) || pagesRunUpward(pages), {
-      message:
-        'source_pages must be page numbers from 1 up, with each range going upward, for example "225–227".',
-    })
-    .nullable()
-    .default(null),
+  source_pages: sourcePagesSchema,
   retrieved: z.coerce.date().nullable(),
   verified_by: stated,
   last_verified: z.coerce.date().nullable(),
@@ -39,16 +31,15 @@ export type Provenance = {
 /** A verified item needs every provenance field and a level 1 to 3 source. */
 export function checkVerified(item: Provenance, ctx: z.RefinementCtx): void {
   if (item.status !== 'verified') return;
-  for (const key of directoryVerificationFields) {
-    if (item[key] === null) {
-      ctx.addIssue({
-        code: 'custom',
-        path: [key],
-        message: `A verified item must have "${key}". Leave status as needs_confirmation until it does.`,
-      });
-    }
+  const { missing, invalidLevel } = directoryVerificationIssues(item);
+  for (const key of missing) {
+    ctx.addIssue({
+      code: 'custom',
+      path: [key],
+      message: `A verified item must have "${key}". Leave status as needs_confirmation until it does.`,
+    });
   }
-  if (item.source_level !== null && item.source_level > 3) {
+  if (invalidLevel) {
     ctx.addIssue({
       code: 'custom',
       path: ['source_level'],

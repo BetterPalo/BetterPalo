@@ -130,18 +130,13 @@ export async function listResources(): Promise<Resource[]> {
     );
 }
 
-/** Municipal records with verified provenance, newest session first. */
+/** Municipal records with verified provenance. */
 export async function listLegislation(): Promise<PublishedRecord<LegislationData>[]> {
   const [real, samples] = await Promise.all([
     getCollection('legislation'),
     getCollection('sampleLegislation'),
   ]);
-  return [...real, ...samples]
-    .map(({ data }) => data)
-    .filter(isPublished)
-    .sort(
-      (a, b) => b.session_date.localeCompare(a.session_date) || a.number.localeCompare(b.number),
-    );
+  return [...real, ...samples].map(({ data }) => data).filter(isPublished);
 }
 
 /** Verified profile facts with a value, in `profileFacts` order (#98). */

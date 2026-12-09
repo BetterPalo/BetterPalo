@@ -9,7 +9,7 @@ import NotStated from '../guide/NotStated.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { census, charter, formatNumber } from '../../lib/site-facts';
 import { listBarangays, listProfile } from '../../lib/data';
-import { sourceHref } from '../../lib/guide';
+import { pdfCitation } from '../../lib/pdf-citation';
 
 interface Props {
   lang: Lang;
@@ -88,7 +88,7 @@ const stats = [
                   {fact.value}
                 </span>
                 <a
-                  href={sourceHref(fact.source, fact.source_pages)}
+                  href={pdfCitation(fact.source, fact.source_pages).href}
                   rel="external"
                   class="mt-1 inline-block text-[0.8125rem] text-accent underline"
                 >
