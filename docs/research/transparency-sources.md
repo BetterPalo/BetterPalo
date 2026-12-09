@@ -47,10 +47,9 @@ downloads can be matched to COA. [Palo council audit archive](https://palosb.com
 **DILG Full Disclosure Policy Portal.** DILG describes this portal as the public
 repository for LGU financial disclosures. The portal hostname did not resolve
 in Chromium on this check. A Palo filing, a working quarterly filter, and a
-shareable Palo result are still unverified. For the guide, cite the DILG
-program page as a reference until a working public filing route is confirmed.
-[DILG program page](https://sarangani.region12.dilg.gov.ph/program-and-projects/full-disclosure-policy/),
-[portal address published by DILG](https://fdpp.dilg.gov.ph/fdpp/default)
+shareable Palo result are still unverified. The transparency guide directs
+readers to the policy overview until a public filing route is confirmed.
+[DILG Full Disclosure Policy overview](https://sarangani.region12.dilg.gov.ph/program-and-projects/full-disclosure-policy/)
 
 The Palo council archive has a candidate FY 2026 annual budget document,
 Appropriation Ordinance No. 2025-03. Keep it as a source lead until the
