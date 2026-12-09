@@ -1,0 +1,129 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: occupancy-permit
+name: Issuance of Occupancy Permit
+category: building-permits
+office: Office of the Municipal Engineer
+classification: complex
+transaction_type: G2C – government to the transacting public
+description: Obtain an occupancy permit after completing construction and before using or
+  occupying a building or structure. The Charter also requires it for changes to the existing
+  use or occupancy classification.
+eligibility: Applicants who received a building permit may apply after completing construction.
+requirements:
+  - document: Approved Building Permit
+    copies: 1
+    form: null
+    where_to_get: Office of the Municipal Engineer
+    conditions: null
+  - document: Approved Electrical Permit
+    copies: 1
+    form: null
+    where_to_get: Office of the Municipal Engineer
+    conditions: null
+  - document: Approved Plumbing Permit
+    copies: 1
+    form: null
+    where_to_get: Office of the Municipal Engineer
+    conditions: null
+  - document: Approved Mechanical Permit
+    copies: 1
+    form: null
+    where_to_get: Office of the Municipal Engineer
+    conditions: null
+  - document: Approved Set of Plans
+    copies: 1
+    form: null
+    where_to_get: Office of the Municipal Engineer
+    conditions: null
+  - document: Certificate of Completion covering civil or structural, plumbing or sanitary,
+      electrical, and mechanical work
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: Signed by the engineer or architect in charge of construction
+  - document: Duly accomplished construction logbook
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: null
+  - document: Picture showing on-site posting of the Building Permit number and date issued
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: null
+  - document: Fire Safety Inspection Certificate (FSIC)
+    copies: null
+    form: null
+    where_to_get: Bureau of Fire Protection
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Request the application form and requirements.
+    office_action: Issue the application form and requirements.
+    responsible: Office of the Municipal Engineer
+    max_time: 5 minutes
+  - step: 2
+    applicant_action: Submit the completed application form and supporting documents.
+    office_action: Receive, verify, and record the documents, then endorse them to BFP.
+    responsible: Office of the Municipal Engineer
+    max_time: 1 hour
+  - step: 3
+    applicant_action: Go to BFP. Submit the FSIC and BFP recommendation to the Municipal Engineer’s Office.
+    office_action: Check the FSIC, receive the recommendation, and evaluate the documents.
+    responsible: Bureau of Fire Protection and Office of the Municipal Engineer
+    max_time: 7 days for the BFP step and 1 day for final evaluation
+  - step: 4
+    applicant_action: Be present on the scheduled inspection date.
+    office_action: Inspect the building and compare it with the submitted documents.
+    responsible: Office of the Municipal Engineer
+    max_time: 8 hours
+  - step: 5
+    applicant_action: Receive the assessment form or order of payment.
+    office_action: Release the assessment and direct the applicant to the Municipal Treasurer’s Office.
+    responsible: Office of the Municipal Engineer
+    max_time: 30 minutes
+  - step: 6
+    applicant_action: Pay the fees, obtain the official receipt, and submit it to the Municipal
+      Engineer’s Office.
+    office_action: Accept payment and attach the official receipt to the occupancy permit.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4) and Office of the Municipal Engineer
+    max_time: 15 minutes to pay, 15 minutes for the receipt and return, and 5 minutes to submit the
+      receipt
+  - step: 7
+    applicant_action: Receive the occupancy permit.
+    office_action: Issue and release the permit when all requirements are met.
+    responsible: Office of the Municipal Engineer
+    max_time: 1 hour in the main table. The payment checklist separately lists 5 minutes for pickup.
+fees:
+  - amount: null
+    purpose: BFP fee
+    where_to_pay: Bureau of Fire Protection
+    conditions: null
+    basis: Based on assessment
+  - amount: null
+    purpose: Municipal fees and charges
+    where_to_pay: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+    basis: New Schedule of Fees and Other Charges of the Revised Implementing Rules and Regulations
+      of the National Building Code of the Philippines (PD 1096), NBCDO Memorandum Circular No.
+      03
+processing_time: 8 days, 11 hours and 50 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Engineer
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: The Charter says the permit is withheld if inspectors find the completed project differs
+  from the approved plans. The applicant must submit the needed requirement.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 131–133, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

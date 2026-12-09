@@ -26,12 +26,13 @@ processing time, or contact number.
 
 ## Municipal legislation
 
-The starter dataset contains two pending records from the Palo Sangguniang
+The starter dataset contains two verified records from the Palo Sangguniang
 Bayan session on September 22, 2026. Both are reproduced excerpts from the
 Palo council minutes in Item 01 of the October 27 Leyte Provincial Board agenda.
 A sitting board member hosts the packet on his own domain. The signed
 municipal transmittal confirms the ordinance number, title, and session date.
-Page numbers refer to the PDF viewer. [Provincial agenda](https://carloloreto.com.ph/2026/10/23/agenda-of-the-62nd-regular-session-sangguniang-panlalawigan-province-of-leyte-october-27-2026/),
+Page numbers refer to the PDF viewer. Zyxavy reviewed both records on
+December 9, 2026. [Provincial agenda](https://carloloreto.com.ph/2026/10/23/agenda-of-the-62nd-regular-session-sangguniang-panlalawigan-province-of-leyte-october-27-2026/),
 [municipal transmittal](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=3)
 
 | Record | Source | Scan checked |
@@ -39,11 +40,16 @@ Page numbers refer to the PDF viewer. [Provincial agenda](https://carloloreto.co
 | Municipal Ordinance 2026-08 | [Palo ordinance, PDF pages 4 to 7](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=4) | 2026-12-09 |
 | Municipal Resolution 2026-184 | [Approved resolution in the Palo minutes, PDF page 8](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=8) | 2026-12-09 |
 
+The council archive's four-page copy returned HTTP 200 on December 9, 2026.
+The ordinance number, title, and session date match on page 1. Page 4
+contains the approved resolution with the same number and title as the
+agenda packet. Both records use level 1 for the municipal documents
+reproduced in the packet and corroborated by the archive copy.
+[Council archive copy](https://palosb.com/official_website/assets/uploads/ordinances/MUNICIPAL_ORDINANCE_NO._2026-08_AN_ORDINANCE_INTEGRATING_THE_ISSUANCE_OF_BARANGAY_CLEARANCE_AND_THE_COLLECTION_OF_THE_CORRESPONDING_BARANGAY_CLEARANCE_FEE_BY_THE_MUNICIPALITY_OF_PALO_LEYTE..pdf)
+
 Use the council session date recorded in the municipality's document. Record
 any independently verified approval or effectivity dates separately. The
 ownership of the broader Palo council archive remains a separate source lead.
-A listed team member must verify the records and assign their provenance
-level before the index lists them.
 
 ## Source leads
 

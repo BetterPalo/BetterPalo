@@ -1,0 +1,65 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: timely-birth-registration
+name: Registration of Regular and Timely Certificate of Live Birth
+category: civil-registry
+office: Office of the Municipal Civil Registrar
+classification: simple
+transaction_type: G2C – Government to Client
+description: Registers the Certificate of Live Birth for a birth in Palo, Leyte, within thirty
+  (30) days from the date of birth.
+eligibility: Government and private hospitals, maternity and lying-in clinics, and other birth
+  attendants situated in Palo, Leyte.
+requirements:
+  - document: Certificate of Live Birth (4 pieces or 1 set)
+    copies: null
+    form: null
+    where_to_get: Hospital or Office of the Municipal Civil Registrar
+    conditions: null
+  - document: Marriage Certificate of Parents
+    copies: 1
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Affidavit to Use the Surname of the Father
+    copies: 2
+    form: photocopy
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: If the parents are not married
+steps:
+  - step: 1
+    applicant_action: Hand the Certificate of Live Birth to frontline staff for registration.
+    office_action: Receive and verify the certificate, then prepare it for the Local Civil
+      Registrar’s signature.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes for verification and 7 minutes for preparation
+  - step: 2
+    applicant_action: Receive the original Certificate of Live Birth.
+    office_action: Issue the original, separate the copies for the PSA and office file, and record
+      the certificate in the Registry Book of Live Birth.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 1 minute for issuance and 2 minutes for office processing
+fees:
+  - amount: None
+    purpose: Registration
+    where_to_pay: null
+    conditions: Free within 30 days after birth
+    basis: null
+processing_time: 12 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Civil Registrar
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: null
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 91–92, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

@@ -1,0 +1,60 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: real-property-tax-payment
+name: Collection of Real Property Taxes
+category: taxes
+office: Office of the Municipal Treasurer
+classification: simple
+transaction_type: G2C – Government to Citizen, G2B – Government to Business, G2G – Government to Government
+description: Pay annual real property taxes on land, houses and lots, machinery, and buildings.
+  Taxable value is based on the Municipal Assessor’s schedule of fair market values.
+eligibility: Owners of land, houses and lots, machinery, or buildings within Palo.
+requirements:
+  - document: Latest Real Property Tax (RPT) receipt, owner’s copy, or any document related to the
+      property for payment
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Present the latest receipt or another document related to the property.
+    office_action: Verify the last payment in the system and compute the tax due.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 5 minutes per copy
+  - step: 2
+    applicant_action: Pay the real property tax due and get the official receipt.
+    office_action: Accept payment and issue an official receipt.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 3 minutes per copy
+fees:
+  - amount: None
+    purpose: Verification
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+  - amount: null
+    purpose: Real property tax
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: Assessed Value X Discounts / Penalties = Value X 2 (Basic & SEF) = Total Tax Due For
+      Updated Payments
+processing_time: 8 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Treasurer
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: The Charter lists a 20% discount for December 01–30, a 10% discount for January 01–March
+  31, and interest of 2% per month on unpaid real property tax after March 31.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 227–228, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

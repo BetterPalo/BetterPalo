@@ -1,0 +1,107 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: marriage-registration
+name: Registration of Marriage Certificate
+category: civil-registry
+office: Office of the Municipal Civil Registrar
+classification: simple
+transaction_type: G2C – Government to Client
+description: Registers the Certificate of Marriage for a marriage that took place in Palo, Leyte.
+eligibility: Palo residents and non-residents who were married in Palo, Leyte.
+requirements:
+  - document: Duly accomplished Marriage Certificate
+    copies: 4
+    form: null
+    where_to_get: Office of the Municipal Civil Registrar or church
+    conditions: Timely registration
+  - document: Duly accomplished Certificate of Marriage (4 copies or 1 set)
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: Late registration
+  - document: Negative Result from PSA
+    copies: 1
+    form: original
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: Late registration
+  - document: Marriage Certificate
+    copies: 1
+    form: photocopy
+    where_to_get: Church or place of marriage
+    conditions: Late registration
+  - document: Affidavit of Delayed Registration of Marriage
+    copies: 2
+    form: original
+    where_to_get: Office of the Municipal Civil Registrar, Public Attorney’s Office, law offices, or
+      Hall of Justice
+    conditions: Late registration
+  - document: Barangay Certificate
+    copies: 1
+    form: original
+    where_to_get: Barangay of residence
+    conditions: Late registration
+  - document: Valid ID
+    copies: 1
+    form: photocopy
+    where_to_get: Issuing agency (TIN, PhilHealth ID, National ID, driver’s license, passport,
+      Pag-IBIG ID, UMID, or SSS ID)
+    conditions: Late registration
+steps:
+  - step: 1
+    applicant_action: Ask frontline staff for the requirements for timely or late marriage registration.
+    office_action: Provide the requirements for the applicable type of registration.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes
+  - step: 2
+    applicant_action: Submit the required documents.
+    office_action: Receive, verify, and evaluate the documents.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 3 minutes
+  - step: 3
+    applicant_action: For late registration, pay the listed fees at the Municipal Treasurer’s Office.
+    office_action: Issue an order of payment.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 15 minutes
+  - step: 4
+    applicant_action: Submit the official receipt if payment was required.
+    office_action: Prepare the Certificate of Marriage and submit it to the Local Civil Registrar
+      for signature.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 20 minutes
+  - step: 5
+    applicant_action: Receive the released documents.
+    office_action: Issue the original to the couple, retain and segregate the other copies, and
+      record the certificate in the Registry Book of Marriage.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes for issuance and 5 minutes for office processing
+fees:
+  - amount: PHP 200.00
+    purpose: Late registration
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: Late registration
+    basis: null
+  - amount: PHP 100.00
+    purpose: Endorsement
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: Listed with the late registration fees
+    basis: null
+processing_time: 47 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Civil Registrar
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: The source uses the title “Registration of Marriage of Certificate.” Its table gives one
+  total for the combined procedure and does not state a separate timely-registration fee or
+  duration.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 94–95, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified
