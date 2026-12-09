@@ -172,25 +172,29 @@ Blue marks what you can act on, sun-yellow marks the single most important
 action or a verified fact, and ink-black bands break up a long page.
 
 The reader is in a hurry, on a mid-range phone, often on a slow connection.
-Every visual decision earns its bytes. There are no photos, no illustrations
-except the flag sun, and one web font.
+Keep service pages light. They use one web font and the flag sun as ornament.
+Tourism cards can show a photo when the entry supplies one.
 
 **Key Characteristics:**
 
 - Square corners everywhere (0px radius). Nothing is pill-shaped or rounded.
 - Two-tone headlines: ink first half, flag-blue second half, ending in a period.
-- Bands alternate white, wash, and ink-black (`inv`) to pace a long page.
+- White and wash are the base surfaces. Ink (`inv`) and flag blue
+  (`inv-flag`) mark sections that need a stronger visual break.
 - One sun-yellow action per view; flag blue for every other action.
 - Thin 1px borders do the layering; a single soft shadow lifts the cards you can act on.
 - The Philippine flag sun is the only ornament, drawn in `currentColor` at low opacity.
-- Light only, whatever the device setting is. A dark theme (Night) is a possible future improvement; it was built once with a header toggle and then removed (see commit `c840a1c`).
+- The site uses a light page shell with local ink and blue sections.
 
 ## Colors
 
 A flag palette (blue, sun, white) grounded by near-black ink and a cool wash.
 Components use the theme roles (`canvas`, `surface`, `fg`, `fg-soft`, `edge`,
-`accent`, `on-accent`, `frame`) so that light, dark, and inverted bands all
-come from the same markup.
+`accent`, `on-accent`, `frame`) so the same component can sit on a light,
+ink, or flag-blue section. Apply `inv` for ink or `inv-flag` for blue at the
+section boundary. The blue section uses paper for body text, sky ink for
+secondary text, and sun for accents. Yellow fills in that section use deep
+flag blue for text.
 
 ### Primary
 
@@ -200,8 +204,9 @@ come from the same markup.
 - **Deep Flag Blue** (`flag-deep`): the sticky nav, chip text, and the hover
   state of flag buttons. `flag-dark` is the in-between step, used for pressed
   states.
-- **Bright Flag Blue** (`flag-bright`): the accent on dark surfaces (Night theme
-  and `inv` bands), and the focus ring everywhere. Contrast is 6.42:1 on ink.
+- **Bright Flag Blue** (`flag-bright`): the accent on ink bands and the
+  focus ring on dark and blue sections. See the
+  [contrast audit](contrast-audit.md).
 
 ### Secondary
 
@@ -213,8 +218,8 @@ come from the same markup.
 ### Neutral
 
 - **Ink** (`ink`): body text on light surfaces; the notice bar, footer, and `inv`
-  band backgrounds. `ink-raised` (cards on ink), `ink-alt` (alternate band in
-  Night), and `ink-line` (borders on ink) complete the dark ramp.
+  band backgrounds. Use `ink-raised` for cards and `ink-line` for borders in
+  those bands.
 - **Paper** (`paper`) and **Wash** (`wash`): the two light backgrounds. Wash
   alternates with paper band by band and fills the search input.
 - **Mist** (`mist`): the tint behind icon wells and chips.
@@ -230,9 +235,8 @@ action is flag blue, outlined, or a text link.
 
 **The Role-Not-Hex Rule.** Components read theme roles (`bg-canvas`,
 `text-fg-soft`, `border-edge`, `text-accent`), never palette primitives, for
-anything that must flip in Night or an `inv` band. Primitives are only for
-things that never change: the nav, the notice bar, the footer, the featured
-tile, and sun accents.
+anything that responds to its section. Reserve palette primitives for fixed
+surfaces such as the nav, notice bar, footer, and featured tile.
 
 **The Ink-On-Bright Rule.** Text on a `flag-bright` fill is ink, never white
 (white is 3.09:1). The `on-accent` role does this for you.
@@ -289,8 +293,10 @@ body stay on the system stack (ADR 0013).
   3 to 4 columns from about 66 to 72rem. Two-panel splits (hero, feature,
   sources, offices) go side by side at about 58 to 62rem, weighted 1.1 : 0.9 or
   0.8 : 1.2. Grid gaps are 1rem, or 1.25rem on wide screens.
-- **Breakpoints:** use Tailwind's defaults (`sm` 40rem, `md` 48rem, `lg` 64rem,
-  `xl` 80rem). Don't add one-off widths.
+- **Breakpoints:** start with Tailwind's defaults (`sm` 40rem, `md` 48rem,
+  `lg` 64rem, `xl` 80rem). Keep established content breakpoints where a
+  layout needs them. The home stats use two columns from 40rem and four
+  from 72rem.
 - **Density:** cards have about 1.5rem of padding; list rows have 0.75 to 1rem of
   vertical padding with a 1px rule. Leave more space above a heading than
   below it.
@@ -305,23 +311,22 @@ slight rotation, because it is drawn as a real piece of paper.
 
 ### Shadow Vocabulary
 
-- **Lift** (`0 18px 40px -26px rgb(0 34 110 / 0.35)`; in Night, `0 18px 40px -20px rgb(0 0 0 / 0.7)`):
-  framed cards at rest, tiles on hover.
+- **Lift:** framed cards at rest and tiles on hover. The `--lift` role sets
+  a different depth on light, ink, and blue sections.
 - **Paper** (`0 30px 60px -30px rgb(0 0 0 / 0.5)`): the service-sheet
   illustration only.
 
 ### Named Rules
 
-**The Hover-Lifts Rule.** A card you can click is flat at rest. On hover its
-border turns accent, it rises 3px, and it gains Lift, over 200ms with
-`ease-lift`. Cards you can't click never move.
+**The Stable Lists Rule.** Guide and search result cards change border color
+on hover. Their position stays fixed while residents scan the list.
 
 ## Shapes
 
 Square everywhere: 0px radius on buttons, inputs, cards, chips, icon wells, and
 menus (Tailwind's `rounded-*` utilities are switched off). Framed cards carry a
 6px top rule (`border-top: 6px solid var(--frame)`), flag blue on light and sun
-in Night or on ink. Timeline markers are small squares, not dots. The flag sun
+on ink or blue. Timeline markers are small squares. The flag sun
 (a disc with eight triple-beam rays) is the one curved form in the drawn
 system. It appears as large, low-opacity background art, at 6% on paper or 10
 to 20% on blue. The logo mark is the round BetterPalo seal (`src/assets/seal.png`,
@@ -338,11 +343,12 @@ chosen by the team 2026-12-06), clipped to its circle wherever it appears.
   us"). Sun background, ink text.
 - **Flag:** every other filled action ("See a sample sheet", "Read the
   Charter").
-- **Line:** 1px ink outline that fills with ink on hover. On ink or Night it is a
-  white outline.
+- **Line:** 1px outline in the foreground role. It fills with that color on hover.
 - **Ghost:** white outline on the blue nav only.
-- **Focus:** a 3px `flag-bright` outline with a 3px offset on everything.
-  Transitions run 160ms ease-out on color only.
+- **Focus:** the global outline is 3px with a 3px offset. The `--focus-ring`
+  role uses flag blue on light surfaces and bright blue on dark surfaces.
+- **Press:** shared buttons scale to 0.97 on pointer press and settle in
+  140ms. Keyboard focus and reduced motion skip the scale.
 
 ### Chips
 
@@ -363,20 +369,24 @@ chosen by the team 2026-12-06), clipped to its circle wherever it appears.
   card).
 - **Variants:** the *tile* (icon well, title, one-line description,
   right-aligned count; the last tile is the featured flag-blue "All services");
-  the *stat card* (icon well, big accent number, bold label, small source line);
+  the *stat card* (icon well, then the accent number, label, and source on
+  separate lines so labels can wrap at narrow widths);
   the *help card* (flag-blue icon well, uppercase label, title, text, arrow
   link); the *place panel* (a solid flag-blue panel with sun-art and a ruled
   key-figure list).
+- **Elected officials:** a flag-blue section with a white heading and paper
+  cards. The cards use ink text, flag-blue links, and muted citations. Keep
+  the citation with the official it describes.
 
 ### Inputs / Fields
 
 - **Style:** wash fill, 1px `edge` border, square, 1.05rem text, 0.9rem by 1rem
-  padding. Placeholder is `#6b6b66` on light and `#9a9a94` on dark (both at or
-  above 4.5:1).
+  padding. Use the placeholder role for the section.
 - **Focus:** a 3px accent outline with no offset, and the border goes
   transparent.
 - **Search submit:** a 3.4rem-wide square block with an arrow icon, flag blue on
-  light and sun on dark.
+  the light search surface. The search page links to the services directory
+  when JavaScript is unavailable.
 
 ### Navigation
 
@@ -407,14 +417,21 @@ Ruled rows (1px `edge` bottom border) with a small 800-weight accent count in
 tabular numerals, then the office name. One column on phones, two from 44rem.
 On hover the name takes the accent color and is underlined.
 
+### Tourism cards
+
+Use a square card with a category, place name, and description. When a photo
+is present, keep its 4:3 slot and lazy loading. Keep the unverified label visible
+on entries that lack verification. With scripting off, show the full list and
+hide the filter controls.
+
 ### Printable service sheet
 
 The signature object. On screen it is drawn as a sheet of paper, rotated -2.5°
 over a flag-blue backing square rotated 3°, with a sun "Printable" tag. In print
 it is the real thing: ink on white, the four questions (Where to go / What to
 bring / How much / How long) as uppercase flag-blue labels with icons, and the
-Charter page reference at the foot. Print always uses the light palette. A long
-guide may run to a second page; the sheet never promises a page count.
+Charter page reference at the foot. Print uses the light palette and includes
+a QR code back to the guide. Long guides can take more than one page.
 
 ### Icons
 
@@ -430,12 +447,12 @@ square buttons. They are inline SVG in `currentColor`. Sizes are 1rem inline,
   sheet's footer). The design treats a citation as content, not a footnote.
 - **Do** end two-tone headlines with a period, and keep them short enough to
   balance on two lines on a phone.
-- **Do** use the theme roles and the `inv` class so a section works in light,
-  Night, and inverted bands without new CSS.
+- **Do** use theme roles so components inherit the right colors on light,
+  ink, and blue sections.
 - **Do** use tabular numerals for counts, fees, page numbers, and census
   figures.
 - **Do** check every new pairing at or above 4.5:1 for body text (3:1 for
-  large text), in both themes.
+  large text), on each surface where it appears.
 - **Do** keep the notice bar and the "Report a wrong detail" link on every
   page.
 
@@ -446,8 +463,8 @@ square buttons. They are inline SVG in `currentColor`. Sizes are 1rem inline,
   `sky-ink`).
 - **Don't** use more than one sun-yellow button in a viewport.
 - **Don't** track display type tighter than -0.04em.
-- **Don't** add photos, stock illustrations, office ratings, or badges. The flag
-  sun is the only ornament.
+- **Don't** add decorative stock imagery, office ratings, or decorative badges.
+  Keep factual status labels, such as tourism verification, next to the content.
 - **Don't** add hard offset "brutalist" shadows, glass panels, or colored
   side-stripe borders on cards.
 - **Don't** reuse the hero's "Unofficial service guide · Palo, Leyte" line as a

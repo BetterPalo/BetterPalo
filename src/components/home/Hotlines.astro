@@ -93,9 +93,9 @@ const more = routeExists('/offices/') ? localizedPath(lang, '/offices/') : undef
       {first && (
         <SourceNote
           lang={lang}
-          source={first.source!}
+          source={first.source}
           pages={first.source_pages}
-          lastVerified={first.last_verified!}
+          lastVerified={first.last_verified}
         />
       )}
     </div>

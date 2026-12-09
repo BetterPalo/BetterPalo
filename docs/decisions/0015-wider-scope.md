@@ -12,6 +12,9 @@ title: "0015: Wider scope for v1"
 - Amends: the roadmap in [ADR 0005](0005-positioning-and-phased-roadmap.md) and
   the v1 scope in the [charter](../charter.md).
 
+See the [current release checklist](../roadmap.md#v2-release-checklist) for
+release sequencing. Waray was later deferred from v2.
+
 ## Context
 
 A comparison with other BetterLGU portals (Solano, Los Baños, Marikina, Ormoc)

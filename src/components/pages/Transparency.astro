@@ -1,0 +1,77 @@
+---
+import PageHero from '../PageHero.astro';
+import Icon from '../Icon.astro';
+import Base from '../../layouts/Base.astro';
+import { lgu } from '../../config/lgu';
+import { t, type Lang } from '../../i18n/ui';
+import { formatDate } from '../../lib/guide';
+import { localizedPath } from '../../lib/routes';
+import { reportUrlFor } from '../../lib/site';
+import { transparencySources } from '../../lib/transparency-sources';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const title = t(lang, 'page.transparency');
+const lead = t(lang, 'transparency.lead');
+const report = reportUrlFor({ title, url: new URL(Astro.url.pathname, lgu.siteUrl).href });
+const sources = transparencySources(lgu.transparency);
+---
+
+<Base {title} {lang} description={lead} width="full" {report}>
+  <PageHero id="transparency-title" {title} {lead}>
+    <a
+      href={localizedPath(lang, '/legislation/')}
+      class="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline"
+    >
+      {t(lang, 'page.legislation')}
+    </a>
+  </PageHero>
+
+  <div class="wrap pb-section">
+    <div class="grid gap-4 md:grid-cols-2">
+      {sources.map((source) => (
+        <section
+          aria-labelledby={`transparency-${source.id}`}
+          class="min-w-0 border border-edge border-t-4 border-t-frame bg-surface p-5 sm:p-6"
+        >
+          <h2 id={`transparency-${source.id}`} class="text-xl tracking-title sm:text-2xl">
+            {t(lang, `transparency.${source.id}.title`)}
+          </h2>
+          <p class="mt-2 text-sm text-fg-soft">
+            <span lang="en">{source.publisher}</span>
+            <span class="block">
+              {t(lang, 'transparency.checked')}{' '}
+              <time datetime={source.checked}>{formatDate(new Date(source.checked), lang)}</time>
+            </span>
+          </p>
+          <p class="mt-4 text-fg">{t(lang, `transparency.${source.id}.guide`)}</p>
+          {source.buyer && (
+            <p class="mt-3 text-sm text-fg-soft">
+              {t(lang, 'transparency.philgeps.buyer')}
+              <b lang="en" class="block wrap-anywhere">
+                {source.buyer}
+              </b>
+            </p>
+          )}
+          <ul class="mt-4 border-t border-edge">
+            {source.links.map(({ label, href }) => (
+              <li>
+                <a
+                  {href}
+                  rel="external"
+                  class="inline-flex min-h-11 items-center gap-2 py-2 font-semibold text-accent underline underline-offset-2"
+                >
+                  {t(lang, label)}
+                  <Icon name="ne" class="size-4 shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

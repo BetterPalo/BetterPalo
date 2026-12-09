@@ -1,168 +1,131 @@
-/**
- * The route inventory behind the human-readable sitemap (`/sitemap/`).
- *
- * Nothing here is a hand-written link. The list is read from the page files
- * under `src/pages/`, so a page added by a later pull request appears in the
- * sitemap on the next build and a page that is deleted disappears with it.
- * Service guides are listed from `src/lib/data.ts` in the page itself, because
- * only that module may read content collections.
- *
- * This module stays free of `astro:content` so the unit tests can import it.
- */
-import { lookup, type Lang } from '../i18n/ui';
+import { defaultLang, localeCodes, locales, type Lang } from '../i18n/locales';
+import { lookup } from '../i18n/ui';
+import type { PublishedGuide } from './publishing';
 
-/** The four areas the sitemap groups pages under. */
-export type Area = 'services' | 'offices' | 'about' | 'site';
+export const areas = ['services', 'offices', 'about', 'site'] as const;
+type Area = (typeof areas)[number];
+type Guide = Pick<PublishedGuide, 'id' | 'status'>;
 
-/** A page's label, and whether it still needs translating. */
-export interface PageLabel {
+interface PageLabel {
   text: string;
-  /** English text on a Filipino page: show the `translation-pending` notice. */
   pending: boolean;
 }
 
-const PAGES_PREFIX = '../pages/';
+const pageFiles = Object.keys(import.meta.glob('../pages/**/*.astro'));
+const templates = new Set(
+  pageFiles
+    .map((file) => file.slice('../pages/'.length, -'.astro'.length))
+    .filter((file) => file !== '404')
+    .map((file) => normalizePath('/' + file.replace(/(^|\/)index$/, '$1'))),
+);
 
-/**
- * The URL a page file builds: `src/pages/fil/sitemap.astro` → `/fil/sitemap/`.
- *
- * Dynamic routes keep their `[id]` segment (see {@link filVariantOf}), and the
- * 404 page returns null because it answers for missing URLs instead of being a
- * page anyone links to.
- */
-export function fileToRoute(file: string): string | null {
-  if (!file.startsWith(PAGES_PREFIX) || !file.endsWith('.astro')) return null;
-  const rel = file.slice(PAGES_PREFIX.length, -'.astro'.length);
-  // The 404 page answers for missing URLs; it is not a page anyone links to.
-  if (rel === '404') return null;
-  const dir = rel === 'index' ? '' : rel.endsWith('/index') ? rel.slice(0, -'/index'.length) : rel;
-  return dir === '' ? '/' : `/${dir}/`;
-}
-
-/** Every URL the build knows about, sorted, including `[id]` templates. */
-const routes: string[] = [
-  ...new Set(
-    Object.keys(import.meta.glob('../pages/**/*.astro'))
-      .map(fileToRoute)
-      .filter((route): route is string => route !== null),
-  ),
-].sort();
-
-/** Every page URL, including dynamic `[id]` templates and excluding the 404. */
-export function listRoutes(): string[] {
-  return [...routes];
-}
-
-/**
- * The pages a language's sitemap lists: every English page that anyone can
- * open. The `/fil/` versions are reached through {@link filVariantOf} instead
- * of being listed twice, and `[id]` templates are listed from the content
- * collection that actually builds them.
- */
-export function listEnglishPaths(): string[] {
-  return routes.filter((route) => !route.includes('[') && !route.startsWith('/fil/'));
-}
-
-/**
- * The `/fil/…` counterpart of an English path, when that page file exists.
- *
- * Static pages are an exact match (`/sitemap/` → `/fil/sitemap/`). A page built
- * from a collection matches its template (`/services/cedula/` →
- * `/fil/services/cedula/` only while `src/pages/fil/services/[id].astro` is in
- * the repository).
- */
-export function filVariantOf(path: string): string | null {
-  const candidate = `/fil${path}`;
-  if (routes.includes(candidate)) return candidate;
-  for (const template of routes) {
-    const open = template.indexOf('[');
-    if (open === -1) continue;
-    const prefix = template.slice(0, open);
-    const suffix = template.slice(template.indexOf(']') + 1);
-    if (!candidate.startsWith(prefix) || !candidate.endsWith(suffix)) continue;
-    const id = candidate.slice(prefix.length, candidate.length - suffix.length);
-    if (id.length > 0 && !id.includes('/')) return candidate;
-  }
-  return null;
-}
-
-/** The area a path belongs to, by its first segment. */
-export function areaOf(path: string): Area {
-  if (path.startsWith('/services/')) return 'services';
-  if (path.startsWith('/offices/')) return 'offices';
-  if (path.startsWith('/about/')) return 'about';
-  return 'site';
-}
-
-/** `/sitemap/` → `page.sitemap`, `/` → `page.home`. */
-export function labelKey(path: string): string {
-  const slug = path.replace(/^\/(fil\/)?/, '').replace(/\/$/, '');
-  return `page.${slug === '' ? 'home' : slug}`;
-}
-
-/** English label for a page with no interface string yet: `how-it-works` → `How it works`. */
-export function humanize(path: string): string {
-  const slug = path.replace(/^\/(fil\/)?/, '').replace(/\/$/, '');
-  if (slug === '') return 'Home';
-  const last = slug.split('/').pop() ?? slug;
-  return last
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
-/**
- * The label for a page in `lang`. A page with no string in `src/i18n/ui.ts`
- * falls back to its English name, which a Filipino page marks as
- * `translation-pending` rather than passing the English off as translated.
- */
-export function labelFor(lang: Lang, path: string): PageLabel {
-  const found = lookup(lang, labelKey(path));
-  if (found) {
-    return { text: found.text, pending: lang !== 'en' && !found.translated };
-  }
-  return { text: humanize(path), pending: lang !== 'en' };
-}
-
-/**
- * A URL path in the trailing-slash form the build writes: `/sitemap` →
- * `/sitemap/`, `/fil/index.html` → `/fil/`. Dev and preview servers do not
- * always add the slash, so compare paths only after this.
- */
 export function normalizePath(pathname: string): string {
-  const path = pathname.replace(/index\.html$/, '').replace(/\.html$/, '/');
+  const path = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '/');
   return path.endsWith('/') ? path : `${path}/`;
 }
 
-/** True when a page file builds exactly this path (static pages, not `[id]`). */
-export function routeExists(path: string): boolean {
-  return routes.includes(normalizePath(path));
+export function localePath(lang: Lang, enPath = '/'): string {
+  return lang === defaultLang ? enPath : `/${lang}${enPath}`;
 }
 
-/** Where an English path lives in `lang`: the Filipino page when it exists. */
-export function localizedPath(lang: Lang, enPath: string): string {
-  if (lang === 'en') return enPath;
-  return filVariantOf(enPath) ?? enPath;
-}
-
-/** The other language's version of a page, for the header's EN/FIL switch. */
-export interface Alternate {
-  path: string;
-  /** False when the page has no translation and `path` is that language's home. */
-  exact: boolean;
-}
-
-/**
- * The same page in the other language. An English page without a Filipino
- * version falls back to `/fil/`. Every Filipino page has an English original
- * (they share one page component), so `/fil/x/` always maps to `/x/`.
- */
-export function alternateOf(lang: Lang, pathname: string): Alternate {
+function englishPath(pathname: string): string {
   const path = normalizePath(pathname);
-  if (lang === 'en') {
-    const fil = filVariantOf(path);
-    return fil ? { path: fil, exact: true } : { path: '/fil/', exact: false };
+  const lang = localeCodes.find((code) => code !== defaultLang && path.startsWith(`/${code}/`));
+  return lang ? path.slice(lang.length + 1) : path;
+}
+
+export function routeExists(path: string): boolean {
+  const normalized = normalizePath(path);
+  return !normalized.includes('[') && templates.has(normalized);
+}
+
+/** Shared by Astro's guide page generation and links to the generated pages. */
+export function publishesGuide(lang: Lang, guide: Guide): boolean {
+  return guide.status === 'verified' && templates.has(localePath(lang, '/services/[id]/'));
+}
+
+function pageVariant(lang: Lang, enPath: string, guide?: Guide): string | undefined {
+  const candidate = localePath(lang, enPath);
+  if (routeExists(candidate)) return candidate;
+
+  // Dynamic templates become links only for verified guides supplied by the data module.
+  if (guide && enPath === `/services/${guide.id}/` && publishesGuide(lang, guide)) return candidate;
+}
+
+export function localizedPath(lang: Lang, enPath: string): string {
+  const path = normalizePath(enPath);
+  return pageVariant(lang, path) ?? path;
+}
+
+export function guidePath(lang: Lang, guide: Guide): string {
+  const path = `/services/${guide.id}/`;
+  return pageVariant(lang, path, guide) ?? path;
+}
+
+export function routeAlternates(lang: Lang, pathname: string, guide?: Guide) {
+  const path = englishPath(pathname);
+  return localeCodes
+    .filter((code) => code !== lang)
+    .map((code) => {
+      const variant = pageVariant(code, path, guide);
+      return {
+        lang: code,
+        name: locales[code].name,
+        path: variant,
+        switchPath: variant ?? localePath(code),
+      };
+    });
+}
+
+function areaOf(path: string): Area {
+  return areas.find((area) => path.startsWith(`/${area}/`)) ?? 'site';
+}
+
+function labelFor(lang: Lang, enPath: string): PageLabel {
+  const slug = enPath.slice(1, -1);
+  const found = lookup(lang, `page.${slug || 'home'}`);
+  if (found) return { text: found.text, pending: !found.translated };
+
+  const last = slug.split('/').pop() || 'home';
+  const text = last
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+  return { text, pending: lang !== defaultLang };
+}
+
+/** Sitemap links use the English page when the requested page variant is missing. */
+export function sitemapEntries(lang: Lang, guides: (Guide & { name: string; office: string })[]) {
+  const entries: Record<
+    Area,
+    {
+      path: string;
+      label: PageLabel;
+      detail?: string;
+      alternates: ReturnType<typeof routeAlternates>;
+    }[]
+  > = { services: [], offices: [], about: [], site: [] };
+
+  for (const path of [...templates].sort()) {
+    if (!routeExists(path) || englishPath(path) !== path) continue;
+    const label = labelFor(lang, path);
+    const variant = pageVariant(lang, path);
+    entries[areaOf(path)].push({
+      path: variant ?? path,
+      label: { ...label, pending: label.pending || variant === undefined },
+      alternates: routeAlternates(lang, path),
+    });
   }
-  if (path.startsWith('/fil/')) return { path: path.slice('/fil'.length), exact: true };
-  return { path: '/', exact: false };
+  for (const guide of guides) {
+    const path = guidePath(lang, guide);
+    entries.services.push({
+      path,
+      // A guide can have a localized page while its Charter text is still English.
+      label: { text: guide.name, pending: lang !== defaultLang },
+      detail: guide.office,
+      alternates: routeAlternates(lang, path, guide),
+    });
+  }
+
+  return entries;
 }

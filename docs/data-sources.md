@@ -24,6 +24,27 @@ processing time, or contact number.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Palo Citizen's Charter 2026 (2nd Edition): cedula service | Requirements, steps, fees, processing time, complaint procedure | Level 1: official LGU PDF | [Charter PDF](http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf) | 2026-11-06 | Zyxavy, 2026-11-20 | Public official document | PDF pages 225-227 and 255 (#26). The transcriber re-read it against the PDF on 2026-11-18 (same file as the LGU server copy), no mismatches. |
 
+## Municipal legislation
+
+The starter dataset contains two pending records from the Palo Sangguniang
+Bayan session on September 22, 2026. Both are reproduced excerpts from the
+Palo council minutes in Item 01 of the October 27 Leyte Provincial Board agenda.
+A sitting board member hosts the packet on his own domain. The signed
+municipal transmittal confirms the ordinance number, title, and session date.
+Page numbers refer to the PDF viewer. [Provincial agenda](https://carloloreto.com.ph/2026/10/23/agenda-of-the-62nd-regular-session-sangguniang-panlalawigan-province-of-leyte-october-27-2026/),
+[municipal transmittal](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=3)
+
+| Record | Source | Scan checked |
+| --- | --- | --- |
+| Municipal Ordinance 2026-08 | [Palo ordinance, PDF pages 4 to 7](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=4) | 2026-12-09 |
+| Municipal Resolution 2026-184 | [Approved resolution in the Palo minutes, PDF page 8](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=8) | 2026-12-09 |
+
+Use the council session date recorded in the municipality's document. Record
+any independently verified approval or effectivity dates separately. The
+ownership of the broader Palo council archive remains a separate source lead.
+A listed team member must verify the records and assign their provenance
+level before the index lists them.
+
 ## Source leads
 
 Leads are sources the team has found but not yet verified. They are not register
@@ -40,12 +61,14 @@ entries and nothing from them is published until it reaches the register.
 | Palo Citizen's Charter (PDF) | [http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf](http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf) | 1 | Cover says "2026 (2nd Edition)"; approval date still unconfirmed by the LGU; see [the service inventory](research/citizens-charter-2026-inventory.md) and [Verifying without an LGU reply](#verifying-without-an-lgu-reply) | Downloaded and inventoried, 2026-11-06; accepted as the source for service guides, 2026-11-12 |
 | Palo Tourism Portal | Project copy of the portal (no public URL recorded) | 5 | Spot names, descriptions, and offers; confirm each with the tourism office. Place types are the team's classification, not the portal's | Ported 2026-11-14; the portal cited no official sources |
 | Citizen's Charter announcement | LGU Facebook page (via Govserv mirror) | 4 / 5 | The linked download goes to a third-party PDFfiller page; do not use it | Rejected as a source |
-| BetterGov audits explorer | [https://audits.bettergov.ph](https://audits.bettergov.ph) | 6 (community; BetterGov.ph volunteers, not COA) | Whether it has a Palo, Leyte page; if so, add it as a community link labelled as not official (#100) | Checked 2026-12-06 via web search: loads, but no Palo page found. Not added |
+| BetterGov audits explorer | [Palo community dossier](https://audits.bettergov.ph/lgu/mun-palo-leyte) | 6 (community) | Compare its findings with the official COA publication before using them | Palo page loaded on 2026-12-09. See [the source check](research/transparency-sources.md#community-references). |
 | Scribd upload "PALO-Leyte" | [https://www.scribd.com/document/566303202/PALO-Leyte](https://www.scribd.com/document/566303202/PALO-Leyte) | 5 | Unknown content and date; open it to see whether it is an older Charter edition. Research lead only | Found in web search, 2026-11-12; not opened |
 
 ## Link checks
 
-Automated reachability checks of the links in `src/content/resources.yaml`. A check is not a verification.
+Historical reachability checks for the resource directory. A check is not a
+verification. For the current transparency guide links, see the
+[transparency source checks](research/transparency-sources.md).
 
 | Resource | URL | Result | Checked | Notes |
 | --- | --- | --- | --- | --- |

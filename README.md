@@ -94,6 +94,8 @@ Legislation, budget, COA and procurement views, project tracking, maps, citizen
 reports, user accounts, Waray, a CMS, and barangay official contacts unless
 officially published.
 
+See the [roadmap and TODOs](docs/roadmap.md) for the v2 checklist and follow-up work.
+
 ## Contact
 
 Email <betterpalogov@gmail.com>. To report a wrong detail on the site, use the

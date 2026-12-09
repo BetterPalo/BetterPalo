@@ -1,5 +1,5 @@
 ---
-// Share and print bar under the guide hero. The links work with JS off; print and
+// Share and print bar after the guide summary. The links work with JS off; print and
 // native share render hidden and the script below reveals them.
 import Button from '../Button.astro';
 import { t, type Lang } from '../../i18n/ui';
@@ -16,7 +16,7 @@ const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
 const messengerHref = `fb-messenger://share/?link=${url}`;
 ---
 
-<div id="guide-share" class="no-print mt-6" data-url={pageUrl} data-pagefind-ignore>
+<div id="guide-share" data-url={pageUrl} data-pagefind-ignore>
   <div class="flex flex-wrap gap-3">
     <Button href={facebookHref} variant="line" icon="ne" target="_blank" rel="external noopener">
       {t(lang, 'guide.share.facebook')}

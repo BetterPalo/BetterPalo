@@ -46,3 +46,54 @@ test('a search with no match says so and the page has no axe violations', async 
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('a new submission retries a failed Pagefind load', async ({ page }) => {
+  await page.route('**/pagefind/pagefind.js', (route) => route.abort(), { times: 1 });
+  await page.goto('/search/?q=cedula');
+  await expect(page.getByRole('status')).toContainText('Search is not available');
+
+  await page.getByRole('button', { name: 'Search' }).click();
+  await expect(page.locator('#search-results a[href="/services/cedula/"]')).toBeVisible();
+});
+
+test('show more exposes pending state and focuses the first newly added result', async ({
+  page,
+}) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/pagefind/pagefind.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `
+      export async function search() {
+        return { results: Array.from({ length: 11 }, (_, index) => ({
+          async data() {
+            if (index === 10) await fetch('/test-next-search-page');
+            return { url: '/services/result-' + index + '/', excerpt: 'Guide', meta: { title: 'Result ' + index } };
+          },
+        })) };
+      }
+    `,
+    }),
+  );
+  await page.route('**/test-next-search-page', async (route) => {
+    await gate;
+    await route.fulfill({ body: '' });
+  });
+  try {
+    await page.goto('/search/?q=office');
+    const more = page.locator('#search-more');
+    const results = page.locator('#search-results li');
+    await expect(results).toHaveCount(10);
+    await more.click();
+    await expect(more).toHaveAttribute('aria-disabled', 'true');
+    await expect(page.getByRole('status')).toHaveText('Loading more results…');
+  } finally {
+    release();
+  }
+  await expect(page.locator('#search-results li')).toHaveCount(11);
+  await expect(page.locator('#search-more')).toBeHidden();
+  await expect(page.getByRole('link', { name: /Result 10/ })).toBeFocused();
+});

@@ -1,13 +1,12 @@
 import { lgu } from '../config/lgu';
+import { defaultLang, type Lang } from './locales';
+
+export type { Lang } from './locales';
 import { fillPlaceholders, placeholderValues, type LguConfig } from '../lib/lgu';
 
 // Strings may use the placeholders in `placeholders` (src/lib/lgu.ts), written as {place},
 // {lguPhrase}, and so on. `t()` fills them from src/config/lgu.ts. Never write an LGU name,
 // province, or figure in this file.
-
-export const languages = { en: 'English', fil: 'Filipino' } as const;
-export type Lang = keyof typeof languages;
-export const defaultLang: Lang = 'en';
 
 const en = {
   'site.name': '{brand}',
@@ -18,6 +17,7 @@ const en = {
   'notice.body': 'Community-run, not affiliated with the {place} local government.',
   'report.link': 'Report a wrong detail',
   'nav.label': 'Primary',
+  'nav.onPage': 'On this page',
   'nav.menu': 'Menu',
   'nav.services': 'Services',
   'nav.tourism': 'Tourism',
@@ -86,7 +86,7 @@ const en = {
   'home.popular.a': 'Popular',
   'home.popular.b': 'services.',
   'home.popular.sub':
-    "Grouped by the offices that handle them. Each number is how many services that office has in the Citizen's Charter. Guides are added as they are verified.",
+    "Grouped by the offices that handle them. Category counts come from the Citizen's Charter. We add guides as we verify them.",
   'home.tile.certificates': 'Certificates',
   'home.tile.certificates.d': 'Birth, marriage, and death records',
   'home.tile.business': 'Business Permits',
@@ -97,8 +97,7 @@ const en = {
   'home.tile.social.d': 'Senior citizen and PWD IDs, assistance',
   'home.tile.health': 'Health Services',
   'home.tile.health.d': 'Consultations, certificates, programs',
-  'home.tile.all': 'All services',
-  'home.tile.all.d': 'The complete directory',
+  'home.tile.all': 'Browse verified guides',
   'home.tile.count': 'services in the Charter',
   'home.glance.a': '{place}',
   'home.glance.b': 'at a glance.',
@@ -321,11 +320,51 @@ const en = {
   'accessibility.feedbackBody': 'Found something hard to use? Tell us and we will fix it.',
   'accessibility.feedbackCta': 'Report a problem',
 
+  'page.legislation': 'Ordinances and resolutions',
+  'legislation.lead':
+    'Find selected {council} records for {place}, {province}. The index covers the records listed here. Dates refer to council sessions.',
+  'legislation.filter': 'Find by title or number',
+  'legislation.noMatch': 'No matching records.',
+  'legislation.count': '%n records shown',
+  'legislation.empty': 'Verified records will appear here as they are added.',
+  'legislation.ordinance.title': 'Ordinances',
+  'legislation.resolution.title': 'Resolutions',
+  'legislation.ordinance.number': 'Ordinance No.',
+  'legislation.resolution.number': 'Resolution No.',
+  'legislation.original': 'Open source PDF',
+  'legislation.correction': 'Report a mistake in this record',
+  'legislation.session': 'Council session',
+
+  'page.transparency': 'Budget, audits, and procurement',
+  'transparency.lead':
+    'Find official sources for public funds, audit reports, and bids involving {place}, {province}.',
+  'transparency.checked': 'Source checked',
+  'transparency.compass.title': 'Find national transfers and grants',
+  'transparency.compass.guide':
+    'In LGU Snapshot, choose {province}, {place}, and a fiscal year. Check whether the figures include barangays before comparing them with the municipal budget.',
+  'transparency.compass.snapshot': 'Open the {place} COMPASS snapshot',
+  'transparency.compass.portal': 'Open COMPASS',
+  'transparency.coa.title': 'Look up audit reports',
+  'transparency.coa.guide':
+    'In Annual Audit Reports, choose Local Government Units. Look for {province} and {place} in the reporting year you need. Access to the municipal report download is unconfirmed.',
+  'transparency.coa.archive': 'Open the COA annual audit archive',
+  'transparency.dilg.title': 'Find local financial disclosures',
+  'transparency.dilg.guide':
+    'DILG explains which financial documents local governments disclose. A working disclosure link for {place} is still being checked.',
+  'transparency.dilg.program': 'Read about the Full Disclosure Policy',
+  'transparency.philgeps.title': 'Find bid and award notices',
+  'transparency.philgeps.guide':
+    'Use Open Opportunities for bids and Recent Award Notices for awards. Check which agency issued the notice, especially when its address is in {place}.',
+  'transparency.philgeps.buyer': 'Municipal buyer name in PhilGEPS',
+  'transparency.philgeps.opportunities': 'Open PhilGEPS bid opportunities',
+  'transparency.philgeps.awards': 'Open PhilGEPS recent awards',
+  'transparency.philgeps.example': 'See a past {place} bid notice',
+
   // Resources (/resources/)
   'resources.title': 'Official resources',
   'resources.eyebrow': 'Official sources',
   'resources.lead': 'The documents and sites behind every guide on {brand}.',
-  'resources.officialTitle': 'Official resources',
+  'resources.officialTitle': 'Government documents and websites',
   'resources.officialBody':
     'These are the sources we use. {brand} adds to them; it does not replace them.',
   'resources.open': 'Open',
@@ -381,6 +420,9 @@ const en = {
   'offices.noteBody':
     'Office names are copied word for word from the Citizen\u2019s Charter. Only verified details are published.',
   'offices.indexA': 'Every office',
+  'offices.jump.contacts': 'Office phone numbers',
+  'offices.jump.details': 'Office details',
+  'offices.jump.officials': 'Elected officials',
   'offices.indexB': 'and its number.',
   'offices.detailsA': 'What each',
   'offices.detailsB': 'office does.',
@@ -410,7 +452,10 @@ const en = {
   'search.none': 'No guide or office matches “%q”. Try another word, or browse the directory.',
   'search.one': '1 result for “%q”',
   'search.many': '%n results for “%q”',
-  'search.more': '%n results for “%q”. The first 10 are shown.',
+  'search.more': 'Showing %shown of %n results for “%q”.',
+  'search.showMore': 'Show more results',
+  'search.loadingMore': 'Loading more results…',
+  'search.moreError': 'More results could not load. Try “Show more results” again.',
   'search.error': 'Search is not available right now. Browse the directory instead.',
   'search.browseLead': 'Not sure what it is called?',
   'search.noscript':
@@ -418,6 +463,7 @@ const en = {
   'servicesDir.title': 'Services',
   'servicesDir.eyebrow': 'Services',
   'servicesDir.lead': 'Every verified service guide, grouped by office.',
+  'servicesDir.otherOffices': 'Other offices',
   'servicesDir.empty': 'No verified service guides yet.',
   'servicesDir.emptyBody':
     'A guide goes online only after a second person checks it against the {charterTitle}.',
@@ -489,6 +535,7 @@ const en = {
   'guide.pending.label': 'translation-pending',
   'guide.pending.body': 'The guide below is in English until its Filipino translation is reviewed.',
   'guide.sheet.a': 'Four answers,',
+  'guide.jump.source': 'Source',
   'guide.sheet.b': 'ready to print.',
   'guide.sheet.sub':
     'Where to go, what to bring, how much, and how long. This part is set up for printing.',
@@ -568,6 +615,7 @@ const fil: Partial<Record<Key, string>> = {
   'notice.body': 'Pinapatakbo ng komunidad, hindi kaugnay ng pamahalaang {lguKind} ng {place}.',
   'report.link': 'Iulat ang maling detalye',
   'nav.label': 'Pangunahin',
+  'nav.onPage': 'Sa pahinang ito',
   'nav.menu': 'Menu',
   'nav.services': 'Mga serbisyo',
   'nav.tourism': 'Turismo',
@@ -637,7 +685,7 @@ const fil: Partial<Record<Key, string>> = {
   'home.popular.a': 'Mga sikat',
   'home.popular.b': 'na serbisyo.',
   'home.popular.sub':
-    "Nakagrupo ayon sa mga opisinang humahawak sa mga ito. Ang bawat bilang ay kung ilang serbisyo ang nasa Citizen's Charter para sa opisinang iyon. Idinadagdag ang mga gabay kapag na-verify na.",
+    "Nakagrupo ayon sa mga opisinang humahawak sa mga ito. Ang bilang sa bawat kategorya ay mula sa Citizen's Charter. Idinadagdag ang mga gabay kapag nasuri na.",
   'home.tile.certificates': 'Mga sertipiko',
   'home.tile.certificates.d': 'Talaan ng kapanganakan, kasal, at kamatayan',
   'home.tile.business': 'Business permit',
@@ -648,8 +696,7 @@ const fil: Partial<Record<Key, string>> = {
   'home.tile.social.d': 'ID ng senior citizen at PWD, tulong',
   'home.tile.health': 'Serbisyong pangkalusugan',
   'home.tile.health.d': 'Konsultasyon, sertipiko, programa',
-  'home.tile.all': 'Lahat ng serbisyo',
-  'home.tile.all.d': 'Ang kumpletong direktoryo',
+  'home.tile.all': 'Tingnan ang mga nasuring gabay',
   'home.tile.count': 'serbisyo sa Charter',
   'home.glance.a': '{place}',
   'home.glance.b': 'sa isang tingin.',
@@ -768,11 +815,51 @@ const fil: Partial<Record<Key, string>> = {
     'May nahirapan ka ba sa paggamit ng site? Sabihin mo sa amin at aayusin namin.',
   'accessibility.feedbackCta': 'Iulat ang problema',
 
+  'page.legislation': 'Mga ordinansa at resolusyon',
+  'legislation.lead':
+    'Hanapin ang mga napiling tala ng {council} ng {place}, {province}. Saklaw ng talaan ang mga dokumentong nakalista rito. Ang mga petsa ay para sa mga sesyon ng konseho.',
+  'legislation.filter': 'Hanapin ayon sa pamagat o numero',
+  'legislation.noMatch': 'Walang tugmang tala.',
+  'legislation.count': '%n tala ang ipinapakita',
+  'legislation.empty': 'Ilalagay rito ang mga tala kapag napatunayan na ang mga ito.',
+  'legislation.ordinance.title': 'Mga ordinansa',
+  'legislation.resolution.title': 'Mga resolusyon',
+  'legislation.ordinance.number': 'Ordinansa Blg.',
+  'legislation.resolution.number': 'Resolusyon Blg.',
+  'legislation.original': 'Buksan ang PDF ng sanggunian',
+  'legislation.correction': 'Iulat ang mali sa talang ito',
+  'legislation.session': 'Sesyon ng konseho',
+
+  'page.transparency': 'Badyet, audit, at mga bid',
+  'transparency.lead':
+    'Hanapin ang mga opisyal na sanggunian tungkol sa pondo, mga ulat ng audit, at mga bid na may kaugnayan sa {place}, {province}.',
+  'transparency.checked': 'Sinuri ang sanggunian noong',
+  'transparency.compass.title': 'Hanapin ang pondong galing sa pambansang pamahalaan',
+  'transparency.compass.guide':
+    'Sa LGU Snapshot, piliin ang {province}, {place}, at ang taon ng badyet. Tingnan kung kasama ang mga barangay bago ihambing ang mga halaga sa badyet ng {lguKind}.',
+  'transparency.compass.snapshot': 'Buksan ang COMPASS snapshot ng {place}',
+  'transparency.compass.portal': 'Buksan ang COMPASS',
+  'transparency.coa.title': 'Hanapin ang mga ulat ng audit',
+  'transparency.coa.guide':
+    'Sa Annual Audit Reports, piliin ang Local Government Units. Hanapin ang {province} at {place} sa taon ng ulat na kailangan mo. Sinusuri pa kung mada-download ang ulat ng {lguKind}.',
+  'transparency.coa.archive': 'Buksan ang mga taunang ulat ng audit ng COA',
+  'transparency.dilg.title': 'Hanapin ang mga inilalathalang ulat sa pananalapi',
+  'transparency.dilg.guide':
+    'Ipinapaliwanag ng DILG kung aling mga dokumento sa pananalapi ang inilalathala ng mga lokal na pamahalaan. Sinusuri pa kung may gumaganang link para sa {place}.',
+  'transparency.dilg.program': 'Basahin ang tungkol sa Full Disclosure Policy',
+  'transparency.philgeps.title': 'Hanapin ang mga anunsiyo ng bid at award',
+  'transparency.philgeps.guide':
+    'Gamitin ang Open Opportunities para sa mga bid at Recent Award Notices para sa mga award. Tingnan kung aling ahensiya ang naglabas ng anunsiyo, lalo na kung nasa {place} ang address nito.',
+  'transparency.philgeps.buyer': 'Pangalan ng {lguKind} sa PhilGEPS',
+  'transparency.philgeps.opportunities': 'Buksan ang mga bid sa PhilGEPS',
+  'transparency.philgeps.awards': 'Buksan ang mga bagong award sa PhilGEPS',
+  'transparency.philgeps.example': 'Tingnan ang isang nakaraang bid ng {place}',
+
   // Resources
   'resources.title': 'Mga opisyal na sanggunian',
   'resources.eyebrow': 'Mga opisyal na sanggunian',
   'resources.lead': 'Mga dokumento at site sa likod ng bawat gabay sa {brand}.',
-  'resources.officialTitle': 'Mga opisyal na sanggunian',
+  'resources.officialTitle': 'Mga dokumento at website ng pamahalaan',
   'resources.officialBody':
     'Ito ang mga sanggunian na ginagamit namin. Nakadagdag lang ang {brand}; hindi nito pinapalitan ang mga ito.',
   'resources.notHandledTitle': 'Hindi sakop ng pamahalaang {lguKind}',
@@ -799,6 +886,9 @@ const fil: Partial<Record<Key, string>> = {
   'offices.noteBody':
     'Ang mga pangalan ng opisina ay kinopya nang eksakto mula sa Citizen\u2019s Charter. Inilalathala lamang ang mga napapatunayang detalye.',
   'offices.indexA': 'Bawat opisina',
+  'offices.jump.contacts': 'Mga numero ng opisina',
+  'offices.jump.details': 'Detalye ng mga opisina',
+  'offices.jump.officials': 'Mga halal na opisyal',
   'offices.indexB': 'at ang numero nito.',
   'offices.detailsA': 'Ano ang ginagawa',
   'offices.detailsB': 'ng bawat opisina.',
@@ -829,7 +919,10 @@ const fil: Partial<Record<Key, string>> = {
     'Walang gabay o opisinang tugma sa “%q”. Subukan ang ibang salita, o tingnan ang direktoryo.',
   'search.one': '1 resulta para sa “%q”',
   'search.many': '%n resulta para sa “%q”',
-  'search.more': '%n resulta para sa “%q”. Ang unang 10 ang ipinapakita.',
+  'search.more': '%shown sa %n resulta para sa “%q” ang ipinapakita.',
+  'search.showMore': 'Magpakita ng higit pang resulta',
+  'search.loadingMore': 'Kinukuha ang iba pang resulta…',
+  'search.moreError': 'Hindi na-load ang iba pang resulta. Subukang ipakita muli ang mga ito.',
   'search.error': 'Hindi magagamit ang paghahanap ngayon. Tingnan na lang ang direktoryo.',
   'search.browseLead': 'Hindi sigurado sa tawag dito?',
   'search.noscript':
@@ -837,6 +930,7 @@ const fil: Partial<Record<Key, string>> = {
   'servicesDir.title': 'Mga serbisyo',
   'servicesDir.eyebrow': 'Mga serbisyo',
   'servicesDir.lead': 'Bawat napapatunayang gabay sa serbisyo, nakagrupo ayon sa opisina.',
+  'servicesDir.otherOffices': 'Iba pang opisina',
   'servicesDir.empty': 'Wala pang napapatunayang gabay sa serbisyo.',
   'servicesDir.emptyBody':
     'Ilalathala lang ang gabay kapag nasuri na ito ng pangalawang tao laban sa {charterTitle}.',
@@ -853,6 +947,7 @@ const fil: Partial<Record<Key, string>> = {
   'guide.pending.body':
     'Nasa Ingles ang gabay sa ibaba hanggang masuri ang salin nito sa Filipino.',
   'guide.sheet.a': 'Apat na sagot,',
+  'guide.jump.source': 'Sanggunian',
   'guide.sheet.b': 'handa nang i-print.',
   'guide.sheet.sub':
     'Saan pupunta, ano ang dadalhin, magkano, at gaano katagal. Inihanda ang bahaging ito para sa pag-print.',
@@ -1157,9 +1252,9 @@ export interface Lookup {
 export function lookup(lang: Lang, key: string): Lookup | undefined {
   const fallback = (en as Record<string, string>)[key];
   if (fallback === undefined) return undefined;
-  if (lang === 'en') return { text: fillPlaceholders(fallback, values.en), translated: true };
-  const value = (fil as Record<string, string>)[key];
-  return value === undefined
-    ? { text: fillPlaceholders(fallback, values.fil), translated: false }
-    : { text: fillPlaceholders(value, values.fil), translated: true };
+  const value = ui[lang][key as Key];
+  return {
+    text: fillPlaceholders(value ?? fallback, values[lang]),
+    translated: lang === defaultLang || value !== undefined,
+  };
 }

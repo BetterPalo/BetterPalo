@@ -1,7 +1,8 @@
 ---
 // Source link and last-verified date for one verified item (offices, officials, barangays).
 import { t, type Lang } from '../i18n/ui';
-import { formatDate, isoDate, isSinglePage, sourceHref } from '../lib/guide';
+import { formatDate, isoDate } from '../lib/guide';
+import { pdfCitation } from '../lib/pdf-citation';
 
 interface Props {
   lang: Lang;
@@ -12,13 +13,13 @@ interface Props {
 }
 
 const { lang, source, pages, lastVerified } = Astro.props;
+const citation = pdfCitation(source, pages);
 ---
 
 <p class="mt-2 text-[0.8125rem] text-fg-soft">
-  <a href={sourceHref(source, pages)} rel="external" class="text-accent underline wrap-anywhere">
+  <a href={citation.href} rel="external" class="text-accent underline wrap-anywhere">
     {t(lang, 'source.label')}
-    {pages !== null &&
-      ` (${t(lang, isSinglePage(pages) ? 'guide.source.page' : 'guide.source.pages')} ${pages})`}
+    {citation.pageLabel && ` (${t(lang, citation.pageLabel)} ${pages})`}
   </a>
   <span aria-hidden="true"> · </span>
   {t(lang, 'guide.lastVerified')}{' '}

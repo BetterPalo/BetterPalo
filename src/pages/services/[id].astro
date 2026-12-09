@@ -1,17 +1,11 @@
 ---
 import ServiceGuide from '../../components/pages/ServiceGuide.astro';
-import { listServices, type Service } from '../../lib/data';
+import { guideStaticPaths, type GuidePageProps } from '../../lib/guide-pages';
 
-export async function getStaticPaths() {
-  const services = await listServices();
-  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
-}
+export const getStaticPaths = () => guideStaticPaths('en');
 
-interface Props {
-  service: Service;
-}
-
-const { service } = Astro.props;
+type Props = GuidePageProps;
+const { service, officePhone } = Astro.props;
 ---
 
-<ServiceGuide lang="en" service={service} />
+<ServiceGuide lang="en" service={service} officePhone={officePhone} />

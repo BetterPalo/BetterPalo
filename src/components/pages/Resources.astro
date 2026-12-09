@@ -5,6 +5,7 @@ import SectionHead from '../SectionHead.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { listResources, type Resource } from '../../lib/data';
 import { formatDate, isoDate } from '../../lib/guide';
+import { localizedPath } from '../../lib/routes';
 import { textIn } from '../../lib/schemas/resource';
 import { officialLinks } from '../../lib/site';
 
@@ -57,18 +58,25 @@ const otherCards = other.map(toCard);
 >
   <PageHero
     id="resources-title"
-    eyebrow={t(lang, 'resources.eyebrow')}
     title={t(lang, 'resources.title')}
     lead={t(lang, 'resources.lead')}
-  />
+  >
+    <a
+      href={localizedPath(lang, '/transparency/')}
+      class="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline"
+    >
+      {t(lang, 'page.transparency')}
+    </a>
+  </PageHero>
 
-  <section class="wrap py-section">
+  <section class="wrap pb-8 sm:pb-12" aria-labelledby="resources-officialtitle">
     <SectionHead
       id="resources-officialtitle"
       title={t(lang, 'resources.officialTitle')}
       highlight=""
+      sub={t(lang, 'resources.officialBody')}
+      compact
     />
-    <p class="mt-2 text-fg-soft">{t(lang, 'resources.officialBody')}</p>
     <ul id="resources-official" class="mt-6 grid gap-3 sm:grid-cols-2">
       {officialCards.map((c) => (
         <li>
@@ -84,7 +92,7 @@ const otherCards = other.map(toCard);
               {c.purpose.text}
             </small>
             {c.agency !== null && <span class="text-xs text-fg-soft">{c.agency}</span>}
-            <span class="mt-3 text-xs text-accent">
+            <span class="mt-3 text-sm font-semibold wrap-anywhere text-accent">
               {t(lang, 'resources.open')} {new URL(c.href).host} →
             </span>
             {c.checked !== null && (
@@ -104,14 +112,18 @@ const otherCards = other.map(toCard);
     )}
   </section>
 
-  <section class="border-t border-edge bg-canvas-alt py-section">
-    <div class="wrap max-w-3xl">
+  <section
+    class="border-t border-edge bg-canvas-alt py-8 sm:py-12"
+    aria-labelledby="resources-nothandledtitle"
+  >
+    <div class="wrap">
       <SectionHead
         id="resources-nothandledtitle"
         title={t(lang, 'resources.notHandledTitle')}
         highlight=""
+        sub={t(lang, 'resources.notHandledBody')}
+        compact
       />
-      <p class="mt-3 text-fg-soft">{t(lang, 'resources.notHandledBody')}</p>
       {otherCards.length > 0 ? (
         <ul id="resources-other" class="mt-4 grid gap-3 sm:grid-cols-2">
           {otherCards.map((c) => (
@@ -131,7 +143,7 @@ const otherCards = other.map(toCard);
                   {c.purpose.text}
                 </small>
                 {c.agency !== null && <span class="text-xs text-fg-soft">{c.agency}</span>}
-                <span class="mt-3 text-xs text-accent">
+                <span class="mt-3 text-sm font-semibold wrap-anywhere text-accent">
                   {t(lang, 'resources.open')} {new URL(c.href).host} →
                 </span>
                 {c.checked !== null && (

@@ -1,20 +1,26 @@
 import { getCollection } from 'astro:content';
-import { isPublishable, isPublished } from './publishing';
+import {
+  isPublishable,
+  isPublished,
+  type PublishedGuide,
+  type PublishedRecord,
+} from './publishing';
+import { serviceDirectory } from './service-directory';
 import type { BarangayData } from './schemas/barangay';
+import type { LegislationData } from './schemas/legislation';
 import type { OfficeData } from './schemas/office';
 import { positions, type OfficialData } from './schemas/official';
 import { profileFacts, type ProfileData } from './schemas/profile';
 import { resourceGroups, type ResourceData } from './schemas/resource';
-import type { ServiceData } from './schemas/service';
 import type { TourismSpotData } from './schemas/tourism';
 
-export type Service = ServiceData;
+export type Service = PublishedGuide;
 export type TourismSpot = TourismSpotData;
-export type Office = OfficeData;
-export type Official = OfficialData;
-export type Barangay = BarangayData;
-export type Resource = ResourceData;
-export type ProfileFact = ProfileData & { value: string };
+export type Office = PublishedRecord<OfficeData>;
+export type Official = PublishedRecord<OfficialData>;
+export type Barangay = PublishedRecord<BarangayData>;
+export type Resource = PublishedRecord<ResourceData>;
+export type ProfileFact = PublishedRecord<ProfileData> & { value: string };
 
 function checkIds(entries: { id: string; data: { id: string } }[], dir: string): void {
   for (const entry of entries) {
@@ -61,6 +67,11 @@ export async function listOffices(): Promise<Office[]> {
     .map((entry) => entry.data)
     .filter(isPublished)
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function listServiceDirectory() {
+  const [services, offices] = await Promise.all([listServices(), listOffices()]);
+  return serviceDirectory(services, offices);
 }
 
 /** Offices shown as home-page hotlines, in order of urgency (disaster response first). */
@@ -117,6 +128,15 @@ export async function listResources(): Promise<Resource[]> {
         resourceGroups.indexOf(a.group) - resourceGroups.indexOf(b.group) ||
         a.label.en.localeCompare(b.label.en),
     );
+}
+
+/** Municipal records with verified provenance. */
+export async function listLegislation(): Promise<PublishedRecord<LegislationData>[]> {
+  const [real, samples] = await Promise.all([
+    getCollection('legislation'),
+    getCollection('sampleLegislation'),
+  ]);
+  return [...real, ...samples].map(({ data }) => data).filter(isPublished);
 }
 
 /** Verified profile facts with a value, in `profileFacts` order (#98). */

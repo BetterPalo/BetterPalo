@@ -1,138 +1,103 @@
 import { describe, expect, it } from 'vitest';
 import {
-  alternateOf,
-  areaOf,
-  fileToRoute,
-  filVariantOf,
-  humanize,
-  labelFor,
-  labelKey,
-  listEnglishPaths,
-  listRoutes,
+  guidePath,
   localizedPath,
   normalizePath,
+  routeAlternates,
   routeExists,
+  sitemapEntries,
 } from '../../src/lib/routes';
 
-describe('fileToRoute', () => {
-  it('maps a page file to its URL with a trailing slash', () => {
-    expect(fileToRoute('../pages/index.astro')).toBe('/');
-    expect(fileToRoute('../pages/sitemap.astro')).toBe('/sitemap/');
-    expect(fileToRoute('../pages/fil/index.astro')).toBe('/fil/');
-    expect(fileToRoute('../pages/fil/sitemap.astro')).toBe('/fil/sitemap/');
-    expect(fileToRoute('../pages/services/index.astro')).toBe('/services/');
-  });
+const guide = {
+  id: 'cedula',
+  name: 'Community Tax Certificate',
+  office: 'Office of the Municipal Treasurer',
+  status: 'verified',
+} as const;
 
-  it('keeps dynamic segments so the collection can fill them in', () => {
-    expect(fileToRoute('../pages/services/[id].astro')).toBe('/services/[id]/');
-  });
-
-  it('never lists the 404 page', () => {
-    expect(fileToRoute('../pages/404.astro')).toBeNull();
-  });
-});
-
-describe('listRoutes', () => {
-  it('reads every routable page in the repository', () => {
-    expect(listRoutes()).toEqual(
-      expect.arrayContaining(['/', '/sitemap/', '/fil/', '/fil/sitemap/', '/services/[id]/']),
-    );
-    expect(listRoutes()).not.toContain('/404/');
-    expect(listRoutes()).toEqual([...listRoutes()].sort());
-  });
-
-  it('lists each English page once, never its Filipino file or a template', () => {
-    expect(listEnglishPaths()).toEqual(expect.arrayContaining(['/', '/sitemap/']));
-    expect(
-      listEnglishPaths().every(
-        (path) => !path.startsWith('/fil/') && !path.includes('[') && path !== '/404/',
-      ),
-    ).toBe(true);
-  });
-});
-
-describe('areaOf', () => {
-  it('groups pages by their first URL segment', () => {
-    expect(areaOf('/services/cedula/')).toBe('services');
-    expect(areaOf('/offices/municipal-treasurer/')).toBe('offices');
-    expect(areaOf('/about/palo/')).toBe('about');
-    expect(areaOf('/')).toBe('site');
-    expect(areaOf('/sitemap/')).toBe('site');
-  });
-});
-
-describe('filVariantOf', () => {
-  it('finds the Filipino page when its file exists', () => {
-    expect(filVariantOf('/')).toBe('/fil/');
-    expect(filVariantOf('/sitemap/')).toBe('/fil/sitemap/');
-  });
-
-  it('matches a collection page against its Filipino template when there is one', () => {
-    expect(listRoutes()).toContain('/fil/services/[id]/');
-    expect(filVariantOf('/services/cedula/')).toBe('/fil/services/cedula/');
-  });
-
-  it('returns null when the page is only published in English', () => {
-    expect(filVariantOf('/english-only/')).toBeNull();
-  });
-});
-
-describe('labelFor', () => {
-  it('uses the interface string when the page has one', () => {
-    expect(labelKey('/sitemap/')).toBe('page.sitemap');
-    expect(labelFor('en', '/')).toEqual({ text: 'Home', pending: false });
-    expect(labelFor('fil', '/sitemap/')).toEqual({ text: 'Sitemap', pending: false });
-  });
-
-  it('falls back to an English name and marks it pending on a Filipino page', () => {
-    expect(humanize('/how-it-works/')).toBe('How It Works');
-    expect(labelFor('en', '/how-it-works/')).toEqual({ text: 'How It Works', pending: false });
-    expect(labelFor('fil', '/how-it-works/')).toEqual({ text: 'How It Works', pending: true });
-  });
-});
-
-describe('normalizePath', () => {
-  it('adds the trailing slash the build uses', () => {
+describe('localized routes', () => {
+  it('normalizes equivalent forms without trimming the suffix of other filenames', () => {
     expect(normalizePath('/sitemap')).toBe('/sitemap/');
-    expect(normalizePath('/sitemap/')).toBe('/sitemap/');
     expect(normalizePath('/')).toBe('/');
     expect(normalizePath('/fil/index.html')).toBe('/fil/');
+    expect(normalizePath('/myindex.html')).toBe('/myindex/');
   });
-});
 
-describe('routeExists', () => {
-  it('knows the pages in src/pages', () => {
+  it('discovers actual static pages and ignores the 404 and dynamic templates', () => {
     expect(routeExists('/')).toBe(true);
     expect(routeExists('/sitemap')).toBe(true);
     expect(routeExists('/fil/sitemap/')).toBe(true);
+    expect(routeExists('/404/')).toBe(false);
+    expect(routeExists('/services/[id]/')).toBe(false);
+    expect(routeExists('/services/missing/')).toBe(false);
   });
 
-  it('does not treat a dynamic template or a missing page as a page', () => {
-    expect(routeExists('/services/a-service-that-does-not-exist/')).toBe(false);
-    expect(routeExists('/no-such-page/')).toBe(false);
-  });
-});
-
-describe('localizedPath', () => {
-  it('keeps English paths and finds the Filipino page when there is one', () => {
+  it('shares the resolved variant between localized links and the switcher', () => {
     expect(localizedPath('en', '/sitemap/')).toBe('/sitemap/');
-    expect(localizedPath('fil', '/sitemap/')).toBe('/fil/sitemap/');
-    expect(localizedPath('fil', '/no-such-page/')).toBe('/no-such-page/');
+    expect(localizedPath('fil', '/sitemap')).toBe('/fil/sitemap/');
+    expect(routeAlternates('en', '/sitemap')).toMatchObject([
+      { lang: 'fil', path: '/fil/sitemap/', switchPath: '/fil/sitemap/' },
+    ]);
+    expect(routeAlternates('fil', '/fil/sitemap/')).toMatchObject([
+      { lang: 'en', path: '/sitemap/', switchPath: '/sitemap/' },
+    ]);
+  });
+
+  it('uses the English link or the alternate language home when a variant is absent', () => {
+    expect(localizedPath('fil', '/english-only/')).toBe('/english-only/');
+    expect(routeAlternates('en', '/404')).toMatchObject([
+      { lang: 'fil', path: undefined, switchPath: '/fil/' },
+    ]);
+  });
+
+  it('only resolves a dynamic alternate from the matching published guide', () => {
+    expect(guidePath('fil', guide)).toBe('/fil/services/cedula/');
+    expect(routeAlternates('en', '/services/cedula/', guide)).toMatchObject([
+      { lang: 'fil', path: '/fil/services/cedula/' },
+    ]);
+    expect(routeAlternates('en', '/services/cedula/')).toMatchObject([
+      { lang: 'fil', path: undefined },
+    ]);
+    expect(routeAlternates('en', '/services/missing/', guide)).toMatchObject([
+      { lang: 'fil', path: undefined },
+    ]);
   });
 });
 
-describe('alternateOf', () => {
-  it('maps an English page to its Filipino version', () => {
-    expect(alternateOf('en', '/sitemap/')).toEqual({ path: '/fil/sitemap/', exact: true });
-    expect(alternateOf('en', '/')).toEqual({ path: '/fil/', exact: true });
-  });
+describe('sitemap entries', () => {
+  it('lists pages once, groups them, and labels untranslated text independently of the route', () => {
+    const english = sitemapEntries('en', [guide]);
+    const filipino = sitemapEntries('fil', [guide]);
 
-  it('falls back to the Filipino home page when there is no translation', () => {
-    expect(alternateOf('en', '/404')).toEqual({ path: '/fil/', exact: false });
-  });
+    expect(english.site).toContainEqual(
+      expect.objectContaining({
+        path: '/',
+        label: { text: 'Home', pending: false },
+      }),
+    );
+    expect(english.offices.map(({ path }) => path)).toContain('/offices/');
+    expect(english.about.map(({ path }) => path)).toContain('/about/');
+    expect(filipino.site).toContainEqual(
+      expect.objectContaining({
+        path: '/fil/how-it-works/',
+        label: { text: 'How It Works', pending: true },
+      }),
+    );
+    expect(filipino.services).toContainEqual(
+      expect.objectContaining({
+        path: '/fil/services/cedula/',
+        label: { text: guide.name, pending: true },
+        alternates: [expect.objectContaining({ lang: 'en', path: '/services/cedula/' })],
+      }),
+    );
 
-  it('maps a Filipino page back to English', () => {
-    expect(alternateOf('fil', '/fil/sitemap/')).toEqual({ path: '/sitemap/', exact: true });
-    expect(alternateOf('fil', '/fil/')).toEqual({ path: '/', exact: true });
+    const paths = Object.values(english)
+      .flat()
+      .map((entry) => entry.path);
+    expect(paths).toHaveLength(new Set(paths).size);
+    expect(
+      paths.some((path) => path.startsWith('/fil/') || path.includes('[') || path === '/404/'),
+    ).toBe(false);
+    expect(sitemapEntries('en', []).services.map(({ path }) => path)).toEqual(['/services/']);
   });
 });

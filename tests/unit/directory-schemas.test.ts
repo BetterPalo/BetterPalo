@@ -162,10 +162,13 @@ describe('isPublished', () => {
   const published = {
     status: 'verified',
     source: 'https://example.gov.ph/',
+    source_level: 2,
+    retrieved: new Date('2026-01-01'),
+    verified_by: 'checker',
     last_verified: new Date('2026-01-02'),
   };
 
-  it('publishes a verified item with a source and a verification date', () => {
+  it('publishes a verified item with official provenance', () => {
     expect(isPublished(published)).toBe(true);
   });
 
@@ -177,8 +180,16 @@ describe('isPublished', () => {
     expect(isPublished({ ...published, source: null })).toBe(false);
   });
 
-  it('does not publish without a verification date', () => {
+  it('does not publish without verification evidence', () => {
     expect(isPublished({ ...published, last_verified: null })).toBe(false);
+    expect(isPublished({ ...published, verified_by: null })).toBe(false);
+    expect(isPublished({ ...published, retrieved: null })).toBe(false);
+  });
+
+  it('requires an integer source level from 1 to 3', () => {
+    for (const source_level of [0, 1.5, 4, NaN]) {
+      expect(isPublished({ ...published, source_level })).toBe(false);
+    }
   });
 });
 

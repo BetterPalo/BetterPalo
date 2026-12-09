@@ -1,23 +1,12 @@
 import { z } from 'astro/zod';
+import { guideVerificationFields } from '../publishing';
+import { sourcePagesSchema } from './source-pages';
 
 /** A string the source states, or null when the source doesn't say. */
 const stated = z.string().trim().min(1).nullable();
 /** Same, for nested fields that may be left out. */
 const optionalStated = stated.default(null);
 const date = z.coerce.date().nullable();
-
-// PDF page numbers: "225", "225–227", "225-227", or a comma list "7, 9–10" (ADR 0007).
-export const pageNumbers = /^\d+(?:[–-]\d+)?(?:, ?\d+(?:[–-]\d+)?)*$/;
-
-/** Every page is 1 or more, and every range runs upward ("225–227", not "227–225"). Only call on text that matches pageNumbers. */
-export function pagesRunUpward(pages: string): boolean {
-  return pages.split(',').every((part) => {
-    const numbers = part.trim().split(/[–-]/).map(Number);
-    const first = numbers[0] ?? 0;
-    const last = numbers[numbers.length - 1] ?? 0;
-    return first >= 1 && last >= first;
-  });
-}
 
 export const statuses = ['verified', 'needs_confirmation', 'outdated'] as const;
 
@@ -87,17 +76,7 @@ export const serviceSchema = z
     source: z.url().nullable(),
     // PDF page numbers as the PDF viewer counts them: "225", "225–227", or "7, 9–10" (ADR 0007).
     // The page links to <source>#page=<first page>. null when not recorded.
-    source_pages: z
-      .string()
-      .trim()
-      .regex(pageNumbers, 'Use PDF page numbers like "225" or "225–227".')
-      // A malformed string is already reported by the regex above, so this only checks well-formed text.
-      .refine((pages) => !pageNumbers.test(pages) || pagesRunUpward(pages), {
-        message:
-          'source_pages must be page numbers from 1 up, with each range going upward, for example "225–227".',
-      })
-      .nullable()
-      .default(null),
+    source_pages: sourcePagesSchema,
     edition: stated,
     retrieved: date,
     verified_by: stated,
@@ -106,15 +85,7 @@ export const serviceSchema = z
   })
   .superRefine((s, ctx) => {
     if (s.status !== 'verified') return;
-    const required = [
-      'source',
-      'edition',
-      'retrieved',
-      'verified_by',
-      'last_verified',
-      'office',
-    ] as const;
-    for (const key of required) {
+    for (const key of guideVerificationFields) {
       if (s[key] === null) {
         ctx.addIssue({
           code: 'custom',

@@ -19,6 +19,20 @@ export const lgu: LguConfig = {
   siteUrl: 'https://betterpalo.betterpalogov.workers.dev',
   repoUrl: 'https://github.com/BetterPalo/BetterPalo',
   officialSiteUrl: 'http://210.213.142.34/home/?page=home',
+  recordReviewers: ['Zyxavy', 'khalmahi', 'jaimedesu', 'Rurur8', 'STR4T-coder'],
+  transparency: {
+    compassSnapshot: {
+      href: 'https://compass.gov.ph/lgu-snapshot?province=Leyte&snapFy=2026&city=Palo',
+      checked: '2026-12-08',
+    },
+    procurement: {
+      buyer: 'MUNICIPALITY OF PALO - LEYTE LEYTE',
+      example: {
+        href: 'https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11436802',
+        checked: '2026-12-08',
+      },
+    },
+  },
   charter: {
     title: "Palo Citizen's Charter 2026",
     edition: '2nd Edition',

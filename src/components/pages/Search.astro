@@ -20,12 +20,7 @@ const servicesHref = localizedPath(lang, '/services/');
 ---
 
 <Base title={t(lang, 'search.title')} lang={lang} description={t(lang, 'search.lead')} width="full">
-  <PageHero
-    id="search-title"
-    eyebrow={t(lang, 'search.eyebrow')}
-    title={t(lang, 'search.title')}
-    lead={t(lang, 'search.lead')}
-  />
+  <PageHero id="search-title" title={t(lang, 'search.title')} lead={t(lang, 'search.lead')} />
 
   <div class="wrap pb-section">
     <search class="max-w-3xl">
@@ -49,7 +44,7 @@ const servicesHref = localizedPath(lang, '/services/');
           />
           <button
             type="submit"
-            class="inline-flex min-h-12 shrink-0 items-center gap-2 bg-accent px-5 font-bold text-on-accent hover:brightness-110"
+            class="press-feedback inline-flex min-h-12 shrink-0 items-center gap-2 bg-accent px-5 font-bold text-on-accent hover:bg-flag-deep"
           >
             <Icon name="search" class="size-5" />
             <span class="max-[30rem]:sr-only">{t(lang, 'home.find.submit')}</span>
@@ -59,7 +54,7 @@ const servicesHref = localizedPath(lang, '/services/');
 
       <p
         id="search-status"
-        class="mt-6 font-bold"
+        class="mt-6 font-bold wrap-anywhere"
         role="status"
         aria-live="polite"
         data-idle={t(lang, 'search.idle')}
@@ -68,11 +63,23 @@ const servicesHref = localizedPath(lang, '/services/');
         data-one={t(lang, 'search.one')}
         data-many={t(lang, 'search.many')}
         data-more={t(lang, 'search.more')}
+        data-loading-more={t(lang, 'search.loadingMore')}
         data-error={t(lang, 'search.error')}
+        data-more-error={t(lang, 'search.moreError')}
       >
         {t(lang, 'search.idle')}
       </p>
-      <ol id="search-results" class="mt-4 grid gap-3"></ol>
+      <ol id="search-results" class="mt-4 grid gap-3 wrap-anywhere"></ol>
+      <button
+        id="search-more"
+        type="button"
+        aria-controls="search-results"
+        class="group press-feedback mt-4 min-h-11 border border-accent px-4 font-bold text-accent hover:bg-canvas-alt aria-disabled:cursor-wait aria-disabled:border-edge aria-disabled:bg-canvas-alt aria-disabled:text-fg-soft"
+        hidden
+      >
+        <span class="group-aria-disabled:hidden">{t(lang, 'search.showMore')}</span>
+        <span class="hidden group-aria-disabled:inline">{t(lang, 'search.loadingMore')}</span>
+      </button>
       <p id="search-browse" class="mt-6 text-fg-soft">
         {t(lang, 'search.browseLead')}{' '}
         <a href={servicesHref} class="font-bold text-accent underline">
@@ -87,35 +94,56 @@ const servicesHref = localizedPath(lang, '/services/');
 </Base>
 
 <script>
+  import { searchSession, type SearchState } from '../../lib/search-session';
+
   interface PagefindResult {
     url: string;
     excerpt: string;
     meta: { title?: string };
   }
   interface Pagefind {
-    search: (q: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] }>;
+    search: (q: string) => Promise<{ results: SearchHit[] }>;
   }
+  type SearchHit = { data: () => Promise<PagefindResult> };
 
   const form = document.querySelector<HTMLFormElement>('#search-form')!;
   const input = document.querySelector<HTMLInputElement>('#search-q')!;
   const status = document.querySelector<HTMLElement>('#search-status')!;
   const list = document.querySelector<HTMLOListElement>('#search-results')!;
-  const MAX = 10;
-
+  const more = document.querySelector<HTMLButtonElement>('#search-more')!;
   let pagefind: Promise<Pagefind> | undefined;
-  // The bundle only exists after `pnpm build`; a variable path keeps Vite from resolving it.
-  const bundle = '/pagefind/pagefind.js';
-  const load = () => (pagefind ??= import(/* @vite-ignore */ bundle) as Promise<Pagefind>);
+  let importAttempts = 0;
+  function load() {
+    if (pagefind) return pagefind;
 
-  const say = (key: string, n = 0, q = '') =>
-    (status.textContent = (status.dataset[key] ?? '').replace('%n', String(n)).replace('%q', q));
+    // The bundle is generated after Astro builds. Use a fresh module URL after
+    // a failed import so a cached module failure cannot block another search.
+    const attempt = importAttempts++;
+    const bundle = new URL('/pagefind/pagefind.js', location.origin);
+    if (attempt) bundle.searchParams.set('retry', String(attempt));
+    pagefind = (import(/* @vite-ignore */ bundle.href) as Promise<Pagefind>).catch(
+      (error: unknown) => {
+        pagefind = undefined;
+        throw error;
+      },
+    );
+    return pagefind;
+  }
+
+  function say(key: string, n = 0, q = '', shown = 0) {
+    const values = { '%n': String(n), '%q': q, '%shown': String(shown) };
+    status.textContent = (status.dataset[key] ?? '').replace(
+      /%shown|%n|%q/g,
+      (token) => values[token as keyof typeof values],
+    );
+  }
 
   function card(r: PagefindResult): HTMLLIElement {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = r.url;
     a.className =
-      'group block border border-edge bg-surface px-4 py-3.5 no-underline transition-[border-color,translate,box-shadow] duration-200 ease-lift hover:-translate-y-[3px] hover:border-accent hover:shadow-lift';
+      'group block border border-edge bg-surface px-4 py-3.5 no-underline transition-colors duration-150 hover:border-accent';
     const title = document.createElement('b');
     title.className =
       'block font-display text-[1.1rem] leading-snug tracking-title text-fg group-hover:text-accent';
@@ -132,20 +160,43 @@ const servicesHref = localizedPath(lang, '/services/');
     return li;
   }
 
-  async function run(q: string) {
-    list.replaceChildren();
-    if (!q) return say('idle');
-    say('loading');
-    try {
-      const { results } = await (await load()).search(q);
-      const data = await Promise.all(results.slice(0, MAX).map((r) => r.data()));
-      list.replaceChildren(...data.map(card));
-      const n = results.length;
-      say(n === 0 ? 'none' : n === 1 ? 'one' : n > MAX ? 'more' : 'many', n, q);
-    } catch {
-      say('error');
+  function render(state: SearchState<PagefindResult>) {
+    if (!('results' in state)) {
+      list.replaceChildren();
+      more.hidden = true;
+      more.removeAttribute('aria-disabled');
+      say(state.kind);
+      return;
     }
+
+    const loading = state.kind === 'loadingMore';
+    more.hidden = state.results.length >= state.total;
+    if (loading) more.setAttribute('aria-disabled', 'true');
+    else more.removeAttribute('aria-disabled');
+
+    if (state.kind !== 'ready') {
+      say(state.kind);
+      return;
+    }
+
+    const cards = state.results.slice(list.children.length).map(card);
+    list.append(...cards);
+    const { total, query, results } = state;
+    say(
+      total === 0 ? 'none' : total === 1 ? 'one' : more.hidden ? 'many' : 'more',
+      total,
+      query,
+      results.length,
+    );
+    if (state.focusNew) cards[0]?.querySelector('a')?.focus();
   }
+
+  const session = searchSession<PagefindResult>(async (query) => {
+    const { results } = await (await load()).search(query);
+    return results;
+  }, render);
+
+  more.addEventListener('click', () => void session.showMore());
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -154,13 +205,13 @@ const servicesHref = localizedPath(lang, '/services/');
     if (q) url.searchParams.set('q', q);
     else url.searchParams.delete('q');
     history.replaceState(null, '', url);
-    void run(q);
+    void session.search(q);
   });
 
   // A search sent from the home page or a shared link arrives as ?q=.
   const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
   input.value = initial;
-  void run(initial);
+  void session.search(initial);
 </script>
 
 <style>

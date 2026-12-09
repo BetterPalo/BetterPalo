@@ -9,7 +9,7 @@ import NotStated from '../guide/NotStated.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { census, charter, formatNumber } from '../../lib/site-facts';
 import { listBarangays, listProfile } from '../../lib/data';
-import { sourceHref } from '../../lib/guide';
+import { pdfCitation } from '../../lib/pdf-citation';
 
 interface Props {
   lang: Lang;
@@ -54,19 +54,14 @@ const stats = [
 ---
 
 <Base title={t(lang, 'about.title')} lang={lang} description={t(lang, 'about.lead')} width="full">
-  <PageHero
-    id="about-title"
-    eyebrow={t(lang, 'about.eyebrow')}
-    title={t(lang, 'about.title')}
-    lead={t(lang, 'about.lead')}
-  />
+  <PageHero id="about-title" title={t(lang, 'about.title')} lead={t(lang, 'about.lead')} />
 
-  <section class="inv py-section" aria-labelledby="facts-title">
+  <section class="inv py-8 sm:py-12" aria-labelledby="facts-title">
     <div class="wrap">
-      <SectionHead id="facts-title" title={t(lang, 'about.factsTitle')} highlight="" />
+      <SectionHead id="facts-title" title={t(lang, 'about.factsTitle')} highlight="" compact />
       <div class="grid gap-4 min-[40rem]:grid-cols-2 min-[72rem]:grid-cols-4 min-[72rem]:gap-5">
         {stats.map((stat) => (
-          <div class="flex gap-4 border border-edge bg-surface p-6">
+          <div class="flex gap-3 border border-edge bg-surface p-4 sm:gap-4 sm:p-5">
             <IconWell name={stat.icon} />
             <div class="min-w-0">
               <span class="block font-display text-[clamp(2.2rem,3.4vw,2.9rem)] leading-none font-extrabold tracking-display text-accent tabular-nums">
@@ -93,7 +88,7 @@ const stats = [
                   {fact.value}
                 </span>
                 <a
-                  href={sourceHref(fact.source!, fact.source_pages)}
+                  href={pdfCitation(fact.source, fact.source_pages).href}
                   rel="external"
                   class="mt-1 inline-block text-[0.8125rem] text-accent underline"
                 >
@@ -107,10 +102,15 @@ const stats = [
     </div>
   </section>
 
-  <section class="py-section" aria-labelledby="barangays-title">
+  <section class="py-8 sm:py-12" aria-labelledby="barangays-title">
     <div class="wrap">
-      <SectionHead id="barangays-title" title={t(lang, 'about.barangaysTitle')} highlight="" />
-      <div class="grid items-start gap-x-12 gap-y-8 min-[62rem]:grid-cols-[0.75fr_1.25fr]">
+      <SectionHead
+        id="barangays-title"
+        title={t(lang, 'about.barangaysTitle')}
+        highlight=""
+        compact
+      />
+      <div class="grid items-start gap-x-12 gap-y-8 min-[62rem]:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <aside
           class="relative overflow-hidden border border-flag bg-flag p-[clamp(1.4rem,3vw,2rem)] text-paper max-[62rem]:order-last min-[62rem]:sticky min-[62rem]:top-24"
           aria-labelledby="sources-title"
@@ -198,9 +198,9 @@ const stats = [
               {sources.map((b) => (
                 <SourceNote
                   lang={lang}
-                  source={b.source!}
+                  source={b.source}
                   pages={b.source_pages}
-                  lastVerified={b.last_verified!}
+                  lastVerified={b.last_verified}
                 />
               ))}
             </>

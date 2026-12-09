@@ -41,9 +41,9 @@ const labels = spot.categories.map(categoryLabel).join(' · ');
   )}
   <div class="flex flex-1 flex-col p-5">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span class="text-[0.7rem] font-bold tracking-label text-accent uppercase">{labels}</span>
+      <span class="text-[0.8125rem] font-bold text-accent">{labels}</span>
       {!isVerifiedSpot(spot) && (
-        <span class="border border-edge px-1.5 py-0.5 text-[0.65rem] font-bold tracking-label text-fg-soft uppercase">
+        <span class="border border-edge px-1.5 py-0.5 text-[0.8125rem] font-semibold text-fg-soft">
           {t(lang, 'tourism.unverified')}
         </span>
       )}

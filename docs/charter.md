@@ -114,4 +114,5 @@ The project provides no warranty.
 
 - M1: static MVP covering the v1 scope.
 - M2: v1.1 scope (remaining charter services, barangay profiles, change log)
-  and v2 scope (Waray, legislation index, transparency links).
+  and v2 scope (legislation index and transparency links). Waray is deferred.
+  See the [release checklist](roadmap.md#v2-release-checklist).

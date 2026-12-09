@@ -1,0 +1,134 @@
+---
+import PageHero from '../PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import { lgu } from '../../config/lgu';
+import { t, type Lang } from '../../i18n/ui';
+import { listLegislation } from '../../lib/data';
+import { legislationIndex } from '../../lib/legislation-index';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const title = t(lang, 'page.legislation');
+const lead = t(lang, 'legislation.lead');
+const pageUrl = new URL(Astro.url.pathname, lgu.siteUrl);
+const years = legislationIndex(await listLegislation(), lang, pageUrl);
+---
+
+<Base {title} {lang} description={lead} width="full">
+  <PageHero id="legislation:title" {title} {lead} />
+
+  <div class="wrap pb-section">
+    {years.length === 0 ? (
+      <p class="text-fg-soft">{t(lang, 'legislation.empty')}</p>
+    ) : (
+      <>
+        <search class="mb-6 max-w-xl" data-legislation-search hidden>
+          <label for="legislation:query" class="mb-2 block font-bold">
+            {t(lang, 'legislation.filter')}
+          </label>
+          <input
+            id="legislation:query"
+            type="search"
+            class="min-h-11 w-full border border-fg-soft bg-surface px-3 text-base"
+          />
+          <p
+            role="status"
+            class="mt-2 text-sm text-fg-soft"
+            data-count={t(lang, 'legislation.count')}
+            data-empty={t(lang, 'legislation.noMatch')}
+          ></p>
+        </search>
+
+        {years.map(({ year, headingId, kinds }) => (
+          <section
+            class="max-w-4xl border-t border-edge py-6"
+            data-legislation-group
+            aria-labelledby={headingId}
+          >
+            <h2 id={headingId} class="text-3xl tracking-title">
+              {year}
+            </h2>
+            {kinds.map((kind) => (
+              <section class="mt-5" data-legislation-group aria-labelledby={kind.headingId}>
+                <h3 id={kind.headingId} class="text-xl tracking-title">
+                  {kind.title}
+                </h3>
+                {kind.records.map((record) => (
+                  <article
+                    id={record.id}
+                    aria-labelledby={record.headingId}
+                    class="mt-3 scroll-mt-28 border border-edge bg-surface p-4 sm:p-5"
+                    data-legislation-record={record.searchText}
+                  >
+                    <h4 id={record.headingId} class="font-bold text-accent">
+                      {record.label}
+                    </h4>
+                    <p lang="en" class="mt-1 wrap-anywhere">
+                      {record.title}
+                    </p>
+                    <p class="mt-2 text-sm text-fg-soft">
+                      {t(lang, 'legislation.session')}
+                      <time datetime={record.session.date}>{record.session.label}</time>
+                    </p>
+                    <p class="mt-1 text-sm text-fg-soft">
+                      {t(lang, 'transparency.checked')}
+                      <time datetime={record.checked.date}>{record.checked.label}</time>
+                    </p>
+                    <div class="mt-2 flex flex-wrap gap-x-5">
+                      <a
+                        href={record.original}
+                        rel="external"
+                        class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+                      >
+                        {t(lang, 'legislation.original')}
+                      </a>
+                      <a
+                        href={record.correction}
+                        class="inline-flex min-h-11 items-center text-sm text-fg-soft underline"
+                      >
+                        {t(lang, 'legislation.correction')}
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </section>
+            ))}
+          </section>
+        ))}
+      </>
+    )}
+  </div>
+</Base>
+
+<script>
+  const search = document.querySelector<HTMLElement>('[data-legislation-search]');
+  const input = search?.querySelector('input');
+  const status = search?.querySelector<HTMLElement>('[role="status"]');
+  const groups = document.querySelectorAll<HTMLElement>('[data-legislation-group]');
+  const records = document.querySelectorAll<HTMLElement>('[data-legislation-record]');
+
+  if (search && input && status) {
+    search.hidden = false;
+    input.addEventListener('input', () => {
+      const query = input.value.trim().toLowerCase();
+      let matches = 0;
+      for (const record of records) {
+        record.hidden = !record.dataset.legislationRecord?.includes(query);
+        if (!record.hidden) matches++;
+      }
+
+      for (const group of groups) {
+        group.hidden = !group.querySelector('[data-legislation-record]:not([hidden])');
+      }
+
+      status.textContent = query
+        ? matches
+          ? (status.dataset.count ?? '').replace('%n', String(matches))
+          : (status.dataset.empty ?? '')
+        : '';
+    });
+  }
+</script>

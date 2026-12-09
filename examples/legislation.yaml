@@ -1,0 +1,25 @@
+- id: sample-ordinance-2026-01
+  kind: ordinance
+  number: '2026-01'
+  title: 'Sample park ordinance (fictional sample, betterlgu-sample-content)'
+  session_date: '2026-09-22'
+  source: 'https://example.gov.ph/council-minutes.pdf'
+  source_level: 1
+  source_pages: '4–7'
+  retrieved: 2026-12-09
+  last_verified: 2026-12-09
+  verified_by: sample
+  status: verified
+
+- id: sample-resolution-2026-01
+  kind: resolution
+  number: '2026-01'
+  title: 'Sample library resolution (fictional sample, betterlgu-sample-content)'
+  session_date: '2026-09-22'
+  source: 'https://example.gov.ph/council-minutes.pdf'
+  source_level: 1
+  source_pages: '8'
+  retrieved: 2026-12-09
+  last_verified: 2026-12-09
+  verified_by: sample
+  status: verified

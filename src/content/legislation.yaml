@@ -1,0 +1,36 @@
+# Dates are the municipal council session dates printed in the original records.
+- id: ordinance-2026-08
+  kind: ordinance
+  number: '2026-08'
+  title: >-
+    An ordinance integrating the issuance of barangay clearance and the collection
+    of the corresponding barangay clearance fee by the Municipality of Palo, Leyte,
+    in the application for any business-related transaction.
+  session_date: '2026-09-22'
+  source: 'https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf'
+  source_level: null
+  source_pages: '4–7'
+  retrieved: 2026-12-09
+  last_verified: null
+  verified_by: null
+  status: needs_confirmation
+  notes: 'Palo municipal record reproduced in the Leyte Provincial Board agenda packet. Signed municipal transmittal on PDF page 3 confirms the date.'
+
+- id: resolution-2026-184
+  kind: resolution
+  number: '2026-184'
+  title: >-
+    Granting authority to the Local Chief Executive to enter into a Memorandum of Agreement
+    (MOA) and all other necessary agreements, documents, and related instruments or transactions,
+    for and on behalf of the municipality, with the Department of Labor and Employment (DOLE),
+    Regional Office No. 8, for the implementation of the Tulong Panghanapbuhay sa Ating
+    Disadvantaged (TUPAD) Workers Program in the municipality.
+  session_date: '2026-09-22'
+  source: 'https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf'
+  source_level: null
+  source_pages: '8'
+  retrieved: 2026-12-09
+  last_verified: null
+  verified_by: null
+  status: needs_confirmation
+  notes: 'Approved resolution in the Palo council minutes excerpt. The session date is printed on PDF page 4.'

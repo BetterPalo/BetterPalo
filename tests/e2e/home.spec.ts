@@ -48,16 +48,19 @@ test('the facts come from the Charter and the census', async ({ page }) => {
   await expect(glance).toContainText(String(lgu.census.barangays));
 });
 
-test('tile counts say they are Charter counts, not published guides', async ({ page }) => {
+test('category tiles distinguish Charter counts from the published guide count', async ({
+  page,
+}) => {
   await page.goto('/');
   const tiles = page.getByRole('region', { name: 'Popular services.' });
   await expect(tiles).toContainText('Grouped by the offices that handle them');
-  // "112 services in the Charter" is readable by screen readers on the featured tile.
-  await expect(tiles.getByText('services in the Charter')).toHaveCount(6);
-  await expect(tiles.getByRole('link', { name: /All services/ })).toHaveAttribute(
-    'href',
-    '/services/',
-  );
+  await expect(tiles.getByText('services in the Charter')).toHaveCount(5);
+  const directory = tiles.getByRole('link', { name: /Browse verified guides/ });
+  await expect(directory).toHaveAttribute('href', '/services/');
+  const label = await directory.innerText();
+  await page.goto('/services/');
+  const published = await page.locator('main section[data-office] li').count();
+  expect(label).toMatch(new RegExp(`\\b${published} guides?\\b`));
 });
 
 test('the home page only links to guides that exist', async ({ page }) => {
@@ -111,7 +114,29 @@ test('the Filipino home page is in Filipino and links to Filipino pages', async 
   ).toBeVisible();
   await expect(
     page.getByRole('region', { name: 'Mga sikat na serbisyo.' }).getByRole('link').first(),
-  ).toHaveAttribute('href', '/fil/services/');
+  ).toHaveAttribute('href', /^\/fil\/services\/(?:#[a-z-]+)?$/);
+});
+
+test('the hero sun rotates in view and pauses offscreen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const sun = page.locator('[data-hero-sun] svg');
+
+  await expect(sun).toHaveCSS('animation-play-state', 'running');
+  await expect
+    .poll(() => sun.evaluate((element) => Number.parseFloat(getComputedStyle(element).rotate)))
+    .toBeGreaterThan(0);
+
+  await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
+  await expect(sun).toHaveCSS('animation-play-state', 'paused');
+});
+
+test('the hero sun stays static when reduced motion is requested', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('[data-hero-sun] svg')).toHaveCSS('animation-name', 'none');
 });
 
 test('the home page has no accessibility violations on a phone and a laptop', async ({ page }) => {

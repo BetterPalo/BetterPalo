@@ -60,36 +60,6 @@
   status: verified
   notes: "Checked 2026-12-06 via web search: psa.gov.ph is the PSA's own domain and its pages are live; it still shows a bot challenge to scripts."
 
-- id: compass
-  group: official
-  featured: false
-  label: { en: 'COMPASS', fil: 'COMPASS' }
-  purpose: { en: 'COMPASS page for quarter Q2', fil: null }
-  url: 'https://compass.gov.ph/?quarter=Q2'
-  source: 'https://compass.gov.ph/?quarter=Q2'
-  source_level: 2
-  source_pages: null
-  retrieved: 2026-11-21
-  verified_by: null
-  last_verified: null
-  status: needs_confirmation
-  notes: 'URL supplied by @Zyxavy. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it.'
-
-- id: compass-palo
-  group: official
-  featured: false
-  label: { en: 'COMPASS Palo (2026)', fil: 'COMPASS Palo (2026)' }
-  purpose: { en: 'COMPASS snapshot for Palo, 2026', fil: null }
-  url: 'https://compass.gov.ph/lgu-snapshot?province=Leyte&snapFy=2026&city=Palo'
-  source: 'https://compass.gov.ph/lgu-snapshot?province=Leyte&snapFy=2026&city=Palo'
-  source_level: 2
-  source_pages: null
-  retrieved: 2026-11-21
-  verified_by: null
-  last_verified: null
-  status: needs_confirmation
-  notes: 'URL supplied by @Zyxavy. Checked 2026-11-21 with curl: 200. Checked 2026-12-06 via web search: loads, but the site does not name the agency that runs it, and the snapshot data was not visible.'
-
 - id: psa-certificates
   group: other-agency
   featured: false

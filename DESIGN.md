@@ -160,31 +160,31 @@ Radius: none 0px
 North Star: "The Posted Charter"
 Rules:
 - The One Sun Rule. At most one sun-yellow button per viewport.
-- The Role-Not-Hex Rule. Components read theme roles (`bg-canvas`,
-- The Ink-On-Bright Rule. Text on a `flag-bright` fill is ink, never white
+- The Role-Not-Hex Rule. Use theme roles on light, ink (`inv`), and blue (`inv-flag`) sections.
+- The Ink-On-Bright Rule. Use ink text on a `flag-bright` fill.
 - The Tracking Floor Rule. Display tracking never goes below -0.04em.
-- The Two-Tone Rule. A headline's second half (`<span class="hi">`) takes the
-- The Display-Only Font Rule. Inter Tight is for `h1` to `h3`, wordmarks,
-- The Hover-Lifts Rule. A card you can click is flat at rest.
+- The Two-Tone Rule. Use the accent for the highlighted phrase in a two-tone heading.
+- The Display-Only Font Rule. Use Inter Tight for headings, wordmarks, titles, and large figures.
+- The Stable Lists Rule. Guide and search cards stay in place on hover.
 Elevation:
 - Lift: 0 18px 40px -26px rgb(0 34 110 / 0.35)
 - Paper: 0 30px 60px -30px rgb(0 0 0 / 0.5)
 Don't:
 - Don't round corners, use pill buttons, or add gradients to text.
-- Don't put white text on `flag-bright`, or gray text on a blue panel (use
+- Don't use white text on `flag-bright`. Use `sky-ink` for secondary text on a blue panel.
 - Don't use more than one sun-yellow button in a viewport.
 - Don't track display type tighter than -0.04em.
-- Don't add photos, stock illustrations, office ratings, or badges.
-- Don't add hard offset "brutalist" shadows, glass panels, or colored
-- Don't reuse the hero's "Unofficial service guide · Palo, Leyte" line as a
+- Don't add decorative stock imagery, office ratings, or decorative badges.
+- Don't add hard offset shadows, glass panels, or colored side borders on cards.
+- Don't reuse the home hero's unofficial status line as decoration.
 - Don't load another font weight or family without a new ADR (see ADR 0013).
 Do:
-- Do cite the source under every figure (the stat card's `src` line, the
-- Do end two-tone headlines with a period, and keep them short enough to
-- Do use the theme roles and the `inv` class so a section works in light,
-- Do use tabular numerals for counts, fees, page numbers, and census
-- Do check every new pairing at or above 4.5:1 for body text (3:1 for
-- Do keep the notice bar and the "Report a wrong detail" link on every
+- Do keep citations next to the figures and claims they support.
+- Do end two-tone headlines with a period and check how they wrap on phones.
+- Do stack the figure, label, and source in home stat cards.
+- Do use tabular numerals for counts, fees, page numbers, and census figures.
+- Do check text contrast and focus rings on the actual adjacent surface.
+- Do keep the notice bar and the "Report a wrong detail" link on every page.
 Map: src/assets/seal.png
 Full: .impeccable/design-full.md (read a section when you need its detail)
 Tracked copy: docs/design/DESIGN.md is the full system in git; edit it first, then refresh this map.

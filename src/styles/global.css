@@ -45,6 +45,7 @@
 
   /* Motion. */
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-feedback: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Theme roles. Components use these, never the primitives, for anything that flips
@@ -84,6 +85,7 @@
   --placeholder: #6b6b66;
   /* Top rule on the search card and other framed cards. */
   --frame: var(--color-flag);
+  --focus-ring: var(--color-flag);
   --lift: 0 18px 40px -26px rgb(0 34 110 / 0.35);
 }
 
@@ -105,6 +107,7 @@
   --chip-fg: var(--color-paper);
   --placeholder: #9a9a94;
   --frame: var(--color-sun);
+  --focus-ring: var(--color-flag-bright);
   --lift: 0 18px 40px -20px rgb(0 0 0 / 0.7);
   background-color: var(--canvas);
   color: var(--fg);
@@ -128,6 +131,7 @@
   --chip-fg: var(--color-paper);
   --placeholder: var(--color-sky-ink);
   --frame: var(--color-sun);
+  --focus-ring: var(--color-flag-bright);
   --lift: 0 18px 40px -20px rgb(0 0 0 / 0.5);
   background-color: var(--canvas);
   color: var(--fg);
@@ -141,9 +145,22 @@
   padding-inline: var(--spacing-gutter);
 }
 
+@utility press-feedback {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:focus-visible) {
+      transition-property: background-color, border-color, color, scale;
+      transition-duration: 140ms;
+      transition-timing-function: var(--ease-feedback);
+    }
+
+    &:active:not(:focus-visible, :disabled, [aria-disabled='true']) {
+      scale: 0.97;
+    }
+  }
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
     /* Keep #anchor targets clear of the sticky header (4.25rem tall). */
     scroll-padding-block-start: 5rem;
   }
@@ -169,7 +186,7 @@
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid var(--color-flag-bright);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
   }
   ::placeholder {

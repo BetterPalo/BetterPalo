@@ -23,7 +23,7 @@ const headingClass = 'mb-4 text-[0.8125rem] font-bold tracking-label text-stone 
 ---
 
 <footer
-  class="no-print bg-ink pt-[clamp(3.5rem,7vw,5rem)] text-stone [color-scheme:dark]"
+  class="no-print bg-ink pt-[clamp(3.5rem,7vw,5rem)] text-stone [--focus-ring:var(--color-flag-bright)] [color-scheme:dark]"
   data-pagefind-ignore
 >
   <div class="mx-auto grid max-w-wrap gap-10 px-gutter min-[60rem]:grid-cols-[1.4fr_0.8fr_0.8fr]">
@@ -76,6 +76,16 @@ const headingClass = 'mb-4 text-[0.8125rem] font-bold tracking-label text-stone 
         {t(lang, 'footer.official')}
       </h2>
       <ul class="grid gap-3.5">
+        <li>
+          <a href={localizedPath(lang, '/transparency/')} class={linkClass}>
+            {t(lang, 'page.transparency')}
+          </a>
+        </li>
+        <li>
+          <a href={localizedPath(lang, '/legislation/')} class={linkClass}>
+            {t(lang, 'page.legislation')}
+          </a>
+        </li>
         {officialLinks.map((link) => (
           <li>
             <a href={link.href} rel="external" class={linkClass}>

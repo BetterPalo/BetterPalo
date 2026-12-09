@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import {
-  firstSourcePage,
-  formatDate,
-  groupByOffice,
-  isSinglePage,
-  isoDate,
-  sourceHref,
-  telHref,
-} from '../../src/lib/guide';
+import { formatDate, isoDate, telHref } from '../../src/lib/guide';
+import { pdfCitation } from '../../src/lib/pdf-citation';
 
 describe('guide helpers', () => {
   it('keeps only digits and a leading plus in tel: links', () => {
@@ -15,45 +8,26 @@ describe('guide helpers', () => {
     expect(telHref('+63 (53) 123 4567')).toBe('tel:+63531234567');
   });
 
-  it('links to the first page of a recorded range', () => {
-    expect(sourceHref('https://example.org/c.pdf', '225–227')).toBe(
-      'https://example.org/c.pdf#page=225',
-    );
+  it('links to the first page and uses the plural page label for ranges and lists', () => {
+    for (const [pages, first] of [
+      ['225–227', 225],
+      ['225-227', 225],
+      ['7, 9–10', 7],
+    ]) {
+      expect(pdfCitation('https://example.org/c.pdf', String(pages))).toEqual({
+        href: `https://example.org/c.pdf#page=${first}`,
+        pageLabel: 'guide.source.pages',
+      });
+    }
   });
 
-  it('links to the source unchanged when no pages are recorded', () => {
-    expect(sourceHref('https://example.org/c.pdf', null)).toBe('https://example.org/c.pdf');
-  });
-
-  it('replaces an existing page fragment in the source', () => {
-    expect(sourceHref('https://example.org/c.pdf#page=3', '10')).toBe(
-      'https://example.org/c.pdf#page=10',
-    );
-  });
-
-  it('reads the first page from a list or a hyphenated range', () => {
-    expect(firstSourcePage('7, 9–10')).toBe(7);
-    expect(firstSourcePage('225-227')).toBe(225);
-  });
-
-  it('tells a single page from a range or a list', () => {
-    expect(isSinglePage('225')).toBe(true);
-    expect(isSinglePage('225–227')).toBe(false);
-    expect(isSinglePage('7, 9')).toBe(false);
-  });
-
-  it('groups items by office, A to Z, keeping the input order inside each group', () => {
-    const items = [
-      { name: 'Zoning', office: 'Zoning Office' },
-      { name: 'Permit', office: 'Business Office' },
-      { name: 'Renewal', office: 'Business Office' },
-      { name: 'Unknown', office: null },
-    ];
-    expect(groupByOffice(items)).toEqual([
-      ['', [items[3]]],
-      ['Business Office', [items[1], items[2]]],
-      ['Zoning Office', [items[0]]],
-    ]);
+  it('preserves an existing fragment without a page citation and replaces it for a single page', () => {
+    const source = 'https://example.org/c.pdf#page=3';
+    expect(pdfCitation(source, null)).toEqual({ href: source, pageLabel: null });
+    expect(pdfCitation(source, '10')).toEqual({
+      href: 'https://example.org/c.pdf#page=10',
+      pageLabel: 'guide.source.page',
+    });
   });
 
   it('formats a UTC date in English', () => {

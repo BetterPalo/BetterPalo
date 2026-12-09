@@ -135,8 +135,8 @@ jobs:
         run: pnpm build
         env:
           SAMPLE_CONTENT: 'true'
-      - name: Test the sample guide page
-        run: pnpm exec playwright test tests/e2e/sample.spec.ts
+      - name: Test the sample guide and legislation pages
+        run: pnpm exec playwright test tests/e2e/sample.spec.ts tests/e2e/legislation.spec.ts
         env:
           SAMPLE_CONTENT: 'true'
           PLAYWRIGHT_SERVE_PREBUILT: '1'

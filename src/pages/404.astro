@@ -7,7 +7,7 @@ import { t } from '../i18n/ui';
 <Base title={t('en', 'notFound.title')} lang="en" noindex>
   <section class="not-found" aria-labelledby="nf-heading">
     <!-- Eyebrow: error badge, hairline, state. -->
-    <p class="nf-rise flex items-center gap-3" style="--nf-delay: 0ms">
+    <p class="flex items-center gap-3">
       <span class="bg-accent px-2 py-1 text-[0.7rem] font-bold tracking-label text-on-accent uppercase">
         {t('en', 'notFound.badge')}
       </span>
@@ -18,7 +18,7 @@ import { t } from '../i18n/ui';
     </p>
 
     <!-- Hero: display numeral, rule, heading, body. -->
-    <div class="nf-rise mt-6" style="--nf-delay: 80ms">
+    <div class="mt-6">
       <!-- The rule is exactly as wide as the numeral it underlines. -->
       <div class="inline-block">
         <p
@@ -27,7 +27,7 @@ import { t } from '../i18n/ui';
         >
           40<span class="text-accent">4</span>
         </p>
-        <span class="nf-rule mt-5 block h-0.5 w-full bg-accent" aria-hidden="true"></span>
+        <span class="mt-5 block h-0.5 w-full bg-accent" aria-hidden="true"></span>
       </div>
       <h1 id="nf-heading" class="mt-4 text-3xl font-bold tracking-headline text-fg sm:text-4xl">
         {t('en', 'notFound.title')}
@@ -36,7 +36,7 @@ import { t } from '../i18n/ui';
     </div>
 
     <!-- Filipino, shown beside English: a static host serves one 404 page. -->
-    <div class="nf-rise mt-6 border-l-2 border-accent pl-4" lang="fil" style="--nf-delay: 140ms">
+    <div class="mt-6 border-l-2 border-accent pl-4" lang="fil">
       <p class="text-[0.7rem] font-bold tracking-label text-fg-soft uppercase">Filipino</p>
       <p class="mt-1 font-semibold text-fg">{t('fil', 'notFound.title')}</p>
       <p class="text-fg-soft">{t('fil', 'notFound.body')}</p>
@@ -44,8 +44,8 @@ import { t } from '../i18n/ui';
 
     <!-- Search: posts to the Pagefind route from issue #34. -->
     <form
-      class="nf-rise mt-8 border border-edge p-4"
-      style="--nf-delay: 200ms"
+      class="mt-8 border border-edge p-4"
+
       role="search"
       action="/search/"
       method="get"
@@ -70,17 +70,11 @@ import { t } from '../i18n/ui';
     </form>
 
     <!-- Recovery links. -->
-    <nav
-      class="nf-rise mt-5 grid gap-3 sm:grid-cols-2"
-      aria-label={t('en', 'notFound.nav')}
-      style="--nf-delay: 260ms"
-    >
+    <nav class="mt-5 grid gap-3 sm:grid-cols-2" aria-label={t('en', 'notFound.nav')}>
       <a href="/" class="group border border-edge p-4 transition-colors hover:border-accent">
         <span class="flex items-center justify-between gap-2 font-semibold text-fg group-hover:text-accent">
           {t('en', 'notFound.home')}
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          <span aria-hidden="true">→</span>
         </span>
         <span class="mt-1 block text-sm text-fg-soft">{t('en', 'notFound.homeHint')}</span>
       </a>
@@ -90,9 +84,7 @@ import { t } from '../i18n/ui';
       >
         <span class="flex items-center justify-between gap-2 font-semibold text-fg group-hover:text-accent">
           {t('en', 'notFound.services')}
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
-            →
-          </span>
+          <span aria-hidden="true">→</span>
         </span>
         <span class="mt-1 block text-sm text-fg-soft" lang="en">
           {t('en', 'home.lead')}
@@ -108,42 +100,5 @@ import { t } from '../i18n/ui';
     min-height: 62svh;
     flex-direction: column;
     justify-content: center;
-  }
-
-  .nf-rise {
-    animation: nf-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: var(--nf-delay, 0ms);
-  }
-
-  .nf-rule {
-    transform-origin: left;
-    animation: nf-rule 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
-  }
-
-  @keyframes nf-rise {
-    from {
-      opacity: 0;
-      transform: translateY(0.75rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes nf-rule {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nf-rise,
-    .nf-rule {
-      animation-delay: 0ms;
-    }
   }
 </style>
