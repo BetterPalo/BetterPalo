@@ -40,7 +40,11 @@
       },
       {
         "group": "Research",
-        "pages": ["research/citizens-charter-2026-inventory", "research/next-guide-batch"]
+        "pages": [
+          "research/citizens-charter-2026-inventory",
+          "research/next-guide-batch",
+          "research/transparency-sources"
+        ]
       },
       {
         "group": "Decisions",

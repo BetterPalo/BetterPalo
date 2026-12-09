@@ -43,7 +43,9 @@ lists the first reviewers for source verification and frontend work.
   and record where a stable local link works and where the portal requires a
   manual search. Recheck the COMPASS links already recorded under
   [source checks](data-sources.md#link-checks), including whether the Palo
-  snapshot actually shows data. [DBM COMPASS announcement](https://www.dbm.gov.ph/index.php/management-2/4275-follow-every-peso-pbbm-orders-gov-t-wide-disclosure-of-budget-procurement-project-data-through-dbm-compass)
+  snapshot actually shows data. See the
+  [transparency source checks](research/transparency-sources.md) for results
+  and follow-ups.
 - [ ] **Build the page around resident questions.** Give each source a short
   description and a verified route for budget and spending, audit reports,
   local disclosures, or bid and award notices. Show the publisher, the date
