@@ -320,6 +320,31 @@ const en = {
   'accessibility.feedbackBody': 'Found something hard to use? Tell us and we will fix it.',
   'accessibility.feedbackCta': 'Report a problem',
 
+  'page.transparency': 'Budget, audits, and procurement',
+  'transparency.lead':
+    'Find official sources for public funds, audit reports, and bids involving {place}, {province}.',
+  'transparency.checked': 'Source checked',
+  'transparency.compass.title': 'Find national transfers and grants',
+  'transparency.compass.guide':
+    'In LGU Snapshot, choose {province}, {place}, and a fiscal year. Check whether the figures include barangays before comparing them with the municipal budget.',
+  'transparency.compass.snapshot': 'Open the {place} COMPASS snapshot',
+  'transparency.compass.portal': 'Open COMPASS',
+  'transparency.coa.title': 'Look up audit reports',
+  'transparency.coa.guide':
+    'In Annual Audit Reports, choose Local Government Units. Look for {province} and {place} in the reporting year you need. Access to the municipal report download is unconfirmed.',
+  'transparency.coa.archive': 'Open the COA annual audit archive',
+  'transparency.dilg.title': 'Find local financial disclosures',
+  'transparency.dilg.guide':
+    'DILG explains which financial documents local governments disclose. A working disclosure link for {place} is still being checked.',
+  'transparency.dilg.program': 'Read about the Full Disclosure Policy',
+  'transparency.philgeps.title': 'Find bid and award notices',
+  'transparency.philgeps.guide':
+    'Use Open Opportunities for bids and Recent Award Notices for awards. Check which agency issued the notice, especially when its address is in {place}.',
+  'transparency.philgeps.buyer': 'Municipal buyer name in PhilGEPS',
+  'transparency.philgeps.opportunities': 'Open PhilGEPS bid opportunities',
+  'transparency.philgeps.awards': 'Open PhilGEPS recent awards',
+  'transparency.philgeps.example': 'See a past {place} bid notice',
+
   // Resources (/resources/)
   'resources.title': 'Official resources',
   'resources.eyebrow': 'Official sources',
@@ -774,6 +799,31 @@ const fil: Partial<Record<Key, string>> = {
   'accessibility.feedbackBody':
     'May nahirapan ka ba sa paggamit ng site? Sabihin mo sa amin at aayusin namin.',
   'accessibility.feedbackCta': 'Iulat ang problema',
+
+  'page.transparency': 'Badyet, audit, at mga bid',
+  'transparency.lead':
+    'Hanapin ang mga opisyal na sanggunian tungkol sa pondo, mga ulat ng audit, at mga bid na may kaugnayan sa {place}, {province}.',
+  'transparency.checked': 'Sinuri ang sanggunian noong',
+  'transparency.compass.title': 'Hanapin ang pondong galing sa pambansang pamahalaan',
+  'transparency.compass.guide':
+    'Sa LGU Snapshot, piliin ang {province}, {place}, at ang taon ng badyet. Tingnan kung kasama ang mga barangay bago ihambing ang mga halaga sa badyet ng {lguKind}.',
+  'transparency.compass.snapshot': 'Buksan ang COMPASS snapshot ng {place}',
+  'transparency.compass.portal': 'Buksan ang COMPASS',
+  'transparency.coa.title': 'Hanapin ang mga ulat ng audit',
+  'transparency.coa.guide':
+    'Sa Annual Audit Reports, piliin ang Local Government Units. Hanapin ang {province} at {place} sa taon ng ulat na kailangan mo. Sinusuri pa kung mada-download ang ulat ng {lguKind}.',
+  'transparency.coa.archive': 'Buksan ang mga taunang ulat ng audit ng COA',
+  'transparency.dilg.title': 'Hanapin ang mga inilalathalang ulat sa pananalapi',
+  'transparency.dilg.guide':
+    'Ipinapaliwanag ng DILG kung aling mga dokumento sa pananalapi ang inilalathala ng mga lokal na pamahalaan. Sinusuri pa kung may gumaganang link para sa {place}.',
+  'transparency.dilg.program': 'Basahin ang tungkol sa Full Disclosure Policy',
+  'transparency.philgeps.title': 'Hanapin ang mga anunsiyo ng bid at award',
+  'transparency.philgeps.guide':
+    'Gamitin ang Open Opportunities para sa mga bid at Recent Award Notices para sa mga award. Tingnan kung aling ahensiya ang naglabas ng anunsiyo, lalo na kung nasa {place} ang address nito.',
+  'transparency.philgeps.buyer': 'Pangalan ng {lguKind} sa PhilGEPS',
+  'transparency.philgeps.opportunities': 'Buksan ang mga bid sa PhilGEPS',
+  'transparency.philgeps.awards': 'Buksan ang mga bagong award sa PhilGEPS',
+  'transparency.philgeps.example': 'Tingnan ang isang nakaraang bid ng {place}',
 
   // Resources
   'resources.title': 'Mga opisyal na sanggunian',

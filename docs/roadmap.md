@@ -46,7 +46,7 @@ lists the first reviewers for source verification and frontend work.
   snapshot actually shows data. See the
   [transparency source checks](research/transparency-sources.md) for results
   and follow-ups.
-- [ ] **Build the page around resident questions.** Give each source a short
+- [x] **Build the page around resident questions.** Give each source a short
   description and a verified route for budget and spending, audit reports,
   local disclosures, or bid and award notices. Show the publisher, the date
   checked, and the filters to use when a shareable Palo URL is unavailable.
@@ -54,6 +54,8 @@ lists the first reviewers for source verification and frontend work.
   [COA annual audits](https://www.coa.gov.ph/reports/annual-audit-reports/),
   [DILG Full Disclosure Policy](https://sites.google.com/dilg.gov.ph/kauswagan-elibrary/fdp),
   [PhilGEPS public search help](https://notices.philgeps.gov.ph/GEPS/helppages/public/helppagecontent.htm)
+  The English and Filipino routes pass browser checks. The page links to DILG's
+  policy guide while the filing portal is unavailable from this connection.
 - [ ] **Keep community tools clearly identified.** Use
   [#100](https://github.com/BetterPalo/BetterPalo/issues/100) to verify Palo
   coverage in the BetterGov audits explorer and PlaceCheck. Where a Palo link

@@ -5,6 +5,7 @@ import SectionHead from '../SectionHead.astro';
 import { t, type Lang } from '../../i18n/ui';
 import { listResources, type Resource } from '../../lib/data';
 import { formatDate, isoDate } from '../../lib/guide';
+import { localizedPath } from '../../lib/routes';
 import { textIn } from '../../lib/schemas/resource';
 import { officialLinks } from '../../lib/site';
 
@@ -59,7 +60,14 @@ const otherCards = other.map(toCard);
     id="resources-title"
     title={t(lang, 'resources.title')}
     lead={t(lang, 'resources.lead')}
-  />
+  >
+    <a
+      href={localizedPath(lang, '/transparency/')}
+      class="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline"
+    >
+      {t(lang, 'page.transparency')}
+    </a>
+  </PageHero>
 
   <section class="wrap pb-8 sm:pb-12" aria-labelledby="resources-officialtitle">
     <SectionHead

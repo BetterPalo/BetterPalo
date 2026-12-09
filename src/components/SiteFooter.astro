@@ -76,6 +76,11 @@ const headingClass = 'mb-4 text-[0.8125rem] font-bold tracking-label text-stone 
         {t(lang, 'footer.official')}
       </h2>
       <ul class="grid gap-3.5">
+        <li>
+          <a href={localizedPath(lang, '/transparency/')} class={linkClass}>
+            {t(lang, 'page.transparency')}
+          </a>
+        </li>
         {officialLinks.map((link) => (
           <li>
             <a href={link.href} rel="external" class={linkClass}>

@@ -23,6 +23,10 @@ export interface LguConfig {
   siteUrl: string;
   repoUrl: string;
   officialSiteUrl: string;
+  transparency?: {
+    compassSnapshot: string;
+    procurement: { buyer: string; example: string };
+  };
   charter: {
     title: string;
     edition: string;
