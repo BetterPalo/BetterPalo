@@ -61,24 +61,32 @@ lists the first reviewers for source verification and frontend work.
   coverage in the BetterGov audits explorer and PlaceCheck. Where a Palo link
   is useful, label it as a community resource and identify the official
   underlying source. Verify the source and applicable date before linking to
-  property values from any service guide.
+  property values from any service guide. The
+  [community source checks](research/transparency-sources.md#community-references)
+  now identify the BetterGov Palo dossier and the PlaceCheck dataset entry.
 
 ### 2. Publish a municipal legislation index
 
-- [ ] **Verify the archive and assemble a starter set.** Confirm the archive
-  publisher and match the title, number, date, and document type with each
-  original PDF. The Palo council archive is a research lead in the
-  [source register](data-sources.md#source-leads). Start with a recent period
-  that has both verifiable ordinances and resolutions. Document the period and
-  any gaps. [Palo ordinances](https://palosb.com/official_website/Ordinances/index),
-  [Palo resolutions](https://palosb.com/official_website/Resolutions/index),
-  [example Palo ordinance PDF](https://palosb.com/official_website/assets/uploads/ordinances/MUNICIPAL_ORDINANCE_NO._2026-08_AN_ORDINANCE_INTEGRATING_THE_ISSUANCE_OF_BARANGAY_CLEARANCE_AND_THE_COLLECTION_OF_THE_CORRESPONDING_BARANGAY_CLEARANCE_FEE_BY_THE_MUNICIPALITY_OF_PALO_LEYTE..pdf)
-- [ ] **Publish the verified records as a static index.** Include type, number,
+- [x] **Prepare a starter set for verification.** The draft entries match the
+  title, number, session date, and type on the September 22, 2026 council
+  minutes. The records stay pending until a listed team member verifies them.
+  [Palo record checks](data-sources.md#municipal-legislation)
+- [ ] **Confirm the archive publisher before linking the full archive.** Keep
+  checking the broader Palo ordinances and resolutions listings. The starter
+  dataset cites Palo council scans in a provincial agenda packet hosted on a
+  board member’s domain.
+  [Palo ordinances](https://palosb.com/official_website/Ordinances/index),
+  [Palo resolutions](https://palosb.com/official_website/Resolutions/index)
+- [x] **Build the static index.** Include type, number,
   official title, the date as identified in the source, and a link to the
   original. Keep retrieval and verification details with each record. Group by
   document type and year, explain what the index covers, and give readers a
-  way to find a title or number. Keep original links usable without JavaScript.
-- [ ] **Test corrections and maintenance.** Check duplicate numbers across
+  way to find a title or number. The sample build verifies both languages
+  and preserves source links with JavaScript disabled.
+- [ ] **Verify the starter records for publication.** Apply the
+  [verification policy](decisions/0017-verification-by-data-risk.md), including
+  the source level, before changing their status.
+- [x] **Test corrections and maintenance.** Check duplicate numbers across
   types or series, missing originals, keyboard and narrow-screen navigation,
   and that the correction link identifies the record. Use the
   [source review rules](data-sources.md#rules) to keep the index and transparency

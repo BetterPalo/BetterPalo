@@ -81,6 +81,11 @@ const headingClass = 'mb-4 text-[0.8125rem] font-bold tracking-label text-stone 
             {t(lang, 'page.transparency')}
           </a>
         </li>
+        <li>
+          <a href={localizedPath(lang, '/legislation/')} class={linkClass}>
+            {t(lang, 'page.legislation')}
+          </a>
+        </li>
         {officialLinks.map((link) => (
           <li>
             <a href={link.href} rel="external" class={linkClass}>

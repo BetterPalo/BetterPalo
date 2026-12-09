@@ -7,6 +7,7 @@ import {
 } from './publishing';
 import { serviceDirectory } from './service-directory';
 import type { BarangayData } from './schemas/barangay';
+import type { LegislationData } from './schemas/legislation';
 import type { OfficeData } from './schemas/office';
 import { positions, type OfficialData } from './schemas/official';
 import { profileFacts, type ProfileData } from './schemas/profile';
@@ -126,6 +127,20 @@ export async function listResources(): Promise<Resource[]> {
       (a, b) =>
         resourceGroups.indexOf(a.group) - resourceGroups.indexOf(b.group) ||
         a.label.en.localeCompare(b.label.en),
+    );
+}
+
+/** Municipal records with verified provenance, newest session first. */
+export async function listLegislation(): Promise<PublishedRecord<LegislationData>[]> {
+  const [real, samples] = await Promise.all([
+    getCollection('legislation'),
+    getCollection('sampleLegislation'),
+  ]);
+  return [...real, ...samples]
+    .map(({ data }) => data)
+    .filter(isPublished)
+    .sort(
+      (a, b) => b.session_date.localeCompare(a.session_date) || a.number.localeCompare(b.number),
     );
 }
 

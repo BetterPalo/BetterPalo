@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import type { z } from 'astro/zod';
 import { barangaySchema } from './lib/schemas/barangay';
+import { legislationSchema } from './lib/schemas/legislation';
 import { officeSchema } from './lib/schemas/office';
 import { officialSchema } from './lib/schemas/official';
 import { profileSchema } from './lib/schemas/profile';
@@ -53,9 +54,11 @@ export const collections = {
   officials: list('officials', officialSchema),
   barangays: list('barangays', barangaySchema),
   resources: list('resources', resourceSchema),
+  legislation: list('legislation', legislationSchema),
   profile: list('profile', profileSchema),
   sampleOffices: sampleList('offices', officeSchema),
   sampleOfficials: sampleList('officials', officialSchema),
   sampleBarangays: sampleList('barangays', barangaySchema),
   sampleResources: sampleList('resources', resourceSchema),
+  sampleLegislation: sampleList('legislation', legislationSchema),
 };

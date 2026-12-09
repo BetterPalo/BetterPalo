@@ -70,3 +70,21 @@ Palo-only results URL was not established.
 [Open Opportunities](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/SplashOpenOpportunitiesUI.aspx?ClickFrom=OpenOpp&menuIndex=3),
 [Recent Award Notices](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/RecentAwardNoticeUI.aspx?menuIndex=3),
 [PhilGEPS public search help](https://notices.philgeps.gov.ph/GEPS/helppages/public/helppagecontent.htm)
+
+## Community references
+
+Checked December 9, 2026 for [BetterGov follow-up #100](https://github.com/BetterPalo/BetterPalo/issues/100).
+
+- **BetterGov audits explorer.** The Palo municipality dossier loads and
+  identifies the COA publication and page behind its FY 2025 audit findings.
+  It is a community presentation. The corresponding COA volume is indexed,
+  and access to the official download remains unconfirmed.
+  [BetterGov Palo dossier](https://audits.bettergov.ph/lgu/mun-palo-leyte),
+  [COA FY 2025 volume II](https://www.coa.gov.ph/wpfd_file/cy-2025-annual-financial-report-for-the-local-government-and-bangsamoro-government-volume-ii/)
+- **PlaceCheck.** Its open zonal index contains an entry for Palo's PSGC
+  `0803739000` with a schedule year of 2024. The exact BIR order and its
+  applicability to a specific parcel remain unverified. Keep the dataset as
+  a research lead for property service guides.
+  [PlaceCheck data documentation](https://placecheck.bettergov.ph/data),
+  [PSA geography code](https://psa.gov.ph/classification/psgc/barangays/0803739000),
+  [BIR zonal value schedules](https://www.bir.gov.ph/zonal-values)

@@ -320,6 +320,21 @@ const en = {
   'accessibility.feedbackBody': 'Found something hard to use? Tell us and we will fix it.',
   'accessibility.feedbackCta': 'Report a problem',
 
+  'page.legislation': 'Ordinances and resolutions',
+  'legislation.lead':
+    'Find selected {council} records for {place}, {province}. The index covers the records listed here. Dates refer to council sessions.',
+  'legislation.filter': 'Find by title or number',
+  'legislation.noMatch': 'No matching records.',
+  'legislation.count': '%n records shown',
+  'legislation.empty': 'Verified records will appear here as they are added.',
+  'legislation.ordinance.title': 'Ordinances',
+  'legislation.resolution.title': 'Resolutions',
+  'legislation.ordinance.number': 'Ordinance No.',
+  'legislation.resolution.number': 'Resolution No.',
+  'legislation.original': 'Open source PDF',
+  'legislation.correction': 'Report a mistake in this record',
+  'legislation.session': 'Council session',
+
   'page.transparency': 'Budget, audits, and procurement',
   'transparency.lead':
     'Find official sources for public funds, audit reports, and bids involving {place}, {province}.',
@@ -799,6 +814,21 @@ const fil: Partial<Record<Key, string>> = {
   'accessibility.feedbackBody':
     'May nahirapan ka ba sa paggamit ng site? Sabihin mo sa amin at aayusin namin.',
   'accessibility.feedbackCta': 'Iulat ang problema',
+
+  'page.legislation': 'Mga ordinansa at resolusyon',
+  'legislation.lead':
+    'Hanapin ang mga napiling tala ng {council} ng {place}, {province}. Saklaw ng talaan ang mga dokumentong nakalista rito. Ang mga petsa ay para sa mga sesyon ng konseho.',
+  'legislation.filter': 'Hanapin ayon sa pamagat o numero',
+  'legislation.noMatch': 'Walang tugmang tala.',
+  'legislation.count': '%n tala ang ipinapakita',
+  'legislation.empty': 'Ilalagay rito ang mga tala kapag napatunayan na ang mga ito.',
+  'legislation.ordinance.title': 'Mga ordinansa',
+  'legislation.resolution.title': 'Mga resolusyon',
+  'legislation.ordinance.number': 'Ordinansa Blg.',
+  'legislation.resolution.number': 'Resolusyon Blg.',
+  'legislation.original': 'Buksan ang PDF ng sanggunian',
+  'legislation.correction': 'Iulat ang mali sa talang ito',
+  'legislation.session': 'Sesyon ng konseho',
 
   'page.transparency': 'Badyet, audit, at mga bid',
   'transparency.lead':

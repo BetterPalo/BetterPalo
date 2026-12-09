@@ -172,6 +172,18 @@ optional.
 Only guides with `status: verified` get a page. The rules for each field are in
 [ADR 0007](decisions/0007-service-guide-content-model.md).
 
+## Replace the transparency and legislation data
+
+Replace Palo's records in `src/content/legislation.yaml` with verified
+municipal records. Use a stable ID that distinguishes the type and series.
+Keep the number and title as printed and use the municipal council session
+date. Enter the original PDF URL and viewer pages in `source` and
+`source_pages`. Use an empty YAML list if there are no verified records.
+
+The transparency guide uses national portals. Set `transparency` in
+`src/config/lgu.ts` if you have a local COMPASS snapshot and a PhilGEPS
+example. The generic portal links work without this entry.
+
 ## Try the sample guide
 
 The template includes one fictional guide, `examples/services/sample-business-permit.yaml`,
