@@ -1,0 +1,104 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: zoning-certification
+name: Issuance of Zoning Certification
+category: building-permits
+office: Office of the Municipal Planning & Development Coordinator
+classification: simple
+transaction_type: G2C – government to the transacting public
+description: Request a certification of the zoning classification of a parcel under the
+  municipal Zoning Ordinance.
+eligibility: Any individual who owns a parcel of land in Palo.
+requirements:
+  - document: Duly accomplished and notarized Zoning Application Form
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Planning & Development Coordinator
+    conditions: null
+  - document: Vicinity map showing the exact site and existing land uses or landmarks within a
+      radius of at least 500 meters
+    copies: 1
+    form: photocopy
+    where_to_get: Office of the Municipal Engineer or applicant
+    conditions: Signed by a geodetic engineer, civil engineer, or architect
+  - document: Lot plan with technical description
+    copies: 1
+    form: photocopy
+    where_to_get: Office of the Municipal Engineer or applicant
+    conditions: Signed by a licensed geodetic engineer
+  - document: Transfer Certificate of Title, other proof of ownership or right over the property,
+      and/or latest Tax Declaration
+    copies: 1
+    form: photocopy
+    where_to_get: Office of the Municipal Assessor or Land Registration Authority
+    conditions: null
+  - document: Zoning fee payment
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Treasurer
+    conditions: null
+  - document: Long file folder with fastener
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Ask how to apply.
+    office_action: Refer the applicant to the person in charge, then ask for their name and the
+      purpose of the certification.
+    responsible: Office of the Municipal Planning & Development Coordinator
+    max_time: 3 minutes
+  - step: 2
+    applicant_action: Receive the application form.
+    office_action: Give the applicant the form and instructions.
+    responsible: Office of the Municipal Planning & Development Coordinator
+    max_time: 3 minutes
+  - step: 3
+    applicant_action: Submit the notarized application form and requirements.
+    office_action: Check completeness and zoning conformity. Inspect the site and assess the
+      inspection report if needed.
+    responsible: Office of the Municipal Planning & Development Coordinator
+    max_time: 10 minutes for validation, 4 hours for inspection if needed, 10 minutes for the
+      report, and 5 minutes for report review if needed
+  - step: 4
+    applicant_action: Pay the fee at the Municipal Treasurer’s Office and present the official receipt.
+    office_action: Issue the assessment and order of payment, collect payment, receive the receipt,
+      and issue the certification.
+    responsible: Office of the Municipal Planning & Development Coordinator and Office of the
+      Municipal Treasurer (Windows 1 to 4)
+    max_time: 2 minutes for the order, 15 minutes for payment, and 10 minutes for issuance
+  - step: 5
+    applicant_action: Wait for notice that the certification is ready to claim.
+    office_action: Notify the applicant.
+    responsible: Office of the Municipal Planning & Development Coordinator
+    max_time: 3 minutes
+  - step: 6
+    applicant_action: Claim the certification and sign the logbook.
+    office_action: Release the Zoning Certification.
+    responsible: Office of the Municipal Planning & Development Coordinator
+    max_time: 2 minutes
+fees:
+  - amount: P500.00/Hectare
+    purpose: Zoning fee
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: HLURB 2004 Schedule of Fees
+processing_time: 5 hours and 3 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Planning & Development Coordinator
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: null
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 175–177, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

@@ -1,0 +1,152 @@
+---
+import PageHero from '../PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import { lgu } from '../../config/lgu';
+import { t, type Lang } from '../../i18n/ui';
+import { publicLegislationDataset } from '../../lib/civic-data';
+import { formatDate } from '../../lib/guide';
+import { localizedPath } from '../../lib/routes';
+import { reportUrlFor } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const en = lang === 'en';
+const title = t(lang, 'page.open-data');
+const lead = en
+  ? 'Download the public metadata behind BetterPalo’s municipal legislation index.'
+  : 'I-download ang pampublikong metadata ng indeks ng BetterPalo para sa mga ordinansa at resolusyon.';
+const dataset = await publicLegislationDataset();
+const datasetTitle = en
+  ? 'Municipal legislation metadata'
+  : 'Metadata ng mga ordinansa at resolusyon';
+const legislationPath = localizedPath(lang, '/legislation/');
+const report = reportUrlFor({
+  title: datasetTitle,
+  url: new URL(`${Astro.url.pathname}#legislation-metadata`, lgu.siteUrl).href,
+  source: new URL(legislationPath, lgu.siteUrl).href,
+});
+const fields = [
+  [
+    'id',
+    en
+      ? 'Permanent identifier in the legislation index.'
+      : 'Permanenteng identifier sa indeks ng ordinansa at resolusyon.',
+  ],
+  ['type', en ? 'Ordinance or resolution.' : 'Ordinansa o resolusyon.'],
+  [
+    'number',
+    en ? 'Number as printed on the measure.' : 'Numerong nakalimbag sa ordinansa o resolusyon.',
+  ],
+  [
+    'session_date',
+    en ? 'Date of the session in YYYY-MM-DD format.' : 'Petsa ng sesyon sa format na YYYY-MM-DD.',
+  ],
+  [
+    'source_url',
+    en
+      ? 'Link to the original scan and its first relevant page.'
+      : 'Link sa orihinal na scan at sa unang kaugnay na pahina nito.',
+  ],
+  [
+    'source_checked',
+    en
+      ? 'Date the source was checked, in YYYY-MM-DD format.'
+      : 'Petsa ng pagsusuri sa sanggunian sa format na YYYY-MM-DD.',
+  ],
+];
+---
+
+<Base {title} {lang} description={lead} width="full">
+  <PageHero id="open-data:title" {title} {lead} />
+  <div class="wrap pb-section">
+    {dataset.records.length === 0 ? (
+      <p>{t(lang, 'legislation.empty')}</p>
+    ) : (
+      <article
+        id="legislation-metadata"
+        aria-labelledby="open-data:legislation"
+        class="max-w-4xl scroll-mt-28 border border-edge bg-surface p-5 sm:p-6"
+      >
+        <h2 id="open-data:legislation" class="text-2xl tracking-title">
+          {datasetTitle}
+        </h2>
+        <p class="mt-2 text-fg-soft">
+          {en
+            ? 'The download covers the verified ordinances and resolutions in the index. The index links to the original scans.'
+            : 'Saklaw ng download ang mga nasuring ordinansa at resolusyon sa indeks. Nasa indeks ang mga link sa orihinal na scan.'}
+        </p>
+        <dl class="mt-4 grid gap-3 border-y border-edge py-4 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="font-bold">{en ? 'Records' : 'Mga tala'}</dt>
+            <dd>{dataset.records.length}</dd>
+          </div>
+          <div>
+            <dt class="font-bold">{en ? 'Format version' : 'Bersiyon ng format'}</dt>
+            <dd>{dataset.version}</dd>
+          </div>
+          <div>
+            <dt class="font-bold">
+              {en ? 'Latest source check' : 'Pinakahuling pagsusuri ng sanggunian'}
+            </dt>
+            {dataset.source_checked_through && (
+              <dd>
+                <time datetime={dataset.source_checked_through}>
+                  {formatDate(new Date(dataset.source_checked_through), lang)}
+                </time>
+              </dd>
+            )}
+          </div>
+          <div>
+            <dt class="font-bold">{en ? 'Metadata license' : 'Lisensiya ng metadata'}</dt>
+            <dd>
+              <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                rel="external"
+                class="text-accent underline"
+              >
+                CC0 1.0
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <div class="mt-3 flex flex-wrap gap-x-5">
+          <a
+            download="betterpalo-legislation.json"
+            href="/open-data/legislation.json"
+            class="inline-flex min-h-11 items-center font-bold text-accent underline"
+          >
+            {en ? 'Download metadata (JSON)' : 'I-download ang metadata (JSON)'}
+          </a>
+          <a
+            href={legislationPath}
+            class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+          >
+            {t(lang, 'page.legislation')}
+          </a>
+        </div>
+        <h3 class="mt-4 text-lg font-bold">
+          {en ? 'Fields in each record' : 'Mga field sa bawat tala'}
+        </h3>
+        <dl class="mt-2 divide-y divide-edge text-sm">
+          {fields.map(([name, description]) => (
+            <div class="py-2 sm:grid sm:grid-cols-[12rem_1fr]">
+              <dt>
+                <code>{name}</code>
+              </dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
+        <a
+          href={report}
+          class="mt-3 inline-flex min-h-11 items-center text-sm text-fg-soft underline"
+        >
+          {t(lang, 'report.link')}
+        </a>
+      </article>
+    )}
+  </div>
+</Base>

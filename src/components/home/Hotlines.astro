@@ -24,7 +24,7 @@ const label = {
 
 const hotlines = await listHotlines();
 const first = hotlines[0];
-const more = routeExists('/offices/') ? localizedPath(lang, '/offices/') : undefined;
+const more = routeExists('/hotlines/') ? localizedPath(lang, '/hotlines/') : undefined;
 ---
 
 {hotlines.length > 0 && (
@@ -43,10 +43,10 @@ const more = routeExists('/offices/') ? localizedPath(lang, '/offices/') : undef
         </h2>
         {more && (
           <a
-            href={`${more}#directory`}
+            href={more}
             class="font-bold text-accent underline decoration-2 underline-offset-[0.3em]"
           >
-            {t(lang, 'home.hotlines.more')}
+            {t(lang, 'page.hotlines')}
           </a>
         )}
       </div>

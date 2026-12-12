@@ -1,0 +1,200 @@
+---
+import PageHero from '../PageHero.astro';
+import RecordFilters from '../RecordFilters.astro';
+import Base from '../../layouts/Base.astro';
+import { lgu } from '../../config/lgu';
+import { locales, type Lang } from '../../i18n/locales';
+import { t } from '../../i18n/ui';
+import { listCivicRecords } from '../../lib/civic-data';
+import { listLegislation } from '../../lib/data';
+import { formatDate, isoDate } from '../../lib/guide';
+import { pdfCitation } from '../../lib/pdf-citation';
+import { localizedPath } from '../../lib/routes';
+import { reportUrlFor } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+  kind: 'council' | 'procurement';
+}
+
+const { lang, kind } = Astro.props;
+const en = lang === 'en';
+const council = kind === 'council';
+const title = t(lang, `page.${kind}`);
+const descriptions = {
+  council: {
+    en: 'Browse verified excerpts from Palo council sessions and the measures they record. Only the sessions listed here are covered.',
+    fil: 'Tingnan ang mga nasuring sipi ng katitikan ng konseho ng Palo at ang mga ordinansa at resolusyong nakatala rito. Saklaw lamang ang mga sesyong nakalista.',
+  },
+  procurement: {
+    en: 'This index starts with one historical municipal bid notice from PhilGEPS. Check PhilGEPS for current opportunities and separate award notices.',
+    fil: 'Nagsisimula ang indeks na ito sa isang dating abiso ng bidding ng munisipalidad mula sa PhilGEPS. Tingnan ang PhilGEPS para sa mga bukas na bid at hiwalay na abiso ng award.',
+  },
+};
+const lead = descriptions[kind][lang];
+const records = (await listCivicRecords()).filter((record) => record.kind === kind);
+const legislation = council ? await listLegislation({ includeSamples: false }) : [];
+const legislationPath = localizedPath(lang, '/legislation/');
+const transparencyPath = localizedPath(lang, '/transparency/');
+const pageUrl = new URL(Astro.url.pathname, lgu.siteUrl);
+const years = [...new Set(records.map(({ date }) => date.slice(0, 4)))];
+const monthFormat = new Intl.DateTimeFormat(locales[lang].dateLocale, {
+  year: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+});
+const statusLabels = {
+  awarded: { en: 'Awarded', fil: 'Naigawad na' },
+  closed: { en: 'Closed', fil: 'Sarado na' },
+  open: { en: 'Open', fil: 'Bukas' },
+  cancelled: { en: 'Cancelled', fil: 'Kinansela' },
+};
+---
+
+<Base {title} {lang} description={lead} width="full">
+  <PageHero id={`${kind}:title`} {title} {lead}>
+    <a
+      href={council ? legislationPath : `${transparencyPath}#transparency-philgeps`}
+      class="mt-4 inline-flex min-h-11 items-center font-semibold text-accent underline"
+    >
+      {council ? t(lang, 'page.legislation') : t(lang, 'transparency.philgeps.title')}
+    </a>
+  </PageHero>
+  <div class="wrap pb-section" data-record-index>
+    {records.length ? (
+      <RecordFilters
+        id={kind}
+        countLabel={t(lang, 'legislation.count')}
+        emptyLabel={t(lang, 'legislation.noMatch')}
+        facets={[
+          {
+            field: 'year',
+            label: en ? 'Year' : 'Taon',
+            all: en ? 'All years' : 'Lahat ng taon',
+            options: years.map((year) => ({ value: year, label: year })),
+          },
+        ]}
+      />
+    ) : (
+      <p>{t(lang, 'legislation.empty')}</p>
+    )}
+    <div class="grid max-w-4xl gap-4">
+      {records.map((record) => {
+        const original = pdfCitation(record.source, record.source_pages).href;
+        const date =
+          record.kind === 'council'
+            ? formatDate(new Date(record.date), lang)
+            : monthFormat.format(new Date(`${record.date}-01`));
+        const recordTitle =
+          record.kind === 'council'
+            ? en
+              ? `Council session on ${date}`
+              : `Sesyon ng konseho noong ${date}`
+            : en
+              ? `PhilGEPS bid notice ${record.reference}`
+              : `Abiso ng bid sa PhilGEPS ${record.reference}`;
+        const correction = reportUrlFor({
+          title: recordTitle,
+          url: new URL(`#${record.id}`, pageUrl).href,
+          source: original,
+        });
+        const measures =
+          record.kind === 'council'
+            ? legislation.filter((measure) => measure.session_date === record.date)
+            : [];
+        return (
+          <article
+            id={record.id}
+            aria-labelledby={`${kind}:record:${record.id}`}
+            class="scroll-mt-28 border border-edge bg-surface p-5"
+            data-record
+            data-year={record.date.slice(0, 4)}
+          >
+            <h2 id={`${kind}:record:${record.id}`} class="text-xl tracking-title">
+              {record.kind === 'council' ? <time datetime={record.date}>{date}</time> : recordTitle}
+            </h2>
+            {record.kind === 'procurement' && (
+              <>
+                <p class="mt-2">{record.description[lang]}</p>
+                <dl class="mt-3 grid gap-2 text-sm">
+                  <div>
+                    <dt class="font-semibold">{en ? 'Procuring entity' : 'Ahensiyang bumibili'}</dt>
+                    <dd lang="en">{record.buyer}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold">
+                      {en ? 'Notice published' : 'Inilathala ang abiso'}
+                    </dt>
+                    <dd>
+                      <time datetime={record.date}>{date}</time>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="font-semibold">
+                      {en ? 'Status shown on the bid notice' : 'Katayuan sa abiso ng bid'}
+                    </dt>
+                    <dd>{statusLabels[record.notice_status][lang]}</dd>
+                  </div>
+                </dl>
+              </>
+            )}
+            <p class="mt-3 text-sm text-fg-soft">
+              {t(lang, 'transparency.checked')}{' '}
+              <time datetime={isoDate(record.last_verified)}>
+                {formatDate(record.last_verified, lang)}
+              </time>
+            </p>
+            <div class="mt-2 flex flex-wrap gap-x-5">
+              <a
+                href={original}
+                rel="external"
+                class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+              >
+                {record.kind === 'council'
+                  ? en
+                    ? 'Open minutes excerpt (PDF)'
+                    : 'Buksan ang sipi ng katitikan (PDF)'
+                  : en
+                    ? 'Open the original PhilGEPS notice'
+                    : 'Buksan ang orihinal na abiso sa PhilGEPS'}
+              </a>
+              <a href={`#${record.id}`} class="inline-flex min-h-11 items-center text-sm underline">
+                {en ? 'Link to this record' : 'Link sa talang ito'}
+              </a>
+              <a
+                href={correction}
+                class="inline-flex min-h-11 items-center text-sm text-fg-soft underline"
+              >
+                {t(lang, 'legislation.correction')}
+              </a>
+            </div>
+            {measures.length > 0 && (
+              <>
+                <h3 class="mt-4 font-bold">
+                  {en ? 'Published measures' : 'Mga inilathalang ordinansa at resolusyon'}
+                </h3>
+                <ul class="mt-1 divide-y divide-edge">
+                  {measures.map((measure) => (
+                    <li>
+                      <a
+                        href={`${legislationPath}#${measure.id}`}
+                        class="block py-3 text-accent underline"
+                      >
+                        <span class="font-semibold">
+                          {t(lang, `legislation.${measure.kind}.number`)} {measure.number}
+                        </span>
+                        <span class="block" lang="en">
+                          {measure.title}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</Base>

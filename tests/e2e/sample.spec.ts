@@ -283,7 +283,7 @@ test('a long guide still prints the four questions and the source', async ({ pag
       if (!list || !first) throw new Error(`#${listId} has no row to copy`);
       for (let i = 1; i <= count; i += 1) {
         const row = first.cloneNode(true) as HTMLElement;
-        const name = row.querySelector('p');
+        const name = row.querySelector('label > span, p');
         if (!name) throw new Error(`#${listId} row has no text to replace`);
         name.textContent = `${label} ${i} (fictional)`;
         list.appendChild(row);

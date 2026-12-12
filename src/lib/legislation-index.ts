@@ -34,6 +34,7 @@ export function legislationIndex(
           if (!group) return [];
           return [
             {
+              kind,
               headingId: `legislation:kind:${year}:${kind}`,
               title: t(lang, `legislation.${kind}.title`),
               records: group.map((record) => {

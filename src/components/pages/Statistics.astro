@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import PageLinks from '../PageLinks.astro';
+import SourceNote from '../SourceNote.astro';
+import NotStated from '../guide/NotStated.astro';
+import { lgu } from '../../config/lgu';
+import { exploreText } from '../../i18n/explore';
+import { t, type Lang } from '../../i18n/ui';
+import { listBarangays } from '../../lib/data';
+import { barangayCensus } from '../../lib/barangay-census';
+import { localePath } from '../../lib/routes';
+import { census, formatNumber } from '../../lib/site-facts';
+import { reportUrlFor } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = exploreText(lang);
+const barangays = (await listBarangays()).filter(
+  (barangay) => barangay.census_year === census.year || barangay.population === null,
+);
+const sources = [
+  ...new Map(
+    barangays
+      .filter((barangay) => barangay.census_year === census.year)
+      .map((barangay) => [barangay.source, barangay]),
+  ).values(),
+];
+const { total, reconciliation } = barangayCensus(barangays, census);
+const reconciliationText = {
+  incomplete: copy.censusIncomplete,
+  matches: copy.censusMatches,
+  mismatch: copy.censusMismatch,
+}[reconciliation];
+const maxPopulation = Math.max(
+  1,
+  ...barangays.flatMap(({ population }) => (population === null ? [] : [population])),
+);
+const report = reportUrlFor({
+  title: copy.statistics,
+  url: Astro.url.href,
+  source: sources[0]?.source,
+});
+---
+
+<Base
+  title={copy.statistics}
+  description={copy.statisticsIntro}
+  lang={lang}
+  report={report}
+  width="full"
+  searchable
+>
+  <PageHero id="statistics-title" title={copy.statistics} lead={copy.statisticsIntro}>
+    <PageLinks
+      label={t(lang, 'nav.onPage')}
+      links={[{ href: localePath(lang, '/barangays/'), label: copy.barangays }]}
+    />
+  </PageHero>
+  <div class="wrap pb-10">
+    <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div class="border border-edge bg-surface p-5 sm:p-6">
+        <dl class="grid gap-4">
+          <div>
+            <dt class="font-bold text-fg-soft">{copy.municipalityTotal}</dt>
+            <dd class="font-display text-4xl font-extrabold tracking-display text-accent tabular-nums">
+              {formatNumber(census.population)}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-bold text-fg-soft">{copy.referenceDate}</dt>
+            <dd>{census.referenceDate[lang]}</dd>
+          </div>
+          <div>
+            <dt class="text-sm font-bold text-fg-soft">{copy.geographicCoverage}</dt>
+            <dd>
+              {lgu.name}, {lgu.province} · {census.barangays} {copy.barangays.toLocaleLowerCase()}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm font-bold text-fg-soft">{copy.censusEdition}</dt>
+            <dd lang="en">{census.source}</dd>
+          </div>
+          {total !== null && (
+            <div>
+              <dt class="text-sm font-bold text-fg-soft">{copy.barangayTotal}</dt>
+              <dd class="tabular-nums">{formatNumber(total)}</dd>
+            </div>
+          )}
+        </dl>
+        <p class="mt-4 border-t border-edge pt-4 text-sm text-fg-soft">{reconciliationText}</p>
+        {sources.map((source) => (
+          <SourceNote
+            lang={lang}
+            source={source.source}
+            pages={source.source_pages}
+            lastVerified={source.last_verified}
+          />
+        ))}
+      </div>
+      {barangays.length > 0 && (
+        <table class="w-full border-y border-edge text-left">
+          <caption class="pb-3 text-left text-xl font-bold tracking-title">
+            {copy.population} ({census.year})
+          </caption>
+          <thead class="bg-canvas-alt">
+            <tr>
+              <th scope="col" class="px-3 py-2.5">
+                {t(lang, 'about.brgy.name')}
+              </th>
+              <th scope="col" class="px-3 py-2.5 text-right">
+                {copy.population}
+              </th>
+              <td aria-hidden="true" class="w-[30%]"></td>
+            </tr>
+          </thead>
+          <tbody>
+            {barangays.map((barangay) => (
+              <tr class="border-t border-edge">
+                <th scope="row" class="px-3 py-2.5 font-semibold">
+                  {barangay.name}
+                </th>
+                <td class="px-3 py-2.5 text-right tabular-nums">
+                  {barangay.population === null ? (
+                    <NotStated lang={lang} />
+                  ) : (
+                    formatNumber(barangay.population)
+                  )}
+                </td>
+                <td aria-hidden="true" class="pr-3">
+                  {barangay.population !== null && (
+                    <span
+                      class="block h-2 bg-accent"
+                      style={`width: ${(barangay.population / maxPopulation) * 100}%`}
+                    />
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  </div>
+</Base>

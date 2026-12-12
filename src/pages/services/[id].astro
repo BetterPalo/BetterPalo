@@ -5,7 +5,6 @@ import { guideStaticPaths, type GuidePageProps } from '../../lib/guide-pages';
 export const getStaticPaths = () => guideStaticPaths('en');
 
 type Props = GuidePageProps;
-const { service, officePhone } = Astro.props;
 ---
 
-<ServiceGuide lang="en" service={service} officePhone={officePhone} />
+<ServiceGuide lang="en" {...Astro.props} />

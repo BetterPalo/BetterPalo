@@ -23,6 +23,17 @@
         ]
       },
       {
+        "group": "Release specifications",
+        "pages": [
+          "specs/index",
+          "specs/readiness",
+          "specs/explore-palo",
+          "specs/resident-services",
+          "specs/civic-information",
+          "specs/implementation"
+        ]
+      },
+      {
         "group": "Maintainers",
         "pages": ["maintainers", "labels"]
       },

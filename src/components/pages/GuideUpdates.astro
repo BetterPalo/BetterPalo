@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceNote from '../SourceNote.astro';
+import { listServices } from '../../lib/data';
+import { formatDate, isoDate } from '../../lib/guide';
+import { guidePath, localizedPath } from '../../lib/routes';
+import { t, type Lang } from '../../i18n/ui';
+interface Props {
+  lang: Lang;
+  changes: boolean;
+}
+const { lang, changes } = Astro.props;
+const en = lang === 'en';
+const title = t(lang, changes ? 'page.changelog' : 'page.updates');
+const guides = await listServices();
+const entries = guides
+  .flatMap((guide) => {
+    const date = changes ? guide.updated : guide.last_verified;
+    return date ? [{ guide, date }] : [];
+  })
+  .sort((a, b) => b.date.getTime() - a.date.getTime());
+const lead = changes
+  ? en
+    ? 'The latest recorded change to each guide. A review alone does not mean the requirements changed.'
+    : 'Pinakahuling nakatalang pagbabago sa bawat gabay. Hindi lahat ng pagsusuri ay may pagbabago sa mga kailangan.'
+  : en
+    ? 'See when each guide was last checked against its source. These dates are separate from dates when rules took effect.'
+    : 'Tingnan kung kailan huling inihambing ang bawat gabay sa sanggunian nito. Iba ito sa petsa ng bisa ng panuntunan.';
+---
+
+<Base {lang} {title} description={lead}>
+  <h1 class="text-4xl tracking-headline">{title}</h1>
+  <p class="my-4 max-w-prose">{lead}</p>
+  <a
+    class="font-bold text-accent underline"
+    href={localizedPath(lang, changes ? '/updates/' : '/changelog/')}
+  >
+    {t(lang, changes ? 'page.updates' : 'page.changelog')}
+  </a>
+  {!entries.length && (
+    <p class="mt-6">
+      {en
+        ? 'No changes have been recorded for the published guides.'
+        : 'Wala pang nakatalang pagbabago sa mga nailathalang gabay.'}
+    </p>
+  )}
+  <ul class="mt-6 divide-y divide-edge border-t border-edge">
+    {entries.map(({ guide, date }) => (
+      <li class="py-5" id={guide.id}>
+        <time datetime={isoDate(date)} class="text-sm text-fg-soft">
+          {formatDate(date, lang)}
+        </time>
+        <h2 class="mt-1 text-lg">
+          <a class="text-accent underline" lang="en" href={guidePath(lang, guide)}>
+            {guide.name}
+          </a>
+        </h2>
+        {changes && guide.update_note && <p lang="en">{guide.update_note}</p>}
+        {changes && guide.effective_date && (
+          <p>
+            {en ? 'Effective date' : 'Petsa ng bisa'} · {formatDate(guide.effective_date, lang)}
+          </p>
+        )}
+        {changes && (
+          <SourceNote
+            {lang}
+            source={guide.source}
+            pages={guide.source_pages}
+            lastVerified={guide.last_verified}
+          />
+        )}
+      </li>
+    ))}
+  </ul>
+</Base>

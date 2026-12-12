@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { REPO_URL } from '../../lib/site';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const sections = en
+  ? [
+      [
+        'Visiting this site',
+        'Cloudflare hosts these pages and receives your IP address, the requested URL and browser information. We have no confirmed retention period for hosting logs. The site code sets no advertising cookies and includes no analytics tracker.',
+      ],
+      [
+        'Search',
+        'Pagefind searches in your browser. Search words can appear in the page address, browser history and links you share. Opening an address with a search term sends that address to the host. Keep personal details out of searches.',
+      ],
+      [
+        'Offline guides',
+        'When offline reading is enabled, this browser can keep up to 30 visited pages for up to 30 days, along with files needed to display them. Clear site data in your browser to remove saved copies.',
+      ],
+      [
+        'Maps and links',
+        'An external map provider receives connection details when you load its map. Other sites receive requests when you follow their links. This site does not request your device location.',
+      ],
+      [
+        'Corrections',
+        'The correction link opens GitHub with page details. Submitted issues are public. Omit names, phone numbers, IDs and private documents. Contact the maintainers through the project repository.',
+      ],
+    ]
+  : [
+      [
+        'Pagbisita sa site',
+        'Nasa Cloudflare ang mga pahina. Natatanggap nito ang iyong IP address, URL at impormasyon ng browser. Hindi pa kumpirmado kung gaano katagal iniimbak ang mga log. Walang tracking para sa analytics o cookies para sa patalastas sa code ng site.',
+      ],
+      [
+        'Paghahanap',
+        'Sa browser mo naghahanap ang Pagefind. Maaaring lumabas ang hinanap mo sa URL, kasaysayan ng browser at mga link na ibinabahagi mo. Kapag binuksan ang link, natatanggap ng host ang URL. Huwag maghanap gamit ang personal na detalye.',
+      ],
+      [
+        'Mga gabay offline',
+        'Kapag nakabukas ang pagbasa offline, maaaring magtago ang browser ng hanggang 30 binisitang pahina nang hanggang 30 araw, kasama ang mga file para maipakita ang mga ito. Burahin ang data ng site sa browser para alisin ang mga kopya.',
+      ],
+      [
+        'Mapa at mga link',
+        'Kapag nag-load ka ng mapa, nakatatanggap ang provider ng detalye ng koneksiyon. Kapag sumunod ka sa link, matatanggap ng ibang site ang kahilingan mo. Hindi hinihingi ng site na ito ang lokasyon ng device mo.',
+      ],
+      [
+        'Mga pagwawasto',
+        'Binubuksan ng link ang GitHub kasama ang detalye ng pahina. Pampubliko ang mga ipinapasang ulat. Huwag isama ang pangalan, numero ng telepono, ID o pribadong dokumento. Makipag-ugnayan sa mga tagapangasiwa sa GitHub.',
+      ],
+    ];
+---
+
+<Base lang={lang} title={t(lang, 'page.privacy')}>
+  <h1 class="text-4xl tracking-headline">{t(lang, 'page.privacy')}</h1>
+  {sections.map(([title, body]) => (
+    <section class="mt-8">
+      <h2 class="text-xl">{title}</h2>
+      <p class="mt-2 max-w-prose text-fg-soft">{body}</p>
+    </section>
+  ))}
+  <a class="mt-5 inline-block font-bold text-accent underline" href={REPO_URL} rel="external">
+    {t(lang, 'site.name')} · GitHub
+  </a>
+</Base>

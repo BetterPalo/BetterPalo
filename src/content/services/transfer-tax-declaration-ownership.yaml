@@ -1,0 +1,119 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: transfer-tax-declaration-ownership
+name: Transfer of Ownership of Tax Declaration
+category: property
+office: Office of the Municipal Assessor
+classification: highly_technical
+transaction_type: G2C – government to the transacting public
+description: Transfer a tax declaration for titled or untitled property using a duly registered
+  deed of conveyance.
+eligibility: Citizens who have property in Palo.
+requirements:
+  - document: Letter Request
+    copies: 2
+    form: original
+    where_to_get: Applicant
+    conditions: null
+  - document: Tax Clearance for the current year (1 original and 1 photocopy)
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+  - document: Transfer Fee Certification (1 original and 1 photocopy)
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+  - document: Duly registered Deed of Conveyance (2 certified electronic copies)
+    copies: null
+    form: null
+    where_to_get: Registry of Deeds
+    conditions: null
+  - document: Certificate of Title (2 certified electronic copies)
+    copies: null
+    form: null
+    where_to_get: Registry of Deeds
+    conditions: null
+  - document: Approved Subdivision Plan (2 blueprint copies)
+    copies: null
+    form: null
+    where_to_get: Department of Environment and Natural Resources (DENR)
+    conditions: For a portion sold only
+  - document: Special Power of Attorney or Authorization (2 originals or 2 certified copies)
+    copies: null
+    form: null
+    where_to_get: Citizen or client represented
+    conditions: null
+  - document: Certificate Authorizing Registration (1 original and 1 clear photocopy)
+    copies: null
+    form: null
+    where_to_get: Bureau of Internal Revenue (BIR)
+    conditions: null
+  - document: Government-issued ID of the person represented or the representative
+    copies: 2
+    form: photocopy
+    where_to_get: Issuing agency
+    conditions: null
+  - document: Current-year Community Tax Certificate
+    copies: 1
+    form: photocopy
+    where_to_get: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+  - document: Notarized Sworn Statement
+    copies: 3
+    form: null
+    where_to_get: Municipal Assessor’s Office for the form, lawyer for notarization
+    conditions: Required under sections 202 and 203 of RA No. 7160
+  - document: Verification Fee
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Fill out the request slip at the front desk, complete the forms, and sign.
+    office_action: Check the documents, encode the transaction for the declared owner’s signature,
+      and recommend approval by the Provincial Assessor.
+    responsible: Office of the Municipal Assessor
+    max_time: 20 minutes
+  - step: 2
+    applicant_action: Wait for assessment and approval.
+    office_action: Prepare the declaration and supporting assessment records, assign the assessment
+      number, and send the documents to the Provincial Assessor for approval.
+    responsible: Office of the Municipal Assessor and Provincial Assessor
+    max_time: 30 minutes for preparation and 15 days for provincial approval
+  - step: 3
+    applicant_action: Receive the owner’s copy of the approved Tax Declaration.
+    office_action: Release the owner’s copy.
+    responsible: Office of the Municipal Assessor
+    max_time: 2 minutes
+fees:
+  - amount: ₱100.00
+    purpose: Verification fee
+    where_to_pay: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+    basis: null
+  - amount: null
+    purpose: Assessment charge listed in the Charter
+    where_to_pay: Office of the Municipal Treasurer (Windows 1 to 4)
+    conditions: null
+    basis: AV x 1% x 1 year x 2 (Basic & Special Educational Fund)
+processing_time: 15 days and 52 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Assessor
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: null
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 64–66, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

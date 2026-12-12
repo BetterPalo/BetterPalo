@@ -10,11 +10,12 @@ import type { Service } from '../../lib/data';
 
 interface Props {
   lang: Lang;
+  contentLang: Lang;
   service: Service;
 }
 
-const { lang, service } = Astro.props;
-const dataLang = lang === 'en' ? undefined : 'en';
+const { lang, contentLang, service } = Astro.props;
+const dataLang = lang === contentLang ? undefined : contentLang;
 // RA 11032 classification as a UI label (translated through t()), not source text.
 const classificationKey = {
   simple: 'guide.classification.simple',

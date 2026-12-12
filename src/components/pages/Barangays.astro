@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import PageLinks from '../PageLinks.astro';
+import SourceNote from '../SourceNote.astro';
+import NotStated from '../guide/NotStated.astro';
+import { lgu } from '../../config/lgu';
+import { exploreText } from '../../i18n/explore';
+import { t, type Lang } from '../../i18n/ui';
+import { listBarangays } from '../../lib/data';
+import { pdfCitation } from '../../lib/pdf-citation';
+import { localePath } from '../../lib/routes';
+import { formatNumber } from '../../lib/site-facts';
+import { reportUrlFor } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = exploreText(lang);
+const barangays = await listBarangays();
+const sources = [...new Map(barangays.map((barangay) => [barangay.source, barangay])).values()];
+const report = reportUrlFor({
+  title: copy.barangays,
+  url: Astro.url.href,
+  source: sources[0]?.source,
+});
+---
+
+<Base
+  title={copy.barangays}
+  description={copy.barangaysIntro}
+  lang={lang}
+  report={report}
+  width="full"
+  searchable
+>
+  <PageHero id="barangays-title" title={copy.barangays} lead={copy.barangaysIntro}>
+    <PageLinks
+      label={t(lang, 'nav.onPage')}
+      links={[
+        { href: localePath(lang, '/statistics/'), label: copy.statistics },
+        { href: `${localePath(lang, '/map/')}#barangay-boundaries`, label: copy.locator },
+      ]}
+    />
+  </PageHero>
+  <div class="wrap pb-10">
+    {barangays.length === 0 ? (
+      <p>{copy.barangaysEmpty}</p>
+    ) : (
+      <div data-barangay-directory>
+        <div data-barangay-controls hidden class="mb-5">
+          <label for="barangay-search" class="block text-sm font-bold">
+            {copy.name}
+          </label>
+          <input
+            id="barangay-search"
+            type="search"
+            class="mt-1 min-h-11 w-full max-w-96 border border-edge bg-surface px-3"
+          />
+        </div>
+        <p data-barangay-empty hidden role="status" class="mb-4 text-fg-soft">
+          {copy.emptyResults}
+        </p>
+        <table class="w-full border-y border-edge text-left">
+          <thead class="bg-canvas-alt">
+            <tr>
+              <th scope="col" class="px-3 py-2.5">
+                {t(lang, 'about.brgy.name')}
+              </th>
+              <th scope="col" class="px-3 py-2.5 text-right">
+                {copy.population}
+              </th>
+              <th scope="col">
+                <span class="sr-only">{copy.report}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {barangays.map((barangay) => (
+              <tr
+                id={`barangay-${barangay.id}`}
+                data-name={barangay.name}
+                class="border-t border-edge target:bg-canvas-alt"
+              >
+                <th scope="row" class="p-3 font-semibold">
+                  <a
+                    class="text-accent underline"
+                    href={localePath(lang, `/barangays/${barangay.id}/`)}
+                  >
+                    {barangay.name}
+                  </a>
+                </th>
+                <td class="p-3 text-right tabular-nums">
+                  {barangay.population !== null ? (
+                    <>
+                      {formatNumber(barangay.population)}{' '}
+                      <span class="text-sm text-fg-soft">({barangay.census_year})</span>
+                    </>
+                  ) : (
+                    <NotStated lang={lang} />
+                  )}
+                </td>
+                <td class="w-1 pr-3 text-right" aria-label={copy.report}>
+                  <a
+                    href={reportUrlFor({
+                      title: barangay.name,
+                      url: new URL(
+                        `${localePath(lang, '/barangays/')}#barangay-${barangay.id}`,
+                        lgu.siteUrl,
+                      ).href,
+                      source: pdfCitation(barangay.source, barangay.source_pages).href,
+                    })}
+                    class="inline-flex min-h-11 items-center text-sm text-accent underline"
+                  >
+                    {copy.report}
+                    <span class="sr-only"> {barangay.name}</span>
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {sources.map((source) => (
+          <SourceNote
+            lang={lang}
+            source={source.source}
+            pages={source.source_pages}
+            lastVerified={source.last_verified}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</Base>
+
+<script>
+  const directory = document.querySelector('[data-barangay-directory]');
+  const search = directory?.querySelector<HTMLInputElement>('input');
+  const controls = directory?.querySelector<HTMLElement>('[data-barangay-controls]');
+  const empty = directory?.querySelector<HTMLElement>('[data-barangay-empty]');
+  if (directory && search && controls && empty) {
+    const rows = [...directory.querySelectorAll<HTMLElement>('[data-name]')];
+    controls.hidden = false;
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      for (const row of rows) row.hidden = !row.dataset.name?.toLocaleLowerCase().includes(query);
+      empty.hidden = rows.some((row) => !row.hidden);
+    });
+  }
+</script>

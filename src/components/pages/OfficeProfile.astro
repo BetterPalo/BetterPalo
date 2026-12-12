@@ -1,0 +1,171 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import SourceNote from '../SourceNote.astro';
+import NotStated from '../guide/NotStated.astro';
+import LocationDetails from '../explore/LocationDetails.astro';
+import { exploreText } from '../../i18n/explore';
+import { t, type Lang } from '../../i18n/ui';
+import { listExplore } from '../../lib/explore-data';
+import { guidePath, localePath } from '../../lib/routes';
+import { reportUrlFor } from '../../lib/site';
+import { pdfCitation } from '../../lib/pdf-citation';
+import { telHref } from '../../lib/guide';
+import { isPublished } from '../../lib/publishing';
+import { officeDetailFields } from '../../lib/schemas/office';
+
+interface Props {
+  lang: Lang;
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+const copy = exploreText(lang);
+const { directory, locator } = await listExplore();
+const entry = directory.offices.find(({ office }) => office.id === id);
+if (!entry) throw new Error(`Missing published office "${id}".`);
+const { office, guides } = entry;
+const location = locator.get(office.location_id);
+const details = officeDetailFields.flatMap((key) => {
+  const field = office.details[key];
+  return field && isPublished(field) ? [{ key, field }] : [];
+});
+const report = reportUrlFor({
+  title: office.name,
+  url: Astro.url.href,
+  source: pdfCitation(office.source, office.source_pages).href,
+});
+---
+
+<Base
+  title={office.name}
+  lang={lang}
+  description={office.description ?? copy.officeDetails}
+  report={report}
+  width="full"
+  searchable
+>
+  <PageHero id="office-title" title={office.name} titleLang="en" lead={copy.officeDetails}>
+    <a
+      class="mt-3 inline-flex min-h-11 items-center font-bold text-accent underline"
+      href={`${localePath(lang, '/offices/')}#office-${office.id}`}
+    >
+      {copy.officeDirectory}
+    </a>
+  </PageHero>
+  <div class="wrap grid items-start gap-6 pb-10 min-[50rem]:grid-cols-2">
+    <section
+      class="border border-edge bg-surface p-5 sm:p-6"
+      aria-labelledby="office-profile-details"
+    >
+      <h2 id="office-profile-details" class="text-2xl tracking-title">
+        {copy.officePurpose}
+      </h2>
+      {lang !== 'en' && <p class="mt-2 text-sm font-bold text-fg-soft">{copy.officeLanguage}</p>}
+      <p class="mt-3 text-fg-soft">
+        {office.description ? (
+          <span lang="en">{office.description}</span>
+        ) : (
+          <NotStated lang={lang} />
+        )}
+      </p>
+      <SourceNote
+        lang={lang}
+        source={office.source}
+        pages={office.source_pages}
+        lastVerified={office.last_verified}
+      />
+      {(office.phone || details.length > 0) && (
+        <div class="mt-6 border-t border-edge pt-5">
+          <h3 class="text-xl tracking-title">{copy.contact}</h3>
+          <dl class="mt-3 grid gap-4">
+            {office.phone && (
+              <div>
+                <dt class="text-sm font-bold text-fg-soft">{t(lang, 'offices.phone')}</dt>
+                <dd>
+                  <a
+                    href={telHref(office.phone)}
+                    class="inline-flex min-h-11 items-center font-bold text-accent underline"
+                  >
+                    {office.phone}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {details.map(({ key, field }) => (
+              <div>
+                <dt class="text-sm font-bold text-fg-soft">{copy[key]}</dt>
+                <dd>
+                  {key === 'email' ? (
+                    <a href={`mailto:${field.value}`} class="text-accent underline wrap-anywhere">
+                      {field.value}
+                    </a>
+                  ) : (
+                    <span lang="en">{field.value}</span>
+                  )}
+                  <SourceNote
+                    lang={lang}
+                    source={field.source}
+                    pages={field.source_pages}
+                    lastVerified={field.last_verified}
+                  />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+    </section>
+    <div class="grid gap-6">
+      <section
+        class="border border-edge bg-surface p-5 sm:p-6"
+        aria-labelledby="office-profile-location"
+      >
+        <h2 id="office-profile-location" class="text-2xl tracking-title">
+          {copy.location}
+        </h2>
+        {location ? (
+          <>
+            <p class="mt-3 font-semibold" lang="en">
+              {location.name}
+            </p>
+            <LocationDetails lang={lang} location={location} />
+            <div>
+              <a
+                class="mt-2 inline-flex min-h-11 items-center font-bold text-accent underline"
+                href={`${localePath(lang, '/map/')}#location-${location.id}`}
+              >
+                {copy.locationLink}
+              </a>
+            </div>
+          </>
+        ) : (
+          <p class="mt-3 text-fg-soft">{copy.officeNoLocation}</p>
+        )}
+      </section>
+      {guides.length > 0 && (
+        <section
+          class="border border-edge bg-surface p-5 sm:p-6"
+          aria-labelledby="office-profile-services"
+        >
+          <h2 id="office-profile-services" class="text-2xl tracking-title">
+            {copy.services}
+          </h2>
+          <ul class="mt-2 divide-y divide-edge">
+            {guides.map((service) => (
+              <li>
+                <a
+                  href={guidePath(lang, service)}
+                  class="inline-flex min-h-11 items-center py-2 font-semibold text-accent underline"
+                  lang="en"
+                >
+                  {service.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
+</Base>

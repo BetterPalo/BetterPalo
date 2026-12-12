@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { serviceSchema } from '../../src/lib/schemas/service';
 import { isPublishable } from '../../src/lib/publishing';
+import { guideSourceRevision, localizeGuide } from '../../src/lib/guide-translation';
 
 const template = parse(readFileSync('src/content/services/_template.yaml', 'utf8'));
 
@@ -126,5 +127,98 @@ describe('isPublishable', () => {
 
   it('returns true for a verified service with full provenance', () => {
     expect(isPublishable(serviceSchema.parse(verifiedService))).toBe(true);
+  });
+});
+
+describe('related guides', () => {
+  it('rejects self-links and repeated destinations', () => {
+    const related = ['cedula', 'business-permit', 'business-permit'];
+    expect(issuePaths({ ...verifiedService, related })).toEqual([
+      ['related', 0],
+      ['related', 2],
+    ]);
+  });
+
+  it('accepts stable IDs before the related guides are published', () => {
+    expect(serviceSchema.parse({ ...verifiedService, related: ['future-guide'] }).related).toEqual([
+      'future-guide',
+    ]);
+  });
+});
+
+describe('guide translation', () => {
+  const original = serviceSchema.parse({
+    ...verifiedService,
+    requirements: [{ document: 'Identification card', copies: 1, form: 'original' }],
+    fees: [{ amount: 'PHP 50.00' }],
+  });
+  const filipino = {
+    source_revision: guideSourceRevision(original),
+    reviewed_by: 'Fixture reviewer',
+    reviewed_on: '2026-04-01',
+    text: {
+      ...original,
+      name: 'Sertipiko ng Buwis sa Komunidad',
+      office: 'Tanggapan ng Ingat-Yaman ng Munisipyo',
+      description: 'Sertipiko para sa mga residente at negosyo.',
+      requirements: [{ ...original.requirements[0], document: 'Kard ng pagkakakilanlan' }],
+    },
+  };
+
+  function published(input: unknown) {
+    const guide = serviceSchema.parse(input);
+    if (!isPublishable(guide)) throw new Error('Expected a published guide');
+    return guide;
+  }
+
+  it('uses a current review only for Filipino and preserves it after a provenance-only recheck', () => {
+    const guide = published({ ...original, last_verified: '2026-05-01', filipino });
+    const localized = localizeGuide('fil', guide);
+    expect(localized).toMatchObject({
+      contentLang: 'fil',
+      translation: 'reviewed',
+      guide: {
+        id: 'cedula',
+        name: 'Sertipiko ng Buwis sa Komunidad',
+        requirements: [{ document: 'Kard ng pagkakakilanlan', copies: 1, form: 'original' }],
+      },
+    });
+    expect(localizeGuide('en', guide).guide.name).toBe(verifiedService.name);
+  });
+
+  it('presents the current English facts when a fee or source edition changes', () => {
+    const changed = [{ fees: [{ amount: 'PHP 70.00' }] }, { edition: 'Citizens Charter 2027' }];
+    for (const facts of changed) {
+      const guide = published({ ...original, ...facts, filipino });
+      expect(localizeGuide('fil', guide)).toEqual({
+        guide,
+        contentLang: 'en',
+        translation: 'stale',
+      });
+    }
+  });
+
+  it('uses English for a Filipino guide with no review', () => {
+    const guide = published(original);
+    expect(localizeGuide('fil', guide)).toEqual({
+      guide,
+      contentLang: 'en',
+      translation: 'untranslated',
+    });
+  });
+
+  it('rejects changed copy counts and changed fees in a current translation', () => {
+    const changed = [
+      { fees: [{ amount: 'PHP 70.00' }] },
+      { requirements: [{ ...filipino.text.requirements[0], copies: 2 }] },
+    ];
+    for (const facts of changed) {
+      expect(
+        issuePaths({
+          ...original,
+          filipino: { ...filipino, text: { ...filipino.text, ...facts } },
+        }),
+      ).toEqual([['filipino', 'text']]);
+    }
   });
 });

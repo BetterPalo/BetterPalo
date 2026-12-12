@@ -10,12 +10,13 @@ import { telHref } from '../../lib/guide';
 
 interface Props {
   lang: Lang;
+  contentLang: Lang;
   service: Service;
   officePhone: string | null;
 }
 
-const { lang, service, officePhone } = Astro.props;
-const dataLang = lang === 'en' ? undefined : 'en';
+const { lang, contentLang, service, officePhone } = Astro.props;
+const dataLang = lang === contentLang ? undefined : contentLang;
 
 const formKey = {
   original: 'guide.req.form.original',
@@ -97,10 +98,15 @@ const whereHasMissing = walkIns.length === 0 || walkIns.some((c) => c.location =
           <ul id="guide-bring-list" class="mt-4 grid gap-3">
             {service.requirements.map((r) => (
               <li class="border-t border-edge pt-3">
-                <p class="font-bold" lang={dataLang}>
-                  {r.document}
-                </p>
-                <dl class="mt-1 grid gap-1 text-sm">
+                <label class="flex min-h-11 cursor-pointer items-start gap-3 font-bold print:min-h-0">
+                  <input
+                    type="checkbox"
+                    autocomplete="off"
+                    class="mt-1 size-5 shrink-0 accent-flag"
+                  />
+                  <span lang={dataLang}>{r.document}</span>
+                </label>
+                <dl class="ms-8 mt-1 grid gap-1 text-sm">
                   <GuideField
                     lang={lang}
                     label={t(lang, 'guide.req.copies')}

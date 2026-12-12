@@ -1,0 +1,8 @@
+---
+import BarangayPage from '../../components/pages/BarangayProfile.astro';
+import { barangayPaths, type BarangayProfile } from '../../lib/barangay-pages';
+export const getStaticPaths = barangayPaths;
+type Props = BarangayProfile;
+---
+
+<BarangayPage lang="en" {...Astro.props} />

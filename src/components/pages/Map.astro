@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import PageLinks from '../PageLinks.astro';
+import SourceNote from '../SourceNote.astro';
+import NotStated from '../guide/NotStated.astro';
+import LocationList from '../explore/LocationList.astro';
+import MapControl from '../explore/MapControl.astro';
+import { lgu } from '../../config/lgu';
+import { exploreText } from '../../i18n/explore';
+import { t, type Lang } from '../../i18n/ui';
+import { listBarangays } from '../../lib/data';
+import { listExplore } from '../../lib/explore-data';
+import { localePath } from '../../lib/routes';
+import { census, formatNumber } from '../../lib/site-facts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = exploreText(lang);
+const [{ destinations }, allBarangays] = await Promise.all([listExplore(), listBarangays()]);
+const barangays = allBarangays.filter((barangay) => barangay.census_year === census.year);
+const hasBoundaries = lgu.name === 'Palo' && lgu.province === 'Leyte' && barangays.length === 33;
+const barangaySource = barangays[0];
+const showMap = hasBoundaries || destinations.some(({ location }) => location.pin);
+---
+
+<Base title={copy.locator} description={copy.locatorIntro} lang={lang} width="full" searchable>
+  <PageHero id="locator-title" title={copy.locator} lead={copy.locatorIntro}>
+    <PageLinks
+      label={t(lang, 'nav.onPage')}
+      links={[
+        { href: localePath(lang, '/offices/'), label: copy.officeDirectory },
+        { href: localePath(lang, '/barangays/'), label: copy.barangays },
+        ...(hasBoundaries ? [{ href: '#barangay-boundaries', label: copy.boundaries }] : []),
+      ]}
+    />
+  </PageHero>
+  <div class="wrap pb-12" data-locator>
+    <div class:list={['grid items-start gap-6', showMap && 'min-[54rem]:grid-cols-2']}>
+      {showMap && (
+        <MapControl lang={lang} id="map-panel" boundaries={hasBoundaries} preview={hasBoundaries} />
+      )}
+      <LocationList lang={lang} id="map-panel-list" destinations={destinations} />
+    </div>
+    {hasBoundaries && barangaySource && (
+      <section
+        id="barangay-boundaries"
+        class="mt-8 scroll-mt-24 border-t border-edge pt-6"
+        aria-labelledby="barangay-boundaries-title"
+      >
+        <h2 id="barangay-boundaries-title" class="text-2xl tracking-title">
+          {copy.boundaries}
+        </h2>
+        <p class="mt-2 max-w-prose text-fg-soft">{copy.boundaryNotes}</p>
+        <SourceNote
+          lang={lang}
+          source={barangaySource.source}
+          pages={barangaySource.source_pages}
+          lastVerified={barangaySource.last_verified}
+        />
+        <p class="mt-2 text-fg-soft">
+          {copy.referenceDate} · {census.referenceDate[lang]}
+        </p>
+        <ul class="mt-4 grid gap-x-6 border-t border-edge sm:grid-cols-2 xl:grid-cols-3">
+          {barangays.map((barangay) => {
+            const population =
+              barangay.population === null ? null : formatNumber(barangay.population);
+            return (
+              <li
+                id={`barangay-${barangay.id}`}
+                data-barangay-id={barangay.id}
+                data-barangay-label={
+                  population === null ? barangay.name : `${barangay.name} · ${population}`
+                }
+                class="flex scroll-mt-24 items-center justify-between gap-2 border-b border-edge px-2 target:bg-canvas-alt"
+                tabindex="-1"
+              >
+                <a
+                  href={localePath(lang, `/barangays/${barangay.id}/`)}
+                  class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+                >
+                  {barangay.name}
+                </a>
+                <div class="flex flex-wrap items-center justify-end gap-x-2">
+                  <span class="text-sm tabular-nums">
+                    {population ?? <NotStated lang={lang} />}
+                  </span>
+                  <button
+                    type="button"
+                    data-boundary-select
+                    hidden
+                    class="min-h-11 cursor-pointer text-sm font-semibold text-accent underline"
+                  >
+                    {copy.selectBoundary}
+                    <span class="sr-only"> {barangay.name}</span>
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+  </div>
+</Base>
+
+<script>
+  import '../../lib/locator-client';
+</script>

@@ -47,6 +47,8 @@ export function publishesGuide(lang: Lang, guide: Guide): boolean {
 function pageVariant(lang: Lang, enPath: string, guide?: Guide): string | undefined {
   const candidate = localePath(lang, enPath);
   if (routeExists(candidate)) return candidate;
+  const profile = /^\/(offices|barangays)\/[a-z0-9-]+\/$/.exec(enPath);
+  if (profile && templates.has(localePath(lang, `/${profile[1]}/[id]/`))) return candidate;
 
   // Dynamic templates become links only for verified guides supplied by the data module.
   if (guide && enPath === `/services/${guide.id}/` && publishesGuide(lang, guide)) return candidate;
@@ -95,7 +97,12 @@ function labelFor(lang: Lang, enPath: string): PageLabel {
 }
 
 /** Sitemap links use the English page when the requested page variant is missing. */
-export function sitemapEntries(lang: Lang, guides: (Guide & { name: string; office: string })[]) {
+export function sitemapEntries(
+  lang: Lang,
+  guides: (Guide & { name: string; office: string })[],
+  offices: { id: string; name: string }[] = [],
+  barangays: { id: string; name: string }[] = [],
+) {
   const entries: Record<
     Area,
     {
@@ -127,5 +134,23 @@ export function sitemapEntries(lang: Lang, guides: (Guide & { name: string; offi
     });
   }
 
+  for (const office of offices) {
+    const path = pageVariant(lang, `/offices/${office.id}/`);
+    if (path)
+      entries.offices.push({
+        path,
+        label: { text: office.name, pending: lang !== defaultLang },
+        alternates: routeAlternates(lang, path),
+      });
+  }
+  for (const barangay of barangays) {
+    const path = pageVariant(lang, `/barangays/${barangay.id}/`);
+    if (path)
+      entries.about.push({
+        path,
+        label: { text: barangay.name, pending: false },
+        alternates: routeAlternates(lang, path),
+      });
+  }
   return entries;
 }

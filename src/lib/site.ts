@@ -33,6 +33,51 @@ export interface NavItem {
   key: Key;
 }
 
+export const navGroups: { key: Key; items: NavItem[] }[] = [
+  {
+    key: 'page.government',
+    items: [
+      { path: '/offices/', key: 'nav.offices' },
+      { path: '/legislation/', key: 'page.legislation' },
+      { path: '/transparency/', key: 'page.transparency' },
+      { path: '/procurement/', key: 'page.procurement' },
+      { path: '/council/', key: 'page.council' },
+      { path: '/documents/', key: 'page.documents' },
+      { path: '/open-data/', key: 'page.open-data' },
+    ],
+  },
+  {
+    key: 'page.explore',
+    items: [
+      { path: '/map/', key: 'page.map' },
+      { path: '/barangays/', key: 'page.barangays' },
+      { path: '/statistics/', key: 'page.statistics' },
+      { path: '/tourism/', key: 'nav.tourism' },
+      { path: '/about/', key: 'nav.about' },
+    ],
+  },
+  {
+    key: 'page.community',
+    items: [
+      { path: '/hotlines/', key: 'page.hotlines' },
+      { path: '/health/', key: 'page.health' },
+      { path: '/business/', key: 'page.business' },
+    ],
+  },
+  {
+    key: 'page.more',
+    items: [
+      { path: '/updates/', key: 'page.updates' },
+      { path: '/faq/', key: 'page.faq' },
+      { path: '/sources/', key: 'page.sources' },
+      { path: '/resources/', key: 'resources.title' },
+      { path: '/contribute/', key: 'contribute.title' },
+      { path: '/accessibility/', key: 'accessibility.title' },
+      { path: '/privacy/', key: 'page.privacy' },
+    ],
+  },
+];
+
 /** Header and footer navigation. Items whose page does not exist are hidden. */
 export const navItems: readonly NavItem[] = [
   { path: '/services/', key: 'nav.services' },

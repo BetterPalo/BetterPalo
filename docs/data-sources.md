@@ -26,12 +26,13 @@ processing time, or contact number.
 
 ## Municipal legislation
 
-The starter dataset contains two pending records from the Palo Sangguniang
+The starter dataset contains two verified records from the Palo Sangguniang
 Bayan session on September 22, 2026. Both are reproduced excerpts from the
 Palo council minutes in Item 01 of the October 27 Leyte Provincial Board agenda.
 A sitting board member hosts the packet on his own domain. The signed
 municipal transmittal confirms the ordinance number, title, and session date.
-Page numbers refer to the PDF viewer. [Provincial agenda](https://carloloreto.com.ph/2026/10/23/agenda-of-the-62nd-regular-session-sangguniang-panlalawigan-province-of-leyte-october-27-2026/),
+Page numbers refer to the PDF viewer. Zyxavy reviewed both records on
+December 9, 2026. [Provincial agenda](https://carloloreto.com.ph/2026/10/23/agenda-of-the-62nd-regular-session-sangguniang-panlalawigan-province-of-leyte-october-27-2026/),
 [municipal transmittal](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=3)
 
 | Record | Source | Scan checked |
@@ -39,11 +40,46 @@ Page numbers refer to the PDF viewer. [Provincial agenda](https://carloloreto.co
 | Municipal Ordinance 2026-08 | [Palo ordinance, PDF pages 4 to 7](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=4) | 2026-12-09 |
 | Municipal Resolution 2026-184 | [Approved resolution in the Palo minutes, PDF page 8](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=8) | 2026-12-09 |
 
+The council archive's four-page copy returned HTTP 200 on December 9, 2026.
+The ordinance number, title, and session date match on page 1. Page 4
+contains the approved resolution with the same number and title as the
+agenda packet. Both records use level 1 for the municipal documents
+reproduced in the packet and corroborated by the archive copy.
+[Council archive copy](https://palosb.com/official_website/assets/uploads/ordinances/MUNICIPAL_ORDINANCE_NO._2026-08_AN_ORDINANCE_INTEGRATING_THE_ISSUANCE_OF_BARANGAY_CLEARANCE_AND_THE_COLLECTION_OF_THE_CORRESPONDING_BARANGAY_CLEARANCE_FEE_BY_THE_MUNICIPALITY_OF_PALO_LEYTE..pdf)
+
 Use the council session date recorded in the municipality's document. Record
 any independently verified approval or effectivity dates separately. The
 ownership of the broader Palo council archive remains a separate source lead.
-A listed team member must verify the records and assign their provenance
-level before the index lists them.
+
+## Civic records
+
+The [transparency source checks](research/transparency-sources.md) record the
+publisher, coverage, and navigation for each portal. Zyxavy documented the
+December 8, 2026 source checks in PR #102. The December 9 recheck confirmed
+access to the COMPASS snapshot and PhilGEPS bid notice. The COA and DILG
+checks below still have limitations.
+
+| Source | Palo coverage and period | Publication |
+| --- | --- | --- |
+| Department of Budget and Management, COMPASS | FY 2026 Palo snapshot, with Leyte and Palo selected. The all-barangays view includes municipal and barangay transfers. | Link to the snapshot and explain how to select fiscal year and government tier. |
+| Commission on Audit | CY 2025 Palo LDRRMF compliance report entry. The entry and annual archive returned HTTP 403 during the earlier download attempt. | Give archive navigation. A downloadable Palo report remains unconfirmed. |
+| DILG Full Disclosure Policy | The filing portal did not resolve. The Palo directory listed no filing during the check. | Link the policy overview. A Palo filing and its quarterly filter remain unconfirmed. |
+| PhilGEPS | Palo historical bid notice 11436802, published November 2024. PhilGEPS marks it awarded. The public search has no verified shareable Palo-only filter. | Link the individual notice and preserve the procuring entity as published. Give separate instructions for looking up current bids and award notices. |
+| BetterGov audits explorer | The community Palo dossier cites a COA volume and page. Access to the official COA download remains unconfirmed. | Keep the dossier as a discovery lead. |
+| PlaceCheck | The community zonal index lists Palo PSGC 0803739000 with a 2024 schedule year. The corresponding BIR order and its applicability remain unverified. | Keep the index as a discovery lead. |
+
+| Index | Sample source and coverage | Reuse and review |
+| --- | --- | --- |
+| Council sessions | [Minutes excerpt for September 22, 2026](https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf#page=4) in the provincial agenda packet, reviewed by Zyxavy on December 9, 2026. | Link to the excerpt and the verified measures for that session. BetterPalo does not host a scan of the minutes. |
+| Procurement | [PhilGEPS bid notice 11436802](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11436802), from the December 8, 2026 check that Zyxavy documented in PR #102. | Link to the original and publish the reference, buyer, month, and status. |
+| Open data | BetterPalo's municipal legislation index begins with two measures from September 22, 2026. | BetterPalo's factual metadata is CC0 1.0. The download omits source document text, internal notes, and reviewer identities. |
+
+Review the civic indexes quarterly and when a source changes. Use the
+record-specific correction link to identify the affected entry. If provenance
+can no longer be confirmed, mark the record as `needs_confirmation` or
+`outdated` and rebuild. The record is then removed from the public index
+and any associated export. Keep the original URL in the record for review.
+Local budget and project indexes still need verified documents for Palo.
 
 ## Source leads
 
@@ -221,3 +257,34 @@ the government's work. See [`licensing.md`](licensing.md).
 
 Review the register quarterly. A dataset with no verified source is removed or
 marked unverified until a source is found.
+
+## Palo barangay outlines
+
+The [OCHA Philippines COD-AB v01 archive](https://data.humdata.org/dataset/cod-ab-phl)
+credits NAMRIA and PSA. Its boundaries were created on 9 February 2018 and
+reviewed on 1 April 2024. Retrieved on 12 December 2026 under
+[CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
+The original dataset and the extracts retain those terms. The site's CC0
+dedication does not cover them. Neither the boundary layer nor the derived
+neighbour lists establish current legal limits. The 2024 census is separate.
+
+To reproduce the extracts, unzip the GeoJSON resource and run
+`node scripts/extract-barangays.mjs /path/to/phl_admin4.geojson`.
+The input SHA-256 is
+`c1c08207a6bc07e82d439155f08299e17380fcc7b777d6ddec3bd5d96dbe81da`.
+The script selects Palo in Leyte, removes the Pob. suffix and Cogon alias
+when matching names, validates every census ID, rounds coordinates to seven
+decimal places and draws a local SVG preview. Profile pages treat a shared
+edge as a neighbour relationship. Touching at one point does not count.
+
+Before replacing the layer, check the terms, geometry, names and shared edges
+again. See the [map source review](research/explore-sources.md) for tile
+provider terms. No map coordinates were inferred for offices.
+
+The locator requests standard OpenStreetMap raster tiles only after activation.
+It uses the browser cache, sends the referring origin, shows attribution and
+does no bulk downloading or prefetching. The provider sees connection details.
+This free, best-effort service offers no guaranteed quota or uptime. The HTML
+list and locally stored geometry remain available if tiles fail. Revisit the
+[OSMF tile policy](https://operations.osmfoundation.org/policies/tiles/) and
+move to a suitable hosted provider if demand outgrows the public service.

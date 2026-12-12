@@ -3,16 +3,11 @@ title: BetterPalo roadmap and TODOs
 description: The pre-v2 cleanup, v2 release checklist, and follow-up work for BetterPalo.
 ---
 
-The next release adds a **municipal ordinance and resolution index** and a
-**guide to official spending and procurement sources**. Waray is deferred to a
-later release. The [scope decision](decisions/0015-wider-scope.md) and
-[static-site architecture](architecture.md) guide this checklist. Existing
-work stays under its linked GitHub issue.
-
-Finish the browser and accessibility checks while verifying the legislation and
-transparency sources. The transparency guide is the smallest feature to ship
-once its links are verified. Build the legislation index around a verified
-starter set.
+See the [release specifications](specs/index.md) and
+[implementation record](specs/implementation.md) for work on the v2 and v3
+branch. [Issue #104](https://github.com/BetterPalo/BetterPalo/issues/104)
+tracks the proposal. [Issue #105](https://github.com/BetterPalo/BetterPalo/issues/105)
+tracks the remaining release checks, content gaps and civic pages.
 
 ## Before v2
 
@@ -45,7 +40,9 @@ lists the first reviewers for source verification and frontend work.
   [source checks](data-sources.md#link-checks), including whether the Palo
   snapshot actually shows data. See the
   [transparency source checks](research/transparency-sources.md) for results
-  and follow-ups.
+  and follow-ups. The December 9 recheck reached COMPASS, PhilGEPS, and
+  the DILG policy overview. Access to a Palo audit download and a public
+  financial filing remains open.
 - [x] **Build the page around resident questions.** Give each source a short
   description and a verified route for budget and spending, audit reports,
   local disclosures, or bid and award notices. Show the publisher, the date
@@ -69,7 +66,7 @@ lists the first reviewers for source verification and frontend work.
 
 - [x] **Prepare a starter set for verification.** The draft entries match the
   title, number, session date, and type on the September 22, 2026 council
-  minutes. The records stay pending until a listed team member verifies them.
+  minutes.
   [Palo record checks](data-sources.md#municipal-legislation)
 - [ ] **Confirm the archive publisher before linking the full archive.** Keep
   checking the broader Palo ordinances and resolutions listings. The starter
@@ -83,9 +80,9 @@ lists the first reviewers for source verification and frontend work.
   document type and year, explain what the index covers, and give readers a
   way to find a title or number. The sample build verifies both languages
   and preserves source links with JavaScript disabled.
-- [ ] **Verify the starter records for publication.** Apply the
-  [verification policy](decisions/0017-verification-by-data-risk.md), including
-  the source level, before changing their status.
+- [x] **Verify the starter records for publication.** Zyxavy approved both
+  records on December 9, 2026. The source register links a council archive
+  copy that corroborates both entries in the agenda packet.
 - [x] **Test corrections and maintenance.** Check duplicate numbers across
   types or series, missing originals, keyboard and narrow-screen navigation,
   and that the correction link identifies the record. Use the
@@ -94,25 +91,34 @@ lists the first reviewers for source verification and frontend work.
 
 ### Release checks
 
-- [ ] Verify English and Filipino entry points for the new public pages and
+- [x] Verify English and Filipino entry points for the new public pages and
   link them from the relevant navigation and sitemap. Keep official titles as
-  written and label source text in another language.
+  written and label source text in another language. The deployed site passed
+  the entry-point and sitemap checks on December 9, 2026.
 - [ ] Recheck the new paths on a phone and desktop with keyboard navigation.
   Test original links, missing-source states, and the current guide lookup and
-  print flows. Follow the [page review checklist](page-review-checklist.md).
-- [ ] Run the normal build, type checks, unit tests, and browser and
-  accessibility checks against the release preview.
+  print flows. Chromium passed navigation, missing-record, guide lookup, and
+  print checks at 360px and 1280px in both languages. Repeat the checks on a
+  phone against the release with the verified starter records.
+  Follow the [page review checklist](page-review-checklist.md).
+- [x] Run the normal build, type checks, unit tests, and browser and
+  accessibility checks against the release preview. These checks and the
+  production deployment passed in [CI](https://github.com/BetterPalo/BetterPalo/actions/runs/48283545383).
 
 ## Continue alongside v2
 
 - [ ] **Expand the service guides.** Follow the existing
   [next-batch shortlist](research/next-guide-batch.md) under
   [#96](https://github.com/BetterPalo/BetterPalo/issues/96).
+  Zyxavy reviewed and approved the ten guides on December 9, 2026.
   Link related tasks as both guides become available, such as a marriage
   license and marriage registration. Keep the second-check requirement.
 - [ ] **Keep the v1.1 maintenance work moving.** Add barangay profiles and
-  contacts as verified sources become available. Add a public change log for
-  changed guide facts and an annual Charter review reminder.
+  contacts as verified sources become available. Each November, the guide
+  maintainers compare published guides with the current Charter. Compare sooner
+  when a new Charter edition appears. Record changed facts, effective dates
+  and citations in `/changelog/`. Use `/updates/` for notices with an owner and
+  expiration date.
 - [ ] **Keep deferred work on its existing issues.** Filipino review
   [#59](https://github.com/BetterPalo/BetterPalo/issues/59) remains deferred.
   [Official resources #31](https://github.com/BetterPalo/BetterPalo/issues/31),
@@ -127,13 +133,12 @@ lists the first reviewers for source verification and frontend work.
   fluent review when this work resumes. The earlier pilot is deferred and is
   outside the v2 release checklist.
   [Original Waray pilot decision](decisions/0009-additions-from-november-2026-review.md)
-- [ ] **Implement offline reading for guides already opened.** The decision
-  in [#93](https://github.com/BetterPalo/BetterPalo/issues/93) is complete.
-  Implementation still needs the network-first policy, a dated offline
-  notice, cache limits, and an off switch tested end to end.
+- [x] **Implement offline reading for guides already opened.** The guide
+  worker uses network-first navigation, a dated notice and bounded storage.
+  Verify the removal build before rolling it out.
   [Offline reading decision](decisions/0018-offline-reading.md)
 - [ ] **Revisit v3 with verified sources in hand.** The roadmap places project
-  records, a barangay map, and a small reporting API in v3. Consider
+  records and a small reporting API in v3. The map now uses a dated boundary layer. Consider
   first-party spending dashboards, live data integrations, and citizen
   submissions as separate scope decisions.
   [Phased roadmap](decisions/0005-positioning-and-phased-roadmap.md)

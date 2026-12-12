@@ -7,6 +7,13 @@ Checked December 8, 2026 for the [v2 transparency links guide](../roadmap.md#1-p
 The checks distinguish an official portal from a Palo result that a reader
 can open directly.
 
+The December 9 recheck returned HTTP 200 for the Palo COMPASS snapshot and
+the PhilGEPS bid example. The COA archive and Palo compliance report entry
+returned HTTP 403 again. The DILG policy overview loaded, and the filing
+portal hostname still did not resolve. The DILG Leyte directory leads to
+a Palo contact page. It offered no filing link on this check.
+[DILG Leyte Palo page](https://sites.google.com/view/dilg-province-of-leyte/lgus/palo)
+
 ## Budget transfers and grants
 
 **COMPASS, Department of Budget and Management.** The saved Palo link loaded

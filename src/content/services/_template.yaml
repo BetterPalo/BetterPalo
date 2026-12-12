@@ -2,6 +2,7 @@
 # null means "the official source does not say". Never guess.
 # Field rules: docs/decisions/0007-service-guide-content-model.md
 id: example-service
+related: [] # IDs of related guides. Links appear once those guides are published.
 name: Example Service
 category: civil-registry
 office: null

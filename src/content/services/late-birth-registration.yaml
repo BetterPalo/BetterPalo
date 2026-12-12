@@ -1,0 +1,157 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: late-birth-registration
+related: [timely-birth-registration, civil-registry-certified-copy]
+name: Late Registration of Certificate of Live Birth
+category: civil-registry
+office: Office of the Municipal Civil Registrar
+classification: highly_technical
+transaction_type: G2C – Government to Client
+description: Registers a birth in Palo, Leyte, after the thirty (30) day filing period or when
+  the person has no birth certificate on record.
+eligibility: Government and private hospitals, maternity and lying-in clinics, and other birth
+  attendants in Palo, Leyte, and non-Palo residents who were born in Palo, Leyte.
+requirements:
+  - document: Certificate of Live Birth (4 pieces or 1 set)
+    copies: null
+    form: null
+    where_to_get: Hospital or Office of the Municipal Civil Registrar
+    conditions: null
+  - document: Negative Result from PSA
+    copies: 1
+    form: original
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Baptismal Certificate
+    copies: 1
+    form: photocopy
+    where_to_get: Place of baptism
+    conditions: null
+  - document: National ID
+    copies: 1
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Certificate of Marriage
+    copies: 1
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: For a legitimate child
+  - document: Affidavit to Use the Surname of the Father
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Civil Registrar, Public Attorney’s Office, law offices, or
+      Hall of Justice
+    conditions: For an illegitimate child in either age group listed in the Charter
+  - document: Sworn Attestation
+    copies: null
+    form: null
+    where_to_get: null
+    conditions: For an illegitimate child below 17 years old
+  - document: Affidavit of Acknowledgement
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Civil Registrar, Public Attorney’s Office, law offices, or
+      Hall of Justice
+    conditions: For an illegitimate child if the father is in another place
+  - document: Birth Certificate of Parents
+    copies: 1
+    form: original
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Affidavit of Delayed Registration of Birth
+    copies: 2
+    form: original
+    where_to_get: Office of the Municipal Civil Registrar, Public Attorney’s Office, law offices, or
+      Hall of Justice
+    conditions: null
+  - document: Barangay Certification
+    copies: 1
+    form: original
+    where_to_get: Barangay of residence
+    conditions: null
+  - document: 2x2 ID picture with white background
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: null
+  - document: Valid ID
+    copies: 2
+    form: photocopy
+    where_to_get: Issuing agency (TIN, PhilHealth ID, National ID, driver’s license, passport,
+      Pag-IBIG ID, UMID, or SSS ID)
+    conditions: null
+  - document: Registrant Affidavit
+    copies: 1
+    form: original
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: null
+  - document: Certification
+    copies: 1
+    form: original
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: null
+  - document: 10 days posting
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Ask frontline staff for the late birth registration requirements.
+    office_action: Provide the list of requirements.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes
+  - step: 2
+    applicant_action: Submit the required documents.
+    office_action: Receive, verify, and evaluate the documents.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 3 minutes
+  - step: 3
+    applicant_action: Pay the corresponding fees at the Municipal Treasurer’s Office.
+    office_action: Issue an order of payment.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 15 minutes
+  - step: 4
+    applicant_action: Submit the official receipt.
+    office_action: Prepare the Certificate of Live Birth for the Local Civil Registrar’s signature.
+      Advise the client to return after 10 days of posting.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 20 minutes for preparation and 11 days for the return step
+  - step: 5
+    applicant_action: Receive the released documents.
+    office_action: Issue the original copy, set aside copies for the PSA and office file, and record
+      the certificate in the Registry Book of Live Birth.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes for issuance and 5 minutes for office processing
+fees:
+  - amount: PHP 200.00
+    purpose: Late registration
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+  - amount: PHP 100.00
+    purpose: Endorsement
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+processing_time: 11 days and 47 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Civil Registrar
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: The Charter lists age groups below 17 and 18 and above. It gives no separate instructions
+  for age 17. The checklist says 10 days of posting. The processing table lists 11 days for the
+  return step.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 92–94, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

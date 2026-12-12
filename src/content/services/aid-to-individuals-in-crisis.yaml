@@ -1,0 +1,149 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: aid-to-individuals-in-crisis
+name: Aid to Individuals in Crisis Situation (AICS)
+category: social-welfare
+office: Office of the Municipal Social Welfare & Development Officer
+classification: simple
+transaction_type: G2C – government to the transacting public
+description: Provides limited cash or in-kind assistance for needs such as food, clothing,
+  medicine, medical care, and burial. Emergency shelter assistance is available in the cases
+  described in the Charter.
+eligibility: Citizen. The MSWDO assesses eligibility for each type of assistance.
+requirements:
+  - document: Barangay indigency certification and valid ID
+    copies: null
+    form: null
+    where_to_get: Barangay and applicant
+    conditions: For medicine assistance
+  - document: Medical certificate (1 original and 2 photocopies)
+    copies: null
+    form: null
+    where_to_get: Hospital or physician
+    conditions: For medicine assistance if confined in a hospital
+  - document: Prescription (1 original and 2 photocopies)
+    copies: null
+    form: null
+    where_to_get: null
+    conditions: For medicine assistance
+  - document: In-person intake interview with the patient’s nearest kin
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    conditions: For medicine assistance
+  - document: Barangay indigency certification and valid ID (1 original and 2 photocopies)
+    copies: null
+    form: null
+    where_to_get: Barangay and applicant
+    conditions: For burial assistance
+  - document: Death certificate of the deceased family member
+    copies: 3
+    form: photocopy
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: For burial assistance
+  - document: Funeral contract
+    copies: null
+    form: null
+    where_to_get: Funeral service
+    conditions: For burial assistance
+  - document: In-person intake interview with the deceased person’s nearest kin
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    conditions: For burial assistance
+  - document: Barangay indigency certification and valid ID (1 original and 2 photocopies)
+    copies: null
+    form: null
+    where_to_get: Barangay and applicant
+    conditions: For transportation assistance
+  - document: Intake interview for stranded people and women or children who experienced abuse and
+      need to return home, attend a medical examination, or attend a hearing
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    conditions: For transportation assistance
+  - document: Barangay indigency certification and valid ID (1 original and 2 photocopies)
+    copies: null
+    form: null
+    where_to_get: Barangay and applicant
+    conditions: For food assistance
+  - document: Intake interview to assess eligibility for clients suffering from starvation
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    conditions: For food assistance
+  - document: Barangay indigency certification
+    copies: 3
+    form: photocopy
+    where_to_get: Barangay
+    conditions: For emergency shelter assistance
+  - document: Intake interview to assess eligibility
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    conditions: For emergency shelter assistance
+  - document: Barangay blotter and fire blotter
+    copies: null
+    form: null
+    where_to_get: Barangay, Philippine National Police, or Bureau of Fire Protection
+    conditions: For emergency shelter assistance
+  - document: Picture of the damaged house
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: For emergency shelter assistance
+  - document: Valid ID
+    copies: null
+    form: null
+    where_to_get: Applicant
+    conditions: For emergency shelter assistance
+steps:
+  - step: 1
+    applicant_action: Request financial assistance.
+    office_action: Collect initial information and refer the client to the staff member in charge.
+    responsible: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    max_time: 5 minutes
+  - step: 2
+    applicant_action: Describe the problem during intake.
+    office_action: Assess the case in an interview and give the client the list of requirements.
+    responsible: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    max_time: 30 minutes
+  - step: 3
+    applicant_action: Submit the required documents.
+    office_action: Receive the documents and prepare the intake sheet or assessment report,
+      Certificate of Eligibility, and petty cash voucher. Review and sign the documents.
+    responsible: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    max_time: 15 minutes for preparation and 5 minutes for review
+  - step: 4
+    applicant_action: Receive the financial assistance when released.
+    office_action: Record the documents, submit the voucher and supporting documents, obtain
+      signatures, and process the release.
+    responsible: Office of the Municipal Social Welfare & Development Officer (MSWDO) and Office of
+      the Municipal Treasurer
+    max_time: 2 minutes for recording and 1 week (7 days) if no documents are missing
+fees:
+  - amount: None
+    purpose: Application
+    where_to_pay: null
+    conditions: null
+    basis: null
+processing_time: 1 week and 57 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: The Charter states a maximum of PHP 10,000.00 for cash assistance. Emergency shelter
+  assistance applies to eligible families whose homes were destroyed where other agencies do not
+  provide the service or resources are limited.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 198–200, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

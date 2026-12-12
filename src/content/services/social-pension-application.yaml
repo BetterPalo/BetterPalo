@@ -1,0 +1,94 @@
+# Transcribed from the Palo Citizen’s Charter. See source_pages.
+id: social-pension-application
+related: [new-senior-citizen-id-and-booklets]
+name: Social Pension Application
+category: senior-citizens
+office: MSWDO - Office of the Senior Citizens Affairs (OSCA)
+classification: highly_technical
+transaction_type: G2C – government to the transacting public
+description: Apply for the DSWD social pension program for indigent senior citizens. OSCA and
+  MSWDO help with applications and payouts.
+eligibility: Senior citizens in Palo, Leyte, who are 60 years old or older. DSWD determines
+  program eligibility.
+requirements:
+  - document: Social Pension Application Form
+    copies: null
+    form: null
+    where_to_get: Office of the Senior Citizens Affairs (OSCA)
+    conditions: null
+  - document: Social Pension Intake Sheet Form
+    copies: null
+    form: null
+    where_to_get: Office of the Senior Citizens Affairs (OSCA)
+    conditions: null
+  - document: Senior Citizen ID
+    copies: 1
+    form: photocopy
+    where_to_get: Applicant
+    conditions: null
+  - document: 2x2 picture
+    copies: 1
+    form: null
+    where_to_get: Applicant
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Complete the application form and have it certified by the BASCA president.
+    office_action: Check and validate the completed application.
+    responsible: Office of the Senior Citizens Affairs (OSCA) and BASCA President
+    max_time: 10 minutes
+  - step: 2
+    applicant_action: Submit the application form to OSCA with the federation signature.
+    office_action: Interview the applicant and explain the eligibility criteria.
+    responsible: BASCA or federation leader
+    max_time: 20 minutes
+  - step: 3
+    applicant_action: Provide the information for the application record.
+    office_action: Record and encode the data, then endorse the applicant list to MSWDO for validation.
+    responsible: Office of the Senior Citizens Affairs (OSCA)
+    max_time: 10 minutes for recording and 1 day for endorsement
+  - step: 4
+    applicant_action: Attend the scheduled validation interview.
+    office_action: Notify the applicant of the schedule and conduct the interview using the intake sheet.
+    responsible: Office of the Municipal Social Welfare & Development Officer (MSWDO)
+    max_time: 2 weeks
+  - step: 5
+    applicant_action: Receive OSCA’s eligibility notice.
+    office_action: Tell the applicant if they are on the eligibility list from DSWD Regional Office 8.
+    responsible: Office of the Senior Citizens Affairs (OSCA)
+    max_time: 3 months
+  - step: 6
+    applicant_action: Receive notice of the payout requirements, schedule, and venue.
+    office_action: Notify the qualified applicant of the payout schedule and venue.
+    responsible: Office of the Senior Citizens Affairs (OSCA) and BASCA President
+    max_time: 3 months
+  - step: 7
+    applicant_action: Receive the social pension at the scheduled payout.
+    office_action: DSWD Field Office 8 disburses the grant with help from OSCA and MSWDO.
+    responsible: DSWD Field Office 8, OSCA, and MSWDO
+    max_time: 1 day
+fees:
+  - amount: None
+    purpose: Application
+    where_to_pay: null
+    conditions: null
+    basis: null
+processing_time: 6 months, 2 weeks, 2 days, and 40 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Senior Citizens Affairs (OSCA)
+complaint_procedure: Start with the office concerned. If unresolved, raise the complaint to the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: null
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 220–221, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-12-09
+verified_by: Zyxavy
+last_verified: 2026-12-09
+status: verified

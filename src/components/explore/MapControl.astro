@@ -1,0 +1,126 @@
+---
+import { exploreText } from '../../i18n/explore';
+import type { Lang } from '../../i18n/locales';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  boundaries?: boolean;
+  preview?: boolean;
+}
+
+const { lang, id, boundaries = false, preview = false } = Astro.props;
+const copy = exploreText(lang);
+---
+
+<div
+  id={id}
+  class="scroll-mt-24 border border-edge bg-canvas-alt p-4"
+  data-map-controls
+  data-boundaries={boundaries ? '' : undefined}
+>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+    <button
+      type="button"
+      data-map-start
+      hidden
+      aria-expanded="false"
+      aria-controls={`${id}-canvas`}
+      class="min-h-11 cursor-pointer border border-edge bg-surface px-4 font-bold text-accent underline"
+    >
+      {copy.mapStart}
+    </button>
+    <button
+      type="button"
+      data-map-hide
+      hidden
+      class="min-h-11 cursor-pointer border border-edge bg-surface px-4 font-bold text-accent underline"
+    >
+      {copy.mapHide}
+    </button>
+    <a
+      href={`#${id}-list`}
+      data-map-skip
+      hidden
+      class="min-h-11 content-center font-bold text-accent underline"
+    >
+      {copy.mapSkip}
+    </a>
+  </div>
+  <p data-map-privacy hidden class="mt-2 text-sm text-fg-soft">
+    {copy.mapPrivacy}
+  </p>
+  {boundaries && (
+    <label data-boundary-toggle hidden class="mt-2 min-h-11 cursor-pointer items-center gap-2 py-2">
+      <input type="checkbox" class="size-5 accent-accent" />
+      {copy.showBoundaries}
+    </label>
+  )}
+  <p data-map-load-error hidden role="status" class="mt-2 text-sm font-bold">
+    {copy.mapFailed}
+  </p>
+  <p data-map-tile-error hidden role="status" class="mt-2 text-sm font-bold">
+    {copy.tileFailed}
+  </p>
+  <p data-map-boundary-error hidden role="status" class="mt-2 text-sm font-bold">
+    {copy.boundaryFailed}
+  </p>
+  <p id={`${id}-help`} data-map-help hidden class="mt-2 text-sm text-fg-soft">
+    {copy.mapInstructions}
+  </p>
+  <div class="relative mt-3 h-72 bg-surface sm:h-96">
+    {preview && (
+      <img
+        data-map-preview
+        src="/geo/palo-preview.svg"
+        alt=""
+        width="541"
+        height="648"
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 size-full object-contain"
+      />
+    )}
+    <div
+      id={`${id}-canvas`}
+      class="z-0 h-full"
+      data-map-canvas
+      aria-label={copy.locator}
+      aria-describedby={`${id}-help`}
+      role="region"
+      hidden
+    ></div>
+  </div>
+  {preview && (
+    <p class="mt-2 text-xs text-fg-soft">
+      <a
+        class="text-accent underline"
+        href="https://data.humdata.org/dataset/cod-ab-phl"
+        rel="external"
+        lang="en"
+      >
+        NAMRIA and PSA via OCHA (2018)
+      </a>{' '}
+      ·{' '}
+      <a
+        class="text-accent underline"
+        href="https://creativecommons.org/licenses/by/3.0/igo/"
+        rel="external"
+      >
+        CC BY 3.0 IGO
+      </a>
+    </p>
+  )}
+</div>
+
+<style is:global>
+  [data-map-canvas] {
+    touch-action: pan-y;
+  }
+  .locator-pin {
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #0038a8;
+    box-shadow: 0 0 0 2px #00226e;
+  }
+</style>
