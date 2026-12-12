@@ -6,8 +6,8 @@ description: The pre-v2 cleanup, v2 release checklist, and follow-up work for Be
 See the [release specifications](specs/index.md) and
 [implementation record](specs/implementation.md) for work on the v2 and v3
 branch. [Issue #104](https://github.com/BetterPalo/BetterPalo/issues/104)
-tracks the proposal. The checklist below separates local implementation from
-source checks and deployment.
+tracks the proposal. [Issue #105](https://github.com/BetterPalo/BetterPalo/issues/105)
+tracks the remaining release checks, content gaps and civic pages.
 
 ## Before v2
 
