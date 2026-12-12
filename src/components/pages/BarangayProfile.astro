@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceNote from '../SourceNote.astro';
+import { t, type Lang } from '../../i18n/ui';
+import type { BarangayProfile } from '../../lib/barangay-pages';
+import { localizedPath } from '../../lib/routes';
+import { formatNumber } from '../../lib/site-facts';
+import { reportUrlFor } from '../../lib/site';
+import { lgu } from '../../config/lgu';
+interface Props extends BarangayProfile {
+  lang: Lang;
+}
+const { lang, barangay, neighbours } = Astro.props;
+const en = lang === 'en';
+const title = barangay.name + ' · ' + t(lang, 'site.place');
+const report = reportUrlFor({
+  title,
+  url: new URL(Astro.url.pathname, lgu.siteUrl).href,
+  source: barangay.source,
+});
+---
+
+<Base {lang} {title} {report} searchable>
+  <a class="font-bold text-accent underline" href={localizedPath(lang, '/barangays/')}>
+    {t(lang, 'page.barangays')}
+  </a>
+  <h1 class="mt-4 text-4xl tracking-headline">{barangay.name}</h1>
+  <p class="mt-2 text-fg-soft">{t(lang, 'site.place')}</p>
+  {barangay.population !== null && (
+    <div class="my-6 border-y border-edge py-6">
+      <p class="font-bold">
+        {en ? 'Population' : 'Populasyon'} · PSA {barangay.census_year}
+      </p>
+      <p class="text-4xl font-extrabold tabular-nums">{formatNumber(barangay.population)}</p>
+      <SourceNote
+        {lang}
+        source={barangay.source}
+        pages={barangay.source_pages}
+        lastVerified={barangay.last_verified}
+      />
+    </div>
+  )}
+  <a
+    class="font-bold text-accent underline"
+    href={localizedPath(lang, '/map/') + '#barangay-' + barangay.id}
+  >
+    {en ? 'Find this barangay on the map' : 'Tingnan ang barangay sa mapa'}
+  </a>
+  {neighbours.length > 0 && (
+    <section class="mt-8">
+      <h2 class="text-xl">
+        {en ? 'Neighbouring barangays in the municipality' : 'Mga katabing barangay sa munisipyo'}
+      </h2>
+      <p class="mt-2 text-sm text-fg-soft">
+        {en
+          ? 'These barangays share a boundary on the 2018 map. Boundaries may have changed.'
+          : 'Magkakatabi ang mga barangay na ito sa mapa noong 2018. Maaaring nagbago na ang mga hangganan.'}
+      </p>
+      <ul class="my-4 divide-y divide-edge">
+        {neighbours.map((b) => (
+          <li>
+            <a
+              class="inline-block py-3 font-bold text-accent underline"
+              href={localizedPath(lang, '/barangays/' + b.id + '/')}
+            >
+              {b.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-sm">
+        <a class="underline" rel="external" href="https://data.humdata.org/dataset/cod-ab-phl">
+          NAMRIA, PSA · OCHA Philippines COD-AB v01
+        </a>{' '}
+        ·{' '}
+        <a class="underline" href="https://creativecommons.org/licenses/by/3.0/igo/">
+          CC BY 3.0 IGO
+        </a>
+      </p>
+    </section>
+  )}
+</Base>

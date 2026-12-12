@@ -1,0 +1,96 @@
+---
+interface Facet {
+  field: 'year' | 'kind';
+  label: string;
+  all: string;
+  options: readonly { value: string; label: string }[];
+}
+
+interface Props {
+  id: string;
+  queryLabel?: string;
+  countLabel: string;
+  emptyLabel: string;
+  facets: readonly Facet[];
+}
+
+const { id, queryLabel, countLabel, emptyLabel, facets } = Astro.props;
+---
+
+<search class="mb-6 max-w-4xl" data-record-filters hidden>
+  <div class="flex flex-wrap items-end gap-4">
+    {queryLabel && (
+      <div class="w-full sm:max-w-sm">
+        <label for={`${id}:query`} class="mb-2 block font-bold">
+          {queryLabel}
+        </label>
+        <input
+          id={`${id}:query`}
+          type="search"
+          class="min-h-11 w-full border border-fg-soft bg-surface px-3 text-base"
+        />
+      </div>
+    )}
+    {facets.map(({ field, label, all, options }) => (
+      <div>
+        <label for={`${id}:${field}`} class="mb-2 block font-bold">
+          {label}
+        </label>
+        <select
+          id={`${id}:${field}`}
+          name={field}
+          class="min-h-11 border border-fg-soft bg-surface px-3 text-base"
+        >
+          <option value="">{all}</option>
+          {options.map(({ value, label }) => (
+            <option {value}>{label}</option>
+          ))}
+        </select>
+      </div>
+    ))}
+  </div>
+  <p
+    role="status"
+    class="mt-2 text-sm text-fg-soft"
+    data-count={countLabel}
+    data-empty={emptyLabel}
+  ></p>
+</search>
+
+<script>
+  for (const index of document.querySelectorAll('[data-record-index]')) {
+    const filters = index.querySelector<HTMLElement>('[data-record-filters]');
+    const input = filters?.querySelector('input');
+    const selects = Array.from(filters?.querySelectorAll('select') ?? []);
+    const status = filters?.querySelector<HTMLElement>('[role="status"]');
+    if (!filters || !status) continue;
+
+    const groups = index.querySelectorAll<HTMLElement>('[data-record-group]');
+    const records = index.querySelectorAll<HTMLElement>('[data-record]');
+    const update = () => {
+      const query = input?.value.trim().toLowerCase() ?? '';
+      const activeFacets = selects.filter((select) => select.value);
+      let matches = 0;
+      for (const record of records) {
+        record.hidden =
+          (query !== '' && !record.dataset.record?.includes(query)) ||
+          activeFacets.some((select) => record.dataset[select.name] !== select.value);
+        if (!record.hidden) matches++;
+      }
+
+      for (const group of groups) {
+        group.hidden = !group.querySelector('[data-record]:not([hidden])');
+      }
+      status.textContent =
+        query || activeFacets.length
+          ? matches
+            ? (status.dataset.count ?? '').replace('%n', String(matches))
+            : (status.dataset.empty ?? '')
+          : '';
+    };
+
+    filters.hidden = false;
+    filters.addEventListener('input', update);
+    update();
+  }
+</script>

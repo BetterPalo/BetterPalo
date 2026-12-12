@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { t, type Lang } from '../../i18n/ui';
-import { listServices } from '../../lib/data';
+import { listServices, listOffices, listBarangays } from '../../lib/data';
 import { areas, routeAlternates, sitemapEntries } from '../../lib/routes';
 
 interface Props {
@@ -9,7 +9,12 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const entries = sitemapEntries(lang, await listServices());
+const entries = sitemapEntries(
+  lang,
+  await listServices(),
+  await listOffices(),
+  await listBarangays(),
+);
 const sitemapAlternates = routeAlternates(lang, '/sitemap/');
 ---
 

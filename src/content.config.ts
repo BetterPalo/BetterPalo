@@ -2,7 +2,9 @@ import { defineCollection } from 'astro:content';
 import { file, glob, type Loader } from 'astro/loaders';
 import type { z } from 'astro/zod';
 import { barangaySchema } from './lib/schemas/barangay';
+import { civicRecordSchema } from './lib/schemas/civic-record';
 import { legislationSchema } from './lib/schemas/legislation';
+import { locationSchema } from './lib/schemas/location';
 import { officeSchema } from './lib/schemas/office';
 import { officialSchema } from './lib/schemas/official';
 import { profileSchema } from './lib/schemas/profile';
@@ -44,7 +46,8 @@ const samples = defineCollection({
 
 function datasetFile(name: string, dir: 'src/content' | 'examples'): Loader {
   const loader = file(`${dir}/${name}.yaml`);
-  if (name !== 'legislation') return loader;
+  if (!['legislation', 'locations', 'offices', 'barangays', 'civic-records'].includes(name))
+    return loader;
 
   return {
     ...loader,
@@ -82,10 +85,12 @@ export const collections = {
   tourism,
   samples,
   offices: list('offices', officeSchema),
+  locations: list('locations', locationSchema),
   officials: list('officials', officialSchema),
   barangays: list('barangays', barangaySchema),
   resources: list('resources', resourceSchema),
   legislation: list('legislation', legislationSchema),
+  civicRecords: list('civic-records', civicRecordSchema),
   profile: list('profile', profileSchema),
   sampleOffices: sampleList('offices', officeSchema),
   sampleOfficials: sampleList('officials', officialSchema),

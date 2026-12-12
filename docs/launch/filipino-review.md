@@ -29,14 +29,21 @@ use them (ADR 0014).
 
 ## 3. Guide content on `/fil/`
 
-Guides are shown in English on the Filipino pages, with a visible
-`translation-pending` notice. Decide whether that stays for the launch or
-whether some guides get translated. Record the decision on #33.
+Until a guide has a current review, its Filipino page shows the English text
+with a language notice. Review each translated guide beside the English
+version and the Charter pages. Check the requirements, copy counts,
+exceptions, steps, fees, processing times and channels.
+
+Add the complete reviewed text in the guide's `filipino.text` record. Record
+the reviewer in `reviewed_by` and the review date in `reviewed_on`. Copy the
+`data-guide-revision` from the English page's `<article>` into `source_revision`.
+When the source facts or citation change, review the translation again before
+updating the revision.
 
 ## 4. Keep these verbatim
 
-Official office names, people's names, laws (for example "RA 9442"), and the
-Charter's own wording in guides. See Translation in `CONTRIBUTING.md`.
+Keep official office names, people's names, law names and identifiers, and
+direct Charter quotations verbatim. See Translation in `CONTRIBUTING.md`.
 
 ## 5. On a phone
 

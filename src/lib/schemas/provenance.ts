@@ -29,7 +29,10 @@ export type Provenance = {
 };
 
 /** A verified item needs every provenance field and a level 1 to 3 source. */
-export function checkVerified(item: Provenance, ctx: z.RefinementCtx): void {
+export function checkVerified(
+  item: Omit<Provenance, 'status'> & { status: string },
+  ctx: z.RefinementCtx,
+): void {
   if (item.status !== 'verified') return;
   const { missing, invalidLevel } = directoryVerificationIssues(item);
   for (const key of missing) {

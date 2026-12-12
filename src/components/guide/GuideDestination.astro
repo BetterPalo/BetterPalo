@@ -1,0 +1,39 @@
+---
+import { exploreText } from '../../i18n/explore';
+import type { Lang } from '../../i18n/locales';
+import type { Service } from '../../lib/data';
+import { listExplore } from '../../lib/explore-data';
+import { localePath } from '../../lib/routes';
+
+interface Props {
+  lang: Lang;
+  service: Service;
+}
+
+const { lang, service } = Astro.props;
+const { directory, guideLocation } = await listExplore();
+const office = directory.officeFor(service);
+const location = guideLocation(service);
+const copy = exploreText(lang);
+---
+
+{(office || location) && (
+  <div class="no-print wrap flex flex-wrap gap-x-6 pb-4">
+    {office && (
+      <a
+        class="inline-flex min-h-11 items-center font-bold text-accent underline"
+        href={localePath(lang, `/offices/${office.id}/`)}
+      >
+        {copy.office}
+      </a>
+    )}
+    {location && (
+      <a
+        class="inline-flex min-h-11 items-center font-bold text-accent underline"
+        href={`${localePath(lang, '/map/')}#location-${location.id}`}
+      >
+        {copy.showDestination}
+      </a>
+    )}
+  </div>
+)}

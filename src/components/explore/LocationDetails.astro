@@ -1,0 +1,65 @@
+---
+import { lgu } from '../../config/lgu';
+import { exploreText } from '../../i18n/explore';
+import type { Lang } from '../../i18n/locales';
+import { locationDirectionsUrl, type Location } from '../../lib/location-directory';
+import { pdfCitation } from '../../lib/pdf-citation';
+import { localePath } from '../../lib/routes';
+import { reportUrlFor } from '../../lib/site';
+import SourceNote from '../SourceNote.astro';
+
+interface Props {
+  lang: Lang;
+  location: Location;
+  correction?: boolean;
+}
+
+const { lang, location, correction = true } = Astro.props;
+const copy = exploreText(lang);
+const directionsUrl = locationDirectionsUrl(location);
+const path = `${localePath(lang, '/map/')}#location-${location.id}`;
+const report = reportUrlFor({
+  title: location.name,
+  url: new URL(path, lgu.siteUrl).href,
+  source: pdfCitation(location.source, location.source_pages).href,
+});
+---
+
+{location.address && (
+  <p class="mt-2 text-fg-soft" lang="en">
+    {location.address}
+  </p>
+)}
+{location.directions && (
+  <p class="mt-2 text-fg-soft" lang="en">
+    {location.directions}
+  </p>
+)}
+{directionsUrl && (
+  <div class="mt-2">
+    <p class="text-sm text-fg-soft">{copy.externalDirections}</p>
+    <a
+      href={directionsUrl}
+      rel="external noreferrer"
+      class="inline-flex min-h-11 items-center font-bold text-accent underline"
+    >
+      {copy.mapDirections}
+    </a>
+  </div>
+)}
+<SourceNote
+  lang={lang}
+  source={location.source}
+  pages={location.source_pages}
+  lastVerified={location.last_verified}
+/>
+{location.pin && location.pin.source !== location.source && (
+  <a href={location.pin.source} class="inline-block text-sm text-accent underline" rel="external">
+    {copy.markerSource}
+  </a>
+)}
+{correction && (
+  <a href={report} class="mt-2 inline-block text-sm text-accent underline">
+    {copy.report}
+  </a>
+)}

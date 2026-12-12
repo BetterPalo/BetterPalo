@@ -3,6 +3,7 @@
 // Facts come from src/lib/site-facts.ts. Shortcut chips and the sample-sheet
 // button come from published guides, so they stay hidden until there are some.
 import Base from '../../layouts/Base.astro';
+import Explore from '../home/Explore.astro';
 import Glance from '../home/Glance.astro';
 import GetInTouch from '../home/GetInTouch.astro';
 import Hero from '../home/Hero.astro';
@@ -37,6 +38,7 @@ const hasHotlines = (await listHotlines()).length > 0;
   <SheetFeature lang={lang} sampleHref={sampleHref} />
   <PopularServices lang={lang} />
   <Glance lang={lang} />
+  <Explore lang={lang} />
   <OfficesSection lang={lang} />
   <Sources lang={lang} />
   <GetInTouch lang={lang} />

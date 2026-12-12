@@ -29,19 +29,21 @@ test('the home page search sends ?q= and the Filipino page searches Filipino pag
   await expect(page.locator('#search-results a[href^="/services/"]')).toHaveCount(0);
 });
 
-test('only guides and offices are in the index', async ({ page }) => {
-  // "Palo at a glance" lives on the home and About pages, which are not indexed.
+test('search returns published guides, offices and places', async ({ page }) => {
   await page.goto('/search/?q=barangays');
-  await expect(page.getByRole('status')).not.toHaveText(/Searching/);
+  await expect(page.locator('#search-results a').first()).toBeVisible();
   const hrefs = await page
     .locator('#search-results a')
     .evaluateAll((links) => links.map((a) => new URL((a as HTMLAnchorElement).href).pathname));
-  for (const href of hrefs) expect(href).toMatch(/^\/(services\/[^/]+|offices)\/$/);
+  for (const href of hrefs)
+    expect(href).toMatch(
+      /^\/(services\/[^/]+|offices(?:\/[^/]+)?|barangays(?:\/[^/]+)?|statistics|map)\/$/,
+    );
 });
 
 test('a search with no match says so and the page has no axe violations', async ({ page }) => {
   await page.goto('/search/?q=zzqxv');
-  await expect(page.getByRole('status')).toContainText('No guide or office matches');
+  await expect(page.getByRole('status')).toContainText('No results for');
   await expect(page.locator('#search-results li')).toHaveCount(0);
   const results = await new AxeBuilder({ page }).analyze();
   expect(results.violations).toEqual([]);
@@ -96,4 +98,10 @@ test('show more exposes pending state and focuses the first newly added result',
   await expect(page.locator('#search-results li')).toHaveCount(11);
   await expect(page.locator('#search-more')).toBeHidden();
   await expect(page.getByRole('link', { name: /Result 10/ })).toBeFocused();
+});
+
+test('a barangay search opens its published profile', async ({ page }) => {
+  await page.goto('/search/?q=Anahaway');
+  await page.locator('#search-results a[href="/barangays/anahaway/"]').click();
+  await expect(page.locator('h1')).toHaveText('Anahaway');
 });

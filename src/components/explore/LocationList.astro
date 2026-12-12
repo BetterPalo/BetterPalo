@@ -1,0 +1,151 @@
+---
+import { exploreText } from '../../i18n/explore';
+import type { Lang } from '../../i18n/locales';
+import type { listExplore } from '../../lib/explore-data';
+import { guidePath, localePath } from '../../lib/routes';
+import LocationDetails from './LocationDetails.astro';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  destinations: Awaited<ReturnType<typeof listExplore>>['destinations'];
+  preview?: boolean;
+}
+
+const { lang, id, destinations, preview = false } = Astro.props;
+const copy = exploreText(lang);
+const categories = { 'municipal-service': copy.municipalService, health: copy.health };
+const mapPath = localePath(lang, '/map/');
+---
+
+<section id={id} class="min-w-0 scroll-mt-24" aria-labelledby={`${id}-title`} tabindex="-1">
+  <h2 id={`${id}-title`} class="text-2xl tracking-title">
+    {copy.locationList}
+    {!preview && (
+      <span class="ml-1.5 text-base text-fg-soft" aria-live="polite">
+        (<span data-location-count>{destinations.length}</span>)
+      </span>
+    )}
+  </h2>
+  {destinations.length === 0 ? (
+    <p class="mt-3 text-fg-soft">{copy.locatorEmpty}</p>
+  ) : (
+    <>
+      {!preview && (
+        <>
+          {destinations.every(({ location }) => !location.pin) ? (
+            <p class="mt-2 text-sm text-fg-soft">{copy.locatorUnpinned}</p>
+          ) : (
+            destinations.some(({ location }) => !location.pin) && (
+              <p class="mt-2 text-sm text-fg-soft">{copy.mapMissingPins}</p>
+            )
+          )}
+          <form data-locator-filters hidden class="mt-4">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label class="block text-sm font-bold" for={`${id}-name`}>
+                  {copy.name}
+                </label>
+                <input
+                  id={`${id}-name`}
+                  class="mt-1 min-h-11 w-full border border-edge bg-surface px-3"
+                  type="search"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold" for={`${id}-category`}>
+                  {copy.category}
+                </label>
+                <select
+                  id={`${id}-category`}
+                  class="mt-1 min-h-11 w-full border border-edge bg-surface px-3"
+                >
+                  <option value="">{copy.allCategories}</option>
+                  {Object.entries(categories).map(([value, label]) => (
+                    <option value={value}>{label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <button
+              type="reset"
+              class="min-h-11 cursor-pointer text-sm font-bold text-accent underline"
+            >
+              {copy.clear}
+            </button>
+          </form>
+          <p data-location-empty hidden role="status" class="py-4 text-fg-soft">
+            {copy.emptyResults}
+          </p>
+        </>
+      )}
+      <ul class="mt-3 divide-y divide-edge border-y border-edge">
+        {destinations.map(({ location, offices, guides }) => (
+          <li
+            id={`location-${location.id}`}
+            data-location
+            data-name={location.name}
+            data-category={location.category}
+            data-latitude={location.pin?.latitude}
+            data-longitude={location.pin?.longitude}
+            class="scroll-mt-24 py-4 target:bg-canvas-alt"
+            tabindex="-1"
+          >
+            <p class="text-sm font-bold text-fg-soft">{categories[location.category]}</p>
+            <h3 class="mt-1 text-xl tracking-title" lang="en">
+              {preview ? (
+                <a href={`${mapPath}#location-${location.id}`} class="text-accent underline">
+                  {location.name}
+                </a>
+              ) : (
+                <a
+                  href={`#location-${location.id}`}
+                  class="underline decoration-edge hover:text-accent hover:decoration-current"
+                >
+                  {location.name}
+                </a>
+              )}
+            </h3>
+            <LocationDetails lang={lang} location={location} correction={!preview} />
+            {!preview && offices.length > 0 && (
+              <div class="mt-3">
+                <p class="text-sm font-bold">{copy.offices}</p>
+                <ul>
+                  {offices.map((office) => (
+                    <li>
+                      <a
+                        href={localePath(lang, `/offices/${office.id}/`)}
+                        class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+                        lang="en"
+                      >
+                        {office.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!preview && guides.length > 0 && (
+              <div class="mt-3">
+                <p class="text-sm font-bold">{copy.services}</p>
+                <ul>
+                  {guides.map((guide) => (
+                    <li>
+                      <a
+                        href={guidePath(lang, guide)}
+                        class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+                        lang="en"
+                      >
+                        {guide.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</section>

@@ -38,6 +38,11 @@ Add one small service worker, after v1 ships (M5+), with these rules:
 - **No install prompt.** The web manifest added for the site icon stays as it
   is; BetterPalo is not promoted as an installable app.
 
+Set `OFFLINE_GUIDES=false` at build time to omit registration. To remove an
+installed worker, build with `OFFLINE_GUIDES=remove` and serve the resulting
+`/guide-worker.js` at the same address. Browsers clear the guide caches and
+unregister when they receive the update.
+
 ## Consequences
 
 - A guide opened once stays readable in a queue with no signal, with an honest

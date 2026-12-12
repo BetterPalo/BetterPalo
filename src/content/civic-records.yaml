@@ -1,0 +1,29 @@
+- id: session-2026-09-22
+  kind: council
+  date: '2026-09-22'
+  source: 'https://carloloreto.com.ph/wp-content/uploads/2026/10/ITEM-NO.-01-3.pdf'
+  source_level: 1
+  source_pages: '4–8'
+  retrieved: 2026-12-09
+  last_verified: 2026-12-09
+  verified_by: Zyxavy
+  status: verified
+  notes: 'Minutes excerpt reproduced in Item 01 in the October 27 Leyte Provincial Board agenda. See docs/data-sources.md.'
+
+- id: philgeps-11436802
+  kind: procurement
+  reference: '11436802'
+  date: '2024-11'
+  buyer: 'MUNICIPALITY OF PALO - LEYTE LEYTE'
+  description:
+    en: 'Bantay Dagat pump boat'
+    fil: 'Bangkang de-motor para sa Bantay Dagat'
+  notice_status: awarded
+  source: 'https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/PrintableBidNoticeAbstractUI.aspx?refid=11436802'
+  source_level: 2
+  source_pages: null
+  retrieved: 2026-12-08
+  last_verified: 2026-12-08
+  verified_by: Zyxavy
+  status: verified
+  notes: 'Reuses the source check recorded by Zyxavy in docs/research/transparency-sources.md (PR #102). Awarded is the status shown on this historical bid notice.'

@@ -63,6 +63,11 @@ const headingClass = 'mb-4 text-[0.8125rem] font-bold tracking-label text-stone 
           </li>
         ))}
         <li>
+          <a href={localizedPath(lang, '/privacy/')} class={linkClass}>
+            {t(lang, 'page.privacy')}
+          </a>
+        </li>
+        <li>
           <a href={REPO_URL} rel="external" class={linkClass}>
             {t(lang, 'footer.source')}
             <Icon name="ne" class="size-3.5" />

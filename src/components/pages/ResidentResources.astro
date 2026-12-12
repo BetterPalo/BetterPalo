@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { listServiceDirectory } from '../../lib/data';
+import { guidePath, localizedPath } from '../../lib/routes';
+import { lgu } from '../../config/lgu';
+import { REPO_URL } from '../../lib/site';
+import SourceNote from '../SourceNote.astro';
+
+interface Props {
+  lang: Lang;
+  topic: 'health' | 'business' | 'documents' | 'faq' | 'sources';
+}
+const { lang, topic } = Astro.props;
+const en = lang === 'en';
+const title = t(lang, `page.${topic}`);
+const directory = await listServiceDirectory();
+const guides = directory.services.filter((s) => topic === 'documents' || s.category === topic);
+const questions: [string, string, string][] = en
+  ? [
+      [
+        'What should I bring?',
+        'Open your service guide and check the documents, number of copies and conditions before leaving.',
+        '/services/',
+      ],
+      [
+        'Which office should I call?',
+        'Choose the office that handles your service. Use the listed number to confirm hours and directions.',
+        '/offices/',
+      ],
+      [
+        'Can I apply or pay here?',
+        'BetterPalo publishes information only. Follow the official instructions in the guide.',
+        '/how-it-works/',
+      ],
+      [
+        'How do I report an error?',
+        'Use the correction link on the affected page. Include the official source and omit personal details.',
+        '/contribute/',
+      ],
+    ]
+  : [
+      [
+        'Ano ang dadalhin ko?',
+        'Tingnan ang mga dokumento, bilang ng kopya at kondisyon sa gabay bago umalis.',
+        '/services/',
+      ],
+      [
+        'Aling opisina ang tatawagan?',
+        'Piliin ang opisina para sa serbisyo. Tawagan ito para tiyakin ang oras at lokasyon.',
+        '/offices/',
+      ],
+      [
+        'Puwede bang mag-apply o magbayad dito?',
+        'Impormasyon lamang ang ibinibigay ng BetterPalo. Sundin ang opisyal na tagubilin sa gabay.',
+        '/how-it-works/',
+      ],
+      [
+        'Paano itatama ang mali?',
+        'Gamitin ang link sa pagwawasto sa pahina. Isama ang opisyal na sanggunian at huwag magbigay ng personal na detalye.',
+        '/contribute/',
+      ],
+    ];
+const sources = en
+  ? [
+      'We check municipal rules against official local documents or office confirmations. We use national agencies for statistics and national programs, and government directories for public contacts.',
+      'Social posts, third-party copies and community tips help us find leads. A maintainer checks them against official sources before publishing service requirements or contact numbers.',
+      'The date checked tells you when a reviewer compared the entry with its source. It can differ from the effective date. Use the correction link on the affected page to flag a change.',
+    ]
+  : [
+      'Sinusuri namin ang mga tuntunin gamit ang dokumento o kumpirmasyon ng munisipyo. Galing sa mga pambansang ahensiya ang estadistika at programa. Ginagamit ang direktoryo ng pamahalaan para sa mga detalye ng opisina.',
+      'Sinusuri muna ang mga post, kopya at mungkahi ng komunidad gamit ang opisyal na sanggunian bago ilathala ang mga kinakailangan at numero ng telepono.',
+      'Ang petsa ng pagsusuri ay kung kailan inihambing ang impormasyon sa sanggunian. Maaaring iba ang petsa ng bisa. Gamitin ang link sa pagwawasto para ipaalam ang pagbabago.',
+    ];
+const link = 'font-bold text-accent underline underline-offset-4';
+---
+
+<Base lang={lang} title={title}>
+  <h1 class="mb-6 text-4xl tracking-headline">{title}</h1>
+  {topic === 'faq' ? (
+    questions.map(([question, answer, path]) => (
+      <section class="border-t border-edge py-5">
+        <h2 class="text-xl">
+          <a class={link} href={localizedPath(lang, path)}>
+            {question}
+          </a>
+        </h2>
+        <p class="mt-2">{answer}</p>
+      </section>
+    ))
+  ) : topic === 'sources' ? (
+    <>
+      {sources.map((text) => (
+        <p class="mb-4 max-w-prose">{text}</p>
+      ))}
+      <a class={link} href={REPO_URL + '/blob/main/docs/data-sources.md'} rel="external">
+        {en ? 'Read the source register' : 'Tingnan ang talaan ng mga sanggunian'}
+      </a>
+    </>
+  ) : (
+    <>
+      {topic === 'documents' && (
+        <p>
+          <a lang="en" class={link} href={lgu.charter.url} rel="external">
+            {lgu.charter.title}, {lgu.charter.edition} (PDF)
+          </a>
+        </p>
+      )}
+      {topic === 'business' && guides.some((s) => s.id === 'business-permit') && (
+        <p>
+          {en
+            ? 'The permit guide covers new applications and renewals. Check the conditions for your business type and the separate fire inspection requirements for each transaction.'
+            : 'Saklaw ng gabay ang bagong aplikasyon at pag-renew. Tingnan ang mga kondisyon para sa uri ng negosyo at mga kailangan sa inspeksiyon sa sunog para sa bawat transaksiyon.'}
+        </p>
+      )}
+      <ul class="mt-6 divide-y divide-edge border-y border-edge">
+        {guides.map((s) => {
+          const office = directory.officeFor(s);
+          return (
+            <li class="py-5">
+              <h2 class="text-xl">
+                <a class={link} lang="en" href={guidePath(lang, s)}>
+                  {s.name}
+                </a>
+              </h2>
+              {office ? (
+                <a
+                  class="mt-2 inline-block underline"
+                  lang="en"
+                  href={localizedPath(lang, `/offices/${office.id}/`)}
+                >
+                  {s.office}
+                </a>
+              ) : (
+                <p lang="en">{s.office}</p>
+              )}
+              {topic !== 'documents' && (
+                <p class="mt-3" lang="en">
+                  {s.description}
+                </p>
+              )}
+              <SourceNote
+                lang={lang}
+                source={s.source}
+                pages={s.source_pages}
+                lastVerified={s.last_verified}
+              />
+            </li>
+          );
+        })}
+      </ul>
+      {!guides.length && (
+        <a class={link} href={localizedPath(lang, '/services/')}>
+          {t(lang, 'nav.services')}
+        </a>
+      )}
+    </>
+  )}
+</Base>

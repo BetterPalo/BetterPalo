@@ -7,15 +7,17 @@ import Icon from '../Icon.astro';
 import SourceNote from '../SourceNote.astro';
 import NotStated from '../guide/NotStated.astro';
 import { t, type Lang } from '../../i18n/ui';
+import { exploreText } from '../../i18n/explore';
 import { listOfficials, listServiceDirectory } from '../../lib/data';
 import { telHref } from '../../lib/guide';
-import { guidePath } from '../../lib/routes';
+import { guidePath, localePath } from '../../lib/routes';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
+const copy = exploreText(lang);
 // Office and official names are English data on the Filipino page (D6).
 const dataLang = lang === 'en' ? undefined : 'en';
 const [{ offices: verifiedOffices }, officials] = await Promise.all([
@@ -132,6 +134,15 @@ const council = officials.filter((o) => o.position === 'sb-member');
                   pages={o.source_pages}
                   lastVerified={o.last_verified}
                 />
+                <a
+                  href={localePath(lang, `/offices/${o.id}/`)}
+                  class="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-accent underline"
+                >
+                  {copy.office}{' '}
+                  <span class="sr-only" lang={dataLang}>
+                    {o.name}
+                  </span>
+                </a>
               </div>
               <div class="grid content-start gap-4">
                 {o.phone !== null && (

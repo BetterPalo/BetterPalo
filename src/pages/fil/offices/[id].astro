@@ -1,0 +1,12 @@
+---
+import OfficeProfile from '../../../components/pages/OfficeProfile.astro';
+export { officeStaticPaths as getStaticPaths } from '../../../lib/explore-data';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<OfficeProfile lang="fil" id={id} />

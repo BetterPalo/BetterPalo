@@ -1,0 +1,54 @@
+---
+import type { Lang } from '../../i18n/locales';
+import { registerGuideWorker } from '../../lib/offline-guides';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [saved, caution] =
+  lang === 'fil'
+    ? [
+        'Walang koneksiyon. Na-save ang kopyang ito noong',
+        'Maaaring nagbago na ang bayarin at mga hakbang.',
+      ]
+    : ['You are offline. This copy was saved on', 'Fees and steps may have changed.'];
+---
+
+<aside id="guide-offline" class="wrap pt-4 has-[time:empty]:hidden" data-pagefind-ignore>
+  <p class="max-w-prose border border-edge bg-sun-light px-4 py-3 text-sm text-ink">
+    {saved} <time data-guide-saved></time>. {caution}
+  </p>
+</aside>
+{registerGuideWorker && <script is:inline data-guide-offline-registration>
+  if ('serviceWorker' in navigator) {
+    const sw = navigator.serviceWorker;
+    const firstVisit = !sw.controller;
+    const saved = Date.now();
+    const loaded =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+    sw.register('/guide-worker.js', { updateViaCache: 'none' })
+      .then(() => sw.ready)
+      .then(async ({ active }) => {
+        if (!firstVisit) return;
+        await loaded;
+        const snapshot = document.documentElement.cloneNode(true);
+        snapshot.querySelector('#guide-share [role="status"]')?.replaceChildren();
+        snapshot
+          .querySelectorAll(
+            '[data-share-native], [data-share-copy], [data-share-print], [data-share-manual]',
+          )
+          .forEach((element) => element.setAttribute('hidden', ''));
+        const assets = performance.getEntriesByType('resource').map(({ name }) => name);
+        active?.postMessage({
+          html: '<!doctype html>' + snapshot.outerHTML,
+          assets,
+          saved,
+        });
+      })
+      .catch(() => {});
+  }
+</script>}

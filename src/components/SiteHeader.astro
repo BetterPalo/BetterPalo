@@ -16,7 +16,7 @@ import {
   routeAlternates,
   routeExists,
 } from '../lib/routes';
-import { SEARCH_PATH, navItems } from '../lib/site';
+import { SEARCH_PATH, navGroups } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -27,12 +27,16 @@ const { lang, guide } = Astro.props;
 
 const current = normalizePath(Astro.url.pathname);
 const home = localePath(lang);
-const links = navItems
-  .filter((item) => routeExists(item.path))
-  .map((item) => {
-    const href = localizedPath(lang, item.path);
-    return { href, label: t(lang, item.key), current: href === current };
-  });
+const groups = navGroups
+  .map((group) => ({
+    label: t(lang, group.key),
+    items: group.items
+      .filter((item) => routeExists(item.path))
+      .map((item) => ({ href: localizedPath(lang, item.path), label: t(lang, item.key) })),
+  }))
+  .filter((group) => group.items.length);
+const services = localizedPath(lang, '/services/');
+const sitemap = localizedPath(lang, '/sitemap/');
 
 const alternates = routeAlternates(lang, current, guide);
 const showFind = routeExists(SEARCH_PATH);
@@ -61,7 +65,7 @@ const findHref = localizedPath(lang, SEARCH_PATH);
       </span>
     </a>
 
-    {links.length > 0 && (
+    {groups.length > 0 && (
       <nav aria-label={t(lang, 'nav.label')} class="ml-auto">
         <button
           type="button"
@@ -73,18 +77,37 @@ const findHref = localizedPath(lang, SEARCH_PATH);
           <span class="max-[30rem]:sr-only">{t(lang, 'nav.menu')}</span>
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
-          {links.map((link) => (
+          <li>
+            <a href={services} aria-current={current === services ? 'page' : undefined}>
+              {t(lang, 'nav.services')}
+            </a>
+          </li>
+          {groups.map((group, i) => (
             <li>
-              <a href={link.href} aria-current={link.current ? 'page' : undefined}>
-                {link.label}
-              </a>
+              <button type="button" class="nav-group" popovertarget={`group-${i}`}>
+                {group.label} <span aria-hidden="true">▾</span>
+              </button>
+              <ul id={`group-${i}`} popover="auto" class="destinations">
+                {group.items.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
+          <li>
+            <a href={sitemap} aria-current={current === sitemap ? 'page' : undefined}>
+              {t(lang, 'nav.sitemap')}
+            </a>
+          </li>
         </ul>
       </nav>
     )}
 
-    <div class:list={['flex shrink-0 items-center gap-2', links.length === 0 && 'ml-auto']}>
+    <div class:list={['flex shrink-0 items-center gap-2', groups.length === 0 && 'ml-auto']}>
       <div
         role="group"
         aria-label={t(lang, 'lang.label')}
@@ -230,7 +253,7 @@ const findHref = localizedPath(lang, SEARCH_PATH);
       position: static;
       display: flex;
       align-items: center;
-      gap: 1.75rem;
+      gap: clamp(0.65rem, 1.2vw, 1.5rem);
       inline-size: auto;
       max-block-size: none;
       padding: 0;
@@ -254,6 +277,48 @@ const findHref = localizedPath(lang, SEARCH_PATH);
     .site-menu a:hover {
       background: transparent;
       color: var(--color-paper);
+    }
+  }
+
+  .nav-group {
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    padding: 0.7rem 1.1rem;
+    cursor: pointer;
+  }
+  .destinations {
+    margin: auto;
+    width: min(21rem, 90vw);
+    max-height: 75dvh;
+    padding: 0.5rem;
+    overflow: auto;
+    background: var(--color-flag-deep);
+    color: var(--color-paper);
+    border: 1px solid var(--color-flag-bright);
+    box-shadow: 0 10px 40px #0004;
+  }
+  .destinations a {
+    white-space: normal;
+    padding: 0.75rem 1rem;
+    color: inherit;
+  }
+  .destinations a:hover,
+  .nav-group:hover {
+    background: var(--color-flag);
+  }
+  @media (min-width: 66rem) {
+    .nav-group {
+      padding: 0.6rem 0;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+    @supports (position-area: bottom) {
+      .destinations {
+        position-area: bottom;
+        position-try-fallbacks: flip-inline;
+        margin: 0.75rem 0 0;
+      }
     }
   }
 </style>

@@ -1,0 +1,64 @@
+---
+import { lgu } from '../../config/lgu';
+import { exploreText } from '../../i18n/explore';
+import type { Lang } from '../../i18n/locales';
+import { listExplore } from '../../lib/explore-data';
+import { localePath } from '../../lib/routes';
+import LocationList from '../explore/LocationList.astro';
+import MapControl from '../explore/MapControl.astro';
+import SectionHead from '../SectionHead.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = exploreText(lang);
+const { destinations } = await listExplore();
+const preview = lgu.name === 'Palo' && lgu.province === 'Leyte';
+const showMap = preview || destinations.some(({ location }) => location.pin);
+---
+
+<section id="explore" class="wrap py-section" aria-labelledby="explore-title" data-locator>
+  <SectionHead
+    id="explore-title"
+    title={copy.explore}
+    highlight=""
+    sub={copy.locatorIntro}
+    more={{ href: localePath(lang, '/map/'), label: copy.openLocator }}
+    compact
+  />
+  <div class:list={['grid items-start gap-6', showMap && 'min-[54rem]:grid-cols-2']}>
+    {showMap && <MapControl lang={lang} id="explore-map" preview={preview} />}
+    <div>
+      <LocationList
+        lang={lang}
+        id="explore-map-list"
+        destinations={destinations.slice(0, 5)}
+        preview
+      />
+      <ul class="mt-4 flex flex-wrap gap-x-6">
+        <li>
+          <a
+            href={localePath(lang, '/barangays/')}
+            class="inline-flex min-h-11 items-center font-bold text-accent underline"
+          >
+            {copy.barangays}
+          </a>
+        </li>
+        <li>
+          <a
+            href={localePath(lang, '/statistics/')}
+            class="inline-flex min-h-11 items-center font-bold text-accent underline"
+          >
+            {copy.statistics}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../lib/locator-client';
+</script>

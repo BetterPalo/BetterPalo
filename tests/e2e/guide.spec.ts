@@ -188,6 +188,72 @@ test('the print button shows with JS and calls window.print', async ({ page }) =
   expect(await page.evaluate(() => (window as unknown as { printed: boolean }).printed)).toBe(true);
 });
 
+test('related guides link to published guides in the current language', async ({ page }) => {
+  await page.goto('/fil/services/marriage-license/');
+  const related = page.getByRole('region', { name: 'Mga kaugnay na gabay' });
+  const registration = related.getByRole('link', { name: 'Registration of Marriage Certificate' });
+  await expect(registration).toHaveAttribute('href', '/fil/services/marriage-registration/');
+  await registration.click();
+  await expect(page).toHaveURL(/\/fil\/services\/marriage-registration\/$/);
+});
+
+test('a long guide prints all checklist entries with copy counts and conditions', async ({
+  page,
+}) => {
+  await page.goto('/services/business-permit/');
+  const list = page.locator('#guide-bring-list');
+  const items = list.getByRole('checkbox');
+  expect(await items.count()).toBeGreaterThan(25);
+  await items.first().check();
+  await page.emulateMedia({ media: 'print' });
+  await expect(items.first()).toBeChecked();
+  await expect(items.last()).toBeVisible();
+  await expect(list.locator('li').last()).toContainText('Other requirements as may be appropriate');
+  await expect(list.locator('li').last()).toContainText('Copies');
+  const pdf = await page.pdf({ format: 'A4' });
+  expect(pdf.toString('latin1').match(/\/Type\s*\/Page(?![a-zA-Z])/g)?.length).toBeGreaterThan(1);
+});
+
+test('native share cancellation stays quiet and a failed share offers the canonical link', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const calls: ShareData[] = [];
+    Object.assign(window, { shareCalls: calls });
+    Object.defineProperty(navigator, 'share', {
+      value: async (data: ShareData) => {
+        calls.push(data);
+        throw new DOMException(
+          'Test rejection',
+          calls.length === 1 ? 'AbortError' : 'NotAllowedError',
+        );
+      },
+    });
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async () => {
+          throw new DOMException('Blocked', 'NotAllowedError');
+        },
+      },
+    });
+  });
+  await page.goto(`${EN}?example=private#guide-bring`);
+  await page.locator('#guide-bring-list').getByRole('checkbox').first().check();
+  const share = page.locator('#guide-share [data-share-native] button');
+  const field = page.locator('#guide-share [data-share-manual] input');
+  await share.click();
+  const shareCalls = () =>
+    page.evaluate(() => (window as Window & { shareCalls?: ShareData[] }).shareCalls);
+  await expect.poll(shareCalls).toEqual([{ title: expect.any(String), url: pageUrl(EN) }]);
+  await expect(field).toBeHidden();
+  await expect(page.locator('#guide-share [role="status"]')).toBeEmpty();
+
+  await share.click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue(pageUrl(EN));
+  await expect.poll(shareCalls).toHaveLength(2);
+});
+
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false });
 

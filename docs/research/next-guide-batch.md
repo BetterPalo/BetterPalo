@@ -27,6 +27,46 @@ There is no traffic or search data yet, so demand is judged three ways:
 Once Web Analytics is on (#11), compare this list with the site's searches
 and page views, and reorder it.
 
+## Published coverage
+
+The site has **22 published guide IDs**. They cover **22 of the 112 external
+Charter entries** in the 2026 inventory. Count by Charter office and entry
+letter. The business-permit guide covers both new permits and renewals under
+the same entry. It counts as one guide and one Charter entry.
+
+| Charter office and covered entries | Published guide IDs |
+| --- | --- |
+| Mayor, administration B | `mayors-certification` |
+| Business Permits A | `business-permit` |
+| Assessor A, F | `transfer-tax-declaration-ownership`, `certified-copy-tax-declaration` |
+| Civil Registrar A, B, C, D, F, L | `timely-birth-registration`, `late-birth-registration`, `marriage-registration`, `timely-death-registration`, `marriage-license`, `civil-registry-certified-copy` |
+| Engineer C, D | `building-permit`, `occupancy-permit` |
+| Municipal Health C | `medical-and-health-certificate` |
+| Planning and Development A | `zoning-certification` |
+| Social Welfare A, E, G | `aid-to-individuals-in-crisis`, `solo-parent-id-ra-8972`, `pwd-id-ra-9442` |
+| Senior Citizens A, C | `new-senior-citizen-id-and-booklets`, `social-pension-application` |
+| Treasurer A, B, C | `cedula`, `real-property-tax-payment`, `real-property-tax-clearance` |
+
+## Next candidates for review
+
+The goal is 50 verified guides. Check these entries against the Charter in
+this order until traffic and search data are available. The page ranges below
+come from the inventory and provide a starting point for that check.
+
+| Priority | Charter entries | Reason |
+| --- | --- | --- |
+| 1 | Civil Registrar E, I and J, pp. 97–99 and 103–106 | Late death registration and civil record corrections have different requirements from timely registration. |
+| 2 | Social Welfare B and D, pp. 200–203 | Check the scope of school referrals and eligibility with the source before describing any assistance. The published AICS guide already covers the combined crisis assistance entry. |
+| 3 | Municipal Health A and K, pp. 140–144 and 158–159 | Confirm service access for outpatient care and animal bites. Use the health page if an office listing answers the question. |
+| 4 | Employment A, pp. 44–45, and Agriculture A and C, pp. 56–57 and 59–62 | Extend coverage to recruitment, technical assistance and registration. |
+| 5 | Public Market A and F, pp. 32–34 and 39–40, and Engineer A and E, pp. 124–126 and 133–135 | Add market stall and clearance procedures, electrical permits and fencing permits. |
+| 6 | MDRRMO A and D, pp. 111 and 116–117 | Check how residents get preparedness materials and incident certification. |
+
+Use the existing business-permit guide for verified renewal facts from
+Business Permits A. Keep the BPLS route under
+[#85](https://github.com/BetterPalo/BetterPalo/issues/85) until an end-to-end
+test confirms it.
+
 ## Batch 2, in order
 
 | # | Service | Office | Pages | Why now |
@@ -69,4 +109,10 @@ and page views, and reorder it.
 2. Leave `status: needs_confirmation` and open a pull request.
 3. A second team member checks every field against the PDF and sets
    `verified_by` and `last_verified` (ADR 0017).
-4. Track Filipino review under #59 when that work resumes.
+4. Track Filipino review under #59. A fluent reviewer checks the whole guide
+   against the current source, including quantities, exceptions, fees and steps.
+   Record the reviewer and date in `filipino.reviewed_by` and
+   `filipino.reviewed_on`. Copy the English guide's `data-guide-revision`
+   into `filipino.source_revision` and store the complete reviewed text under
+   `filipino.text`. Source changes cause the Filipino guide to show the current
+   English text until a new review is recorded.

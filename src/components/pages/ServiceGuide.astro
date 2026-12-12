@@ -3,54 +3,56 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../PageHero.astro';
 import PageLinks from '../PageLinks.astro';
 import GuideDetails from '../guide/GuideDetails.astro';
+import GuideDestination from '../guide/GuideDestination.astro';
+import GuideOffline from '../guide/GuideOffline.astro';
 import GuideSheet from '../guide/GuideSheet.astro';
 import GuideShare from '../guide/GuideShare.astro';
 import GuideSource from '../guide/GuideSource.astro';
 import { lgu } from '../../config/lgu';
 import { t, type Lang } from '../../i18n/ui';
 import { formatDate, isoDate } from '../../lib/guide';
+import type { GuidePageProps } from '../../lib/guide-pages';
+import { guideSourceRevision, localizeGuide } from '../../lib/guide-translation';
 import { pdfCitation } from '../../lib/pdf-citation';
-import type { Service } from '../../lib/data';
 import { guidePath } from '../../lib/routes';
 import { reportUrlFor } from '../../lib/site';
 import { guideJsonLd, jsonForScript } from '../../lib/structured-data';
 
-interface Props {
+interface Props extends GuidePageProps {
   lang: Lang;
-  service: Service;
-  officePhone: string | null;
 }
 
-const { lang, service, officePhone } = Astro.props;
+const { lang, service, officePhone, related } = Astro.props;
+const { guide, contentLang, translation } = localizeGuide(lang, service);
 
-// The guide content is English on the Filipino page, so it is tagged `en` (D6).
-const dataLang = lang === 'en' ? undefined : 'en';
+const dataLang = lang === contentLang ? undefined : contentLang;
 const pageUrl = new URL(guidePath(lang, service), lgu.siteUrl).href;
 const report = reportUrlFor({
-  title: service.name,
+  title: guide.name,
   url: pageUrl,
   source: pdfCitation(service.source, service.source_pages).href,
 });
 const lastVerified = formatDate(service.last_verified, lang);
-const ogDescription = `${service.office} · ${t(lang, 'guide.lastVerified')} ${lastVerified}`;
+const ogDescription = `${guide.office} · ${t(lang, 'guide.lastVerified')} ${lastVerified}`;
 ---
 
 <Base
-  title={service.name}
+  title={guide.name}
   lang={lang}
-  description={service.description}
+  description={guide.description}
   width="full"
-  og={{ title: service.name, description: ogDescription, url: pageUrl }}
+  og={{ title: guide.name, description: ogDescription, url: pageUrl }}
   report={report}
   searchable
   guide={service}
 >
-  <script type="application/ld+json" set:html={jsonForScript(guideJsonLd(service, pageUrl, lgu))} />
-  <article data-guide>
+  <script type="application/ld+json" set:html={jsonForScript(guideJsonLd(guide, pageUrl, lgu))} />
+  <article data-guide data-guide-revision={guideSourceRevision(service)}>
+    <GuideOffline lang={lang} />
     <PageHero
       id="guide-title"
-      title={service.name}
-      lead={service.office}
+      title={guide.name}
+      lead={guide.office}
       titleLang={dataLang}
       leadLang={dataLang}
     >
@@ -62,7 +64,7 @@ const ogDescription = `${service.office} · ${t(lang, 'guide.lastVerified')} ${l
         <p id="guide-updated" class="mt-1 text-sm text-fg-soft">
           <b>{t(lang, 'guide.updated')}</b>{' '}
           <time datetime={isoDate(service.updated)}>{formatDate(service.updated, lang)}</time>
-          {service.update_note && <span lang={dataLang}>: {service.update_note}</span>}
+          {guide.update_note && <span lang={dataLang}>: {guide.update_note}</span>}
         </p>
       )}
       <PageLinks
@@ -76,22 +78,56 @@ const ogDescription = `${service.office} · ${t(lang, 'guide.lastVerified')} ${l
       />
     </PageHero>
 
-    {lang !== 'en' && (
-      <div class="wrap pb-5">
+    {(translation === 'untranslated' || translation === 'stale') && (
+      <div class="wrap pb-5" data-pagefind-ignore>
         <p
           id="guide-pending"
           class="max-w-prose border border-edge bg-canvas-alt px-4 py-3 text-sm"
         >
-          <b>{t(lang, 'guide.pending.label')}</b> {t(lang, 'guide.pending.body')}
+          {translation === 'untranslated' ? (
+            <>
+              <b>{t(lang, 'guide.pending.label')}</b> {t(lang, 'guide.pending.body')}
+            </>
+          ) : (
+            'May nagbago sa opisyal na sanggunian. Nasa Ingles ang kasalukuyang gabay habang sinusuri ang salin.'
+          )}
         </p>
       </div>
     )}
 
-    <GuideSheet lang={lang} service={service} officePhone={officePhone} />
+    <GuideSheet lang={lang} contentLang={contentLang} service={guide} officePhone={officePhone} />
+    <GuideDestination lang={lang} service={service} />
     <div class="no-print wrap pb-8 sm:pb-10">
       <GuideShare lang={lang} pageUrl={pageUrl} />
     </div>
-    <GuideDetails lang={lang} service={service} />
+    <GuideDetails lang={lang} contentLang={contentLang} service={guide} />
     <GuideSource lang={lang} service={service} pageUrl={pageUrl} report={report} />
+    {related.length > 0 && (
+      <section
+        class="no-print wrap pb-section"
+        aria-labelledby="guide-related"
+        data-pagefind-ignore
+      >
+        <h2 id="guide-related" class="mb-4 text-2xl tracking-title">
+          {lang === 'fil' ? 'Mga kaugnay na gabay' : 'Related guides'}
+        </h2>
+        <ul class="grid gap-2">
+          {related.map((target) => {
+            const item = localizeGuide(lang, target);
+            return (
+              <li>
+                <a
+                  href={guidePath(lang, target)}
+                  lang={item.contentLang === lang ? undefined : item.contentLang}
+                  class="inline-flex min-h-11 items-center font-semibold text-accent underline"
+                >
+                  {item.guide.name}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
   </article>
 </Base>

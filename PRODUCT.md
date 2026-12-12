@@ -40,10 +40,13 @@ Nothing is published without passing the verified-only gate.
 
 ## Operating Context
 
-- v1 scope: about 10 to 12 service guides, offices and officials, hotlines,
-  About Palo with the 33-barangay list and PSA 2024 census figures and a
-  statistics page, official resource
-  links, search, English and Filipino, printable one-page service sheets.
+- The portal includes service guides, printable checklists, office and
+  barangay profiles, hotlines, population statistics and a map. Residents
+  can reopen visited guides offline and see when a copy was saved.
+- The civic indexes cover selected measures, council sessions and procurement
+  notices. Each index explains coverage and links to original sources.
+- English and Filipino pages share templates. Guide translations require a
+  current review. Until then the source text stays in English with a notice.
 - An "unofficial" banner and a "report a wrong detail" link appear on every
   page.
 - Part of the BetterGov.ph / BetterLGU community of civic portals (for
@@ -53,8 +56,8 @@ Nothing is published without passing the verified-only gate.
 
 - Publishes information only: no payments, applications, accounts, or acting
   as an official channel.
-- Out of scope for v1: legislation, budget/COA/procurement views, project
-  tracking, maps, citizen reports, Waray, a CMS.
+- Full budget and project indexes need verified records. Waray needs a
+  fluent reviewer. Citizen submissions and a CMS remain outside scope.
 - Hotlines and office phone numbers are published with their source and date
   when they come from an official (level 1 to 3) source. From any other source
   they stay unpublished until confirmed by a call. BPLS online claims stay

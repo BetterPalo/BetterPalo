@@ -131,10 +131,12 @@ export async function listResources(): Promise<Resource[]> {
 }
 
 /** Municipal records with verified provenance. */
-export async function listLegislation(): Promise<PublishedRecord<LegislationData>[]> {
+export async function listLegislation({
+  includeSamples = true,
+}: { includeSamples?: boolean } = {}): Promise<PublishedRecord<LegislationData>[]> {
   const [real, samples] = await Promise.all([
     getCollection('legislation'),
-    getCollection('sampleLegislation'),
+    includeSamples ? getCollection('sampleLegislation') : [],
   ]);
   return [...real, ...samples].map(({ data }) => data).filter(isPublished);
 }

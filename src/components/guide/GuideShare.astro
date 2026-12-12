@@ -14,9 +14,13 @@ const { lang, pageUrl } = Astro.props;
 const url = encodeURIComponent(pageUrl);
 const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
 const messengerHref = `fb-messenger://share/?link=${url}`;
+const [copyLabel, copied, manualLabel] =
+  lang === 'fil'
+    ? ['Kopyahin ang link', 'Nakopya ang link.', 'Piliin at kopyahin ang link na ito.']
+    : ['Copy link', 'Link copied.', 'Select and copy this link.'];
 ---
 
-<div id="guide-share" data-url={pageUrl} data-pagefind-ignore>
+<div id="guide-share" data-url={pageUrl} data-copied={copied} data-pagefind-ignore>
   <div class="flex flex-wrap gap-3">
     <Button href={facebookHref} variant="line" icon="ne" target="_blank" rel="external noopener">
       {t(lang, 'guide.share.facebook')}
@@ -28,6 +32,9 @@ const messengerHref = `fb-messenger://share/?link=${url}`;
     <div hidden class="contents" data-share-native>
       <Button variant="line">{t(lang, 'guide.share.native')}</Button>
     </div>
+    <div hidden class="contents" data-share-copy>
+      <Button variant="line">{copyLabel}</Button>
+    </div>
     <div hidden class="contents" data-share-print>
       <Button variant="flag" icon="print">
         {t(lang, 'guide.share.print')}
@@ -35,22 +42,49 @@ const messengerHref = `fb-messenger://share/?link=${url}`;
     </div>
   </div>
   <p class="mt-2 text-sm text-fg-soft">{t(lang, 'guide.share.messengerHint')}</p>
+  <p role="status" class="text-sm text-fg-soft"></p>
+  <label hidden data-share-manual class="mt-2 max-w-prose text-sm">
+    {manualLabel}
+    <input type="url" readonly value={pageUrl} class="mt-1 block w-full border border-edge p-2" />
+  </label>
 </div>
 
 <script>
-  // Print and native share need JS, so their buttons render hidden and show here.
   const bar = document.querySelector<HTMLElement>('#guide-share');
-  const print = bar?.querySelector<HTMLElement>('[data-share-print]');
-  if (print) {
-    print.hidden = false;
-    print.querySelector('button')?.addEventListener('click', () => window.print());
-  }
-  const native = bar?.querySelector<HTMLElement>('[data-share-native]');
-  if (native && 'share' in navigator) {
-    native.hidden = false;
-    native.querySelector('button')?.addEventListener('click', () => {
-      // A cancelled share rejects with AbortError; nothing to do.
-      navigator.share({ title: document.title, url: bar?.dataset.url }).catch(() => {});
-    });
+  const url = bar?.dataset.url;
+  if (bar && url) {
+    const status = bar.querySelector('[role="status"]');
+    const manual = bar.querySelector<HTMLElement>('[data-share-manual]');
+    const input = manual?.querySelector('input');
+    const copyLink = async () => {
+      if (status) status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(url);
+        if (status) status.textContent = bar.dataset.copied ?? '';
+        if (manual) manual.hidden = true;
+      } catch {
+        if (manual) manual.hidden = false;
+        input?.focus();
+        input?.select();
+      }
+    };
+    const actions = {
+      print: () => window.print(),
+      copy: copyLink,
+      native: async () => {
+        try {
+          await navigator.share({ title: document.title, url });
+        } catch (error) {
+          if (!(error instanceof DOMException && error.name === 'AbortError')) await copyLink();
+        }
+      },
+    };
+    for (const [name, action] of Object.entries(actions)) {
+      if (name === 'native' && typeof navigator.share !== 'function') continue;
+      const control = bar.querySelector<HTMLElement>(`[data-share-${name}]`);
+      if (!control) continue;
+      control.hidden = false;
+      control.querySelector('button')?.addEventListener('click', action);
+    }
   }
 </script>
