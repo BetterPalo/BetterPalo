@@ -31,6 +31,7 @@ GitHub (UI or `gh`); this file keeps them versioned.
 | Label | Color | Description |
 | --- | --- | --- |
 | `good first issue` | `#7057FF` | Beginner-friendly |
+| `open for everyone` | `#168467` | Anyone can claim a task or a portion in a comment. Normal review requirements still apply. |
 | `help wanted` | `#008672` | Extra hands needed |
 | `blocked` | `#B60205` | Waiting on something else |
 | `needs-source` | `#E99695` | Needs a verifiable public source |

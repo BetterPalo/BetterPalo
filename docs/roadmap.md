@@ -1,48 +1,45 @@
 ---
-title: BetterPalo roadmap and TODOs
-description: The pre-v2 cleanup, v2 release checklist, and follow-up work for BetterPalo.
+title: BetterPalo roadmap
+description: The December 2026 deployment, outstanding release checks and proposed work.
 ---
 
-See the [release specifications](specs/index.md) and
-[implementation record](specs/implementation.md) for work on the v2 and v3
-branch. [Issue #104](https://github.com/BetterPalo/BetterPalo/issues/104)
-tracks the proposal. [Issue #105](https://github.com/BetterPalo/BetterPalo/issues/105)
-tracks the remaining release checks, content gaps and civic pages.
+[PR #107](https://github.com/BetterPalo/BetterPalo/pull/107) deployed on
+December 12, 2026. The [implementation record](specs/implementation.md)
+lists what residents can use. The [launch log](launch/readiness.md)
+separates automated results from outstanding manual checks.
 
-## Before v2
-
-- [x] **Fix the Resources accessibility checks in English and Filipino.**
-  Give the duplicate landmarks distinct, useful names and rerun axe on the
-  production and sample builds.
-- [x] **Fix the home-page browser test timeouts.** Make the dark-device tests
-  wait for the page state they assert. Run the visual assertions with reduced
-  motion and keep a separate, bounded check of the hero sun's motion behavior.
-- [x] **Make local quality checks match CI.** Exclude ignored agent tooling
-  from the lint commands that scan the repository so local installations of
-  design skills leave the project checks usable.
-- [x] **Check the current deployment and monitoring.** The live-site smoke
-  test and the latest monitor run passed. Ongoing site-health work stays under
-  [#11](https://github.com/BetterPalo/BetterPalo/issues/11). The
-  [soft-launch checklist](launch/readiness.md) records the earlier real-phone pass.
+Follow [#105](https://github.com/BetterPalo/BetterPalo/issues/105) for progress and [#104](https://github.com/BetterPalo/BetterPalo/issues/104) for decisions about the remaining
+[release proposals](specs/index.md). The order below reflects current
+priorities. Later proposals have no committed dates.
 
 ## v2 release checklist
 
-The [M5+ milestone](https://github.com/BetterPalo/BetterPalo/milestone/7) is the
-release tracker for legislation and transparency. The [team roster](team.md)
-lists the first reviewers for source verification and frontend work.
+Start with release verification. Source research and guide drafting can
+proceed in parallel. See the [M5+ milestone](https://github.com/BetterPalo/BetterPalo/milestone/7)
+and [review assignments](team.md).
+
+| Check | Evidence still needed |
+| --- | --- |
+| [#113](https://github.com/BetterPalo/BetterPalo/issues/113) Phone and desktop | English and Filipino lookup, print, QR, source links, keyboard navigation, map fallback and sitemap on the deployed revision |
+| [#111](https://github.com/BetterPalo/BetterPalo/issues/111) Offline reading | Browser evidence for expiry, eviction and worker removal on a test origin |
+| [#115](https://github.com/BetterPalo/BetterPalo/issues/115) Privacy | Compare hosting logs, retention, analytics and external requests with both privacy pages |
+| [#11](https://github.com/BetterPalo/BetterPalo/issues/11) Monitoring | Explain gaps between scheduled runs and resolve the analytics decision |
+| [#5](https://github.com/BetterPalo/BetterPalo/issues/5) Design review | Document WCAG contrast checks and reviewer sign-offs |
+| [#110](https://github.com/BetterPalo/BetterPalo/issues/110) Documentation | Reconcile project and launch notes with the deployed release |
+
+The original phone check passed for [#57](https://github.com/BetterPalo/BetterPalo/issues/57). Record fresh results using the
+[device checklist](launch/phone-test.md). The [domain switch](launch/domain-switch.md)
+in [#12](https://github.com/BetterPalo/BetterPalo/issues/12) can proceed separately when the domain is ready.
 
 ### 1. Publish a transparency links guide
 
-- [ ] **Verify four official routes.** Confirm the publisher and what a resident
-  can find at each destination. Try Palo, Leyte with a known year or quarter,
-  and record where a stable local link works and where the portal requires a
-  manual search. Recheck the COMPASS links already recorded under
-  [source checks](data-sources.md#link-checks), including whether the Palo
-  snapshot actually shows data. See the
-  [transparency source checks](research/transparency-sources.md) for results
-  and follow-ups. The December 9 recheck reached COMPASS, PhilGEPS, and
-  the DILG policy overview. Access to a Palo audit download and a public
-  financial filing remains open.
+- [x] **Confirm two Palo results.** The [source register](data-sources.md#civic-records)
+  records the FY 2026 COMPASS snapshot and PhilGEPS notice 11436802.
+- [ ] **Open the two outstanding documents.** Find a downloadable Palo COA
+  report and an actual DILG filing. Record the year, quarter, filters and any
+  access limits in [#109](https://github.com/BetterPalo/BetterPalo/issues/109).
+  The [source checks](research/transparency-sources.md) explain the earlier
+  download and portal failures.
 - [x] **Build the page around resident questions.** Give each source a short
   description and a verified route for budget and spending, audit reports,
   local disclosures, or bid and award notices. Show the publisher, the date
@@ -68,7 +65,7 @@ lists the first reviewers for source verification and frontend work.
   title, number, session date, and type on the September 22, 2026 council
   minutes.
   [Palo record checks](data-sources.md#municipal-legislation)
-- [ ] **Confirm the archive publisher before linking the full archive.** Keep
+- [ ] **Confirm the archive publisher before linking the full archive.** See [#108](https://github.com/BetterPalo/BetterPalo/issues/108). Keep
   checking the broader Palo ordinances and resolutions listings. The starter
   dataset cites Palo council scans in a provincial agenda packet hosted on a
   board member’s domain.
@@ -89,59 +86,45 @@ lists the first reviewers for source verification and frontend work.
   [source review rules](data-sources.md#rules) to keep the index and transparency
   links current.
 
-### Release checks
+### 3. Expand council and procurement coverage
 
-- [x] Verify English and Filipino entry points for the new public pages and
-  link them from the relevant navigation and sitemap. Keep official titles as
-  written and label source text in another language. The deployed site passed
-  the entry-point and sitemap checks on December 9, 2026.
-- [ ] Recheck the new paths on a phone and desktop with keyboard navigation.
-  Test original links, missing-source states, and the current guide lookup and
-  print flows. Chromium passed navigation, missing-record, guide lookup, and
-  print checks at 360px and 1280px in both languages. Repeat the checks on a
-  phone against the release with the verified starter records.
-  Follow the [page review checklist](page-review-checklist.md).
-- [x] Run the normal build, type checks, unit tests, and browser and
-  accessibility checks against the release preview. These checks and the
-  production deployment passed in [CI](https://github.com/BetterPalo/BetterPalo/actions/runs/48283545383).
+- [ ] Verify a second session and its measures in [#116](https://github.com/BetterPalo/BetterPalo/issues/116). Record the original
+  minutes, series and dates. Check correction links and export eligibility.
+- [ ] Match an award to a published bid in [#120](https://github.com/BetterPalo/BetterPalo/issues/120). The current PhilGEPS notice
+  shows an awarded status. Award details need their own evidence.
 
-## Continue alongside v2
+## Resident services and maintenance
 
-- [ ] **Expand the service guides.** Follow the existing
-  [next-batch shortlist](research/next-guide-batch.md) under
-  [#96](https://github.com/BetterPalo/BetterPalo/issues/96).
-  Zyxavy reviewed and approved the ten guides on December 9, 2026.
-  Link related tasks as both guides become available, such as a marriage
-  license and marriage registration. Keep the second-check requirement.
-- [ ] **Keep the v1.1 maintenance work moving.** Add barangay profiles and
-  contacts as verified sources become available. Each November, the guide
-  maintainers compare published guides with the current Charter. Compare sooner
-  when a new Charter edition appears. Record changed facts, effective dates
-  and citations in `/changelog/`. Use `/updates/` for notices with an owner and
-  expiration date.
-- [ ] **Keep deferred work on its existing issues.** Filipino review
-  [#59](https://github.com/BetterPalo/BetterPalo/issues/59) remains deferred.
-  [Official resources #31](https://github.com/BetterPalo/BetterPalo/issues/31),
-  [custom domain #12](https://github.com/BetterPalo/BetterPalo/issues/12),
-  [tourism photos #64](https://github.com/BetterPalo/BetterPalo/issues/64), and
-  [BPLS verification #85](https://github.com/BetterPalo/BetterPalo/issues/85)
-  can proceed when their sources or prerequisites are ready.
+The ten guides completed in [#96](https://github.com/BetterPalo/BetterPalo/issues/96) brought coverage to 22 guides covering 22
+of 112 external Charter entries. The target is 50 independently checked
+guides. Count guides and Charter entries separately. Follow the
+[shortlist](research/next-guide-batch.md) and [verification rules](decisions/0017-verification-by-data-risk.md).
 
-## After the core v2 release
+- [ ] Start with Civil Registrar [#114](https://github.com/BetterPalo/BetterPalo/issues/114), Social Welfare [#117](https://github.com/BetterPalo/BetterPalo/issues/117) and Municipal
+  Health [#121](https://github.com/BetterPalo/BetterPalo/issues/121). Next candidates include employment, agriculture, market,
+  engineering and disaster preparedness services.
+- [ ] Compare published guides with the next Charter edition or in November
+  2027, whichever comes first ([#118](https://github.com/BetterPalo/BetterPalo/issues/118)). Repeat each November and when editions
+  change. Record changed facts, effective dates and citations in `/changelog/`.
+- [ ] Verify the 12 remaining official resource links in [#31](https://github.com/BetterPalo/BetterPalo/issues/31). Three of 15
+  are verified. Keep online permit claims limited to tested steps ([#85](https://github.com/BetterPalo/BetterPalo/issues/85)).
+- [ ] Resume Filipino review with a fluent reader in [#59](https://github.com/BetterPalo/BetterPalo/issues/59). Collect licensed
+  tourism images and credits in [#64](https://github.com/BetterPalo/BetterPalo/issues/64).
 
-- [ ] **Revisit Waray when it is scheduled.** Decide on translation scope and
-  fluent review when this work resumes. The earlier pilot is deferred and is
-  outside the v2 release checklist.
-  [Original Waray pilot decision](decisions/0009-additions-from-november-2026-review.md)
-- [x] **Implement offline reading for guides already opened.** The guide
-  worker uses network-first navigation, a dated notice and bounded storage.
-  Verify the removal build before rolling it out.
-  [Offline reading decision](decisions/0018-offline-reading.md)
-- [ ] **Revisit v3 with verified sources in hand.** The roadmap places project
-  records and a small reporting API in v3. The map now uses a dated boundary layer. Consider
-  first-party spending dashboards, live data integrations, and citizen
-  submissions as separate scope decisions.
-  [Phased roadmap](decisions/0005-positioning-and-phased-roadmap.md)
+## Explore Palo and later proposals
+
+Start with [#112](https://github.com/BetterPalo/BetterPalo/issues/112) for one office, health facility and barangay hall. Verify
+public access details and coordinates before adding pins. The [map](specs/explore-palo.md)
+uses 2018 boundaries separately from 2024 census figures.
+
+Before expanding facilities, education, transport, evacuation information,
+history, events, budgets or project records, identify official sources,
+reuse terms, coverage, a maintainer and a withdrawal process. Public notices
+need an owner and expiry date. See the [civic proposal](specs/civic-information.md).
+
+Waray remains deferred pending a scope decision and fluent review. A reporting
+API, citizen submissions, live integrations and spending dashboards each need
+a separate decision. See the [phased roadmap](decisions/0005-positioning-and-phased-roadmap.md).
 
 ## Peer portal references
 

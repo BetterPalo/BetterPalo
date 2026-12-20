@@ -8,8 +8,11 @@ should find the correct task, prepare a checklist and reach the right office.
 
 ## Guide coverage
 
-Use [#96](https://github.com/BetterPalo/BetterPalo/issues/96) to prioritize
-batches by resident demand and Charter coverage. Aim for 50 verified guides.
+The second batch closed in [#96](https://github.com/BetterPalo/BetterPalo/issues/96). Use the
+[shortlist](../research/next-guide-batch.md#next-candidates-for-review)
+to prioritize the next batches by resident demand and Charter coverage.
+Start with Civil Registrar [#114](https://github.com/BetterPalo/BetterPalo/issues/114), Social Welfare [#117](https://github.com/BetterPalo/BetterPalo/issues/117) and Municipal Health [#121](https://github.com/BetterPalo/BetterPalo/issues/121).
+Aim for 50 verified guides.
 Count individual guides separately from covered Charter transactions.
 
 - Reconcile published IDs with the Charter inventory before selecting new work.

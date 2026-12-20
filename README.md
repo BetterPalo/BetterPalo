@@ -2,10 +2,10 @@
 
 A community-run, unofficial portal that makes Palo's government information and public services easier to find, understand, and verify.
 
-> **Status.** The site is live with verified service guides, printable sheets,
-> English and Filipino pages, and search. See the
-> [soft launch checklist](docs/launch/readiness.md) for the status of launch
-> checks.
+> **Live** on [Cloudflare Workers](https://betterpalo.betterpalogov.workers.dev/).
+> The [December 12 release](docs/specs/implementation.md) added maps, offline
+> guide reading and civic records. See the [release checks](docs/launch/readiness.md)
+> for what still needs testing.
 
 ## Use this as a template for your own LGU
 
@@ -73,9 +73,9 @@ To deploy automatically from GitHub after every merge, follow
 [Automatic deploys](docs/adapt-for-your-lgu.md#automatic-deploys-from-github). Set
 `PRODUCTION_URL`; without it the deploy job stops and the monitor skips.
 
-## What the Palo portal includes (v1)
+## What residents can use today
 
-- Verified service guides covering where to go, what to bring, cost, and
+- 22 verified service guides covering where to go, what to bring, cost, and
   processing time.
 - Offices and officials: elected officials, departments, what each does, where
   it is, and verified public contacts.
@@ -86,15 +86,18 @@ To deploy automatically from GitHub after every merge, follow
 - Site basics: search (Pagefind), About, Accessibility, Contribute, Sitemap, an
   "unofficial" banner, and a "report a wrong detail" link.
 - English and Filipino. Anything untranslated is marked `translation-pending`.
-- One-page service sheets that you can print or save as PDF.
+- Service checklists with QR codes that you can print or save as PDF.
+- Offline reading for previously opened guides, with a saved date.
+- A map with optional 2018 barangay boundaries and separate 2024 census figures.
+- Transparency links, two council measures from one session, a historical
+  procurement notice and a download of public legislation metadata.
 
-## Not in v1
+## What comes next
 
-Legislation, budget, COA and procurement views, project tracking, maps, citizen
-reports, user accounts, Waray, a CMS, and barangay official contacts unless
-officially published.
-
-See the [roadmap and TODOs](docs/roadmap.md) for the v2 checklist and follow-up work.
+The [roadmap](docs/roadmap.md) covers release checks, civic sources and the
+next guide batches. Pick an [issue open for everyone](https://github.com/BetterPalo/BetterPalo/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22open%20for%20everyone%22)
+and comment with the part you plan to take. See [how to contribute](CONTRIBUTING.md)
+for verification and review requirements.
 
 ## Contact
 
