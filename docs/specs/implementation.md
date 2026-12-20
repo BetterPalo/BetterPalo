@@ -1,10 +1,12 @@
 ---
 title: v2 and v3 implementation record
-description: What the release branch supports and which publication checks remain.
+description: What shipped on December 12, 2026 and which checks remain open.
 ---
 
-The [tracking issue](https://github.com/BetterPalo/BetterPalo/issues/104)
-covers the proposed scope. This record describes the branch before deployment.
+[PR #107](https://github.com/BetterPalo/BetterPalo/pull/107) shipped on
+December 12, 2026 at `066c704`. See [release evidence](../launch/readiness.md)
+and [#105](https://github.com/BetterPalo/BetterPalo/issues/105) for follow-up work. Decisions about the remaining proposals stay
+in [#104](https://github.com/BetterPalo/BetterPalo/issues/104).
 
 ## What residents can use
 
@@ -28,7 +30,10 @@ covers the proposed scope. This record describes the branch before deployment.
   notice. The open data download contains public legislation metadata.
   Original scans remain with their publishers.
 
-## Release checks still open
+## Verification and follow-up work
+
+The [release checklist](../roadmap.md#v2-release-checklist) links the active
+issues. The content work below can proceed alongside release testing.
 
 - Repeat lookup, print, original-document and keyboard checks on a physical
   phone and the deployed build. Confirm actual hosting logs, analytics and

@@ -40,11 +40,17 @@ Nothing is published without passing the verified-only gate.
 
 ## Operating Context
 
+The [December 12, 2026 release](docs/specs/implementation.md) is live.
+The [roadmap](docs/roadmap.md) separates remaining checks from proposed work.
+The first two batches cover 22 of 112 external Charter entries with 22 guides.
+The next target is 50 independently checked guides. Track the two counts
+separately in the [guide inventory](docs/research/next-guide-batch.md).
+
 - The portal includes service guides, printable checklists, office and
   barangay profiles, hotlines, population statistics and a map. Residents
   can reopen visited guides offline and see when a copy was saved.
-- The civic indexes cover selected measures, council sessions and procurement
-  notices. Each index explains coverage and links to original sources.
+- The civic indexes cover two measures from one council session and one
+  historical procurement notice. Each index explains coverage and links to original sources.
 - English and Filipino pages share templates. Guide translations require a
   current review. Until then the source text stays in English with a notice.
 - An "unofficial" banner and a "report a wrong detail" link appear on every

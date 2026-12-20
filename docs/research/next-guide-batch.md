@@ -49,6 +49,10 @@ the same entry. It counts as one guide and one Charter entry.
 
 ## Next candidates for review
 
+Claim an entry in Civil Registrar [#114](https://github.com/BetterPalo/BetterPalo/issues/114), Social Welfare [#117](https://github.com/BetterPalo/BetterPalo/issues/117) or Municipal
+Health [#121](https://github.com/BetterPalo/BetterPalo/issues/121). Record the next edition comparison in [#118](https://github.com/BetterPalo/BetterPalo/issues/118). Keep the two
+coverage counts above current when guides are published.
+
 The goal is 50 verified guides. Check these entries against the Charter in
 this order until traffic and search data are available. The page ranges below
 come from the inventory and provide a starting point for that check.

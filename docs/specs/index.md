@@ -5,8 +5,10 @@ description: Proposed features, delivery order and acceptance checks for the civ
 
 These proposals extend the [roadmap](../roadmap.md). Release labels describe a
 suggested order. The roadmap and accepted decisions remain authoritative until
-maintainers approve changes. In particular, moving the facility locator ahead
-of the v3 barangay map is a proposal.
+maintainers approve changes. The [deployment record](implementation.md)
+shows which parts shipped together in December 2026, including the boundary
+layer. Facility locations still need verification. Track remaining scope
+decisions in [#104](https://github.com/BetterPalo/BetterPalo/issues/104).
 
 | Stage | Resident outcome | Start when |
 | --- | --- | --- |
