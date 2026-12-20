@@ -248,7 +248,7 @@ handles the search URL, status text, and focus.
   `deploy` job, not in Workers Builds.
 - `PRODUCTION_URL` is a required repository variable. No workflow has a default
   URL: without it the `deploy` job stops at its first step with an error, and the
-  hourly monitor skips with a notice.
+  scheduled monitor skips with a notice.
 - The `build` and `deploy` jobs run `node scripts/check-no-sample.mjs dist`, which
   fails if sample content is in the site. The e2e job's second phase builds with
   `SAMPLE_CONTENT=true` and tests the sample guide page; that build is never
@@ -264,8 +264,8 @@ handles the search URL, status text, and focus.
 | --- | --- | --- |
 | A CI or deploy job fails | The run turns red; the run summary explains the rollback | GitHub emails the person who pushed |
 | A deploy fails | An issue titled "Production deploy failed", labelled `incident` (a repeat failure comments on it) | The assignees: `@Rurur8`, `@STR4T-coder`, and `@Zyxavy`, who can roll back |
-| The hourly smoke test fails | An issue titled "Production smoke test failed", labelled `incident`, closed automatically when the site is back | The assignees: `@Rurur8` and `@STR4T-coder` |
+| The scheduled smoke test fails | An issue titled "Production smoke test failed", labelled `incident`, closed automatically when the site is back | The assignees: `@Rurur8` and `@STR4T-coder` |
 
-Anyone can watch the `incident` label to get every one of these. Cloudflare
-Web Analytics (cookieless) is the traffic view; see `docs/maintainers.md` for
-how to turn it on.
+The monitor requests hourly checks. A gap in scheduled runs produces no alert.
+See [monitoring](maintainers.md#monitoring) for the observed intervals, manual
+checks and the separate privacy review for traffic analytics.
