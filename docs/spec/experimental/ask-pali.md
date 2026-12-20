@@ -13,19 +13,26 @@ resident on a wasted trip. Neither the mascot nor the pilot blocks a release.
 
 ## Meet Pali
 
-![Pali, a brown tarsier in a blue shirt, waves while holding a yellow document folder. Three smaller studies show Pali thinking, taking notes and smiling.](pali.png)
+![Pali, a smiling rice ball in a blue bowl of coconut milk, waves. Smaller poses show Pali thinking, reading a guide and smiling.](pali.png)
 
-*Original AI-generated concept study for design review. The PNG belongs in
-the spec. Create lightweight production assets separately.*
+*AI-generated concept for resident review. Create lightweight production
+assets separately.*
 
-Pali is a Philippine tarsier who helps residents find paperwork. Keep the
-amber eyes, wide ears, curl of the tail and yellow folder. Use BetterPalo's
-[flag blue and sun yellow](../../../DESIGN.md). The shirt carries a simple
-sun motif. Avoid municipal seals, official uniforms and any claim to represent
-the LGU.
+Pali takes its shape from **molabola**, a dish Palo families traditionally
+prepare on Good Friday. Cooks roll glutinous rice dough into balls and simmer
+them in coconut milk with sugar and ginger. The town celebrates the dish at
+its [Ultimate Molabola Festival](https://pia.gov.ph/features/molabola-an-enduring-holy-week-delicacy-in-palo-leyte/).
 
-- Draw a simplified head for the 40px launcher and a larger waving pose for
-  the welcome screen. Test recognition on a phone. Keep the label visible.
+The slightly uneven rice ball, its two companions and the milk at the rim
+make the dish recognizable. The bowl uses BetterPalo’s [flag blue and sun
+yellow](../../../DESIGN.md). The zigzag is a design accent. Keep the bowl
+in every pose, including the small icon.
+
+- Show Palo residents the artwork without a caption. Ask what dish they see
+  and whether using a Holy Week food as a year-round guide feels appropriate.
+  Revisit the concept if people miss the reference or find it disrespectful.
+- Test a simplified 40px bowl and a larger waving pose on a phone. Keep the
+  label visible. Avoid municipal seals and any suggestion of LGU endorsement.
 - Use the curious expression for clarification. Reserve the smile for finding
   a guide. Never imply that a request was approved. Omit Pali on emergency
   pages and in printed checklists.
