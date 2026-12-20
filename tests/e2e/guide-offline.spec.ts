@@ -56,6 +56,7 @@ test('a first-visit guide stays readable offline and shows its saved date', asyn
 
   const unopened = await context.newPage();
   await expect(unopened.goto('/services/building-permit/')).rejects.toThrow(/net::ERR_/);
+  await unopened.close();
 
   await context.setOffline(false);
   await page.reload();
@@ -80,10 +81,11 @@ test('offline reading drops the oldest guide and refuses expired copies', async 
   const paths = ['/services/', '/fil/services/'].flatMap((prefix) =>
     readdirSync(`dist${prefix}`, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
-      .map((entry) => `${prefix}${entry.name}/`),
+      .map((entry) => `${prefix}${entry.name}/`)
+      .sort(),
   );
+  expect(paths.length).toBeGreaterThanOrEqual(31);
   const [oldest, retained, ...rest] = paths.slice(0, 31);
-  expect(rest).toHaveLength(29);
   await page.goto(oldest!);
   await page.waitForFunction(
     async () => navigator.serviceWorker.controller && !!(await caches.match(location.href)),
