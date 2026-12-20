@@ -5,7 +5,7 @@ description: Proposed features, delivery order and acceptance checks for the civ
 
 These proposals extend the [roadmap](../roadmap.md). Release labels describe a
 suggested order. The roadmap and accepted decisions remain authoritative until
-maintainers approve changes. The [deployment record](implementation.md)
+maintainers approve changes. The [deployment record](https://betterpalo-betterpalo.docs7.io/specs/implementation)
 shows which parts shipped together in December 2026, including the boundary
 layer. Facility locations still need verification. Track remaining scope
 decisions in [#104](https://github.com/BetterPalo/BetterPalo/issues/104).
