@@ -227,10 +227,30 @@ team.
 
 ## Monitoring
 
-`.github/workflows/monitor.yml` is the "monitor" stage of the pipeline
-([ADR 0010](decisions/0010-technology-stack-and-hosting.md)). It runs the same
-smoke test as the `deploy` job every hour against
-`https://betterpalo.betterpalogov.workers.dev` (or `PRODUCTION_URL`).
+The [Monitor workflow](https://github.com/BetterPalo/BetterPalo/actions/workflows/monitor.yml)
+requests a check at minute 17 of each hour. It runs the same smoke test as
+the deploy job against `PRODUCTION_URL`. GitHub can
+[delay or drop scheduled work](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows).
+A missed run cannot open an incident.
+
+During December 13 through 19, 2026 UTC, all 22 scheduled production checks
+passed. The median interval between checks was six hours. The longest gap
+ran from [December 14 at 22:35 UTC](https://github.com/BetterPalo/BetterPalo/actions/runs/49410172546)
+to [December 15 at 16:48 UTC](https://github.com/BetterPalo/BetterPalo/actions/runs/49593914860).
+The run history gives no evidence of availability between checks.
+
+### Check coverage
+
+1. Open **Actions > Monitor** and filter by the **schedule** event.
+2. Compare the start times of successive **Check production** steps. Exclude
+   manual runs and skipped steps. If the step skipped, check the repository
+   variable `PRODUCTION_URL`. A run can pass without testing a site.
+3. For a fresh result, choose **Run workflow** on `main` and inspect **Check
+   production**. Record repeated gaps in [#11](https://github.com/BetterPalo/BetterPalo/issues/11).
+   If the team needs a maximum detection interval, use an independent uptime
+   check that can alert when this workflow stops running.
+
+### Incident handling
 
 - A failure opens a GitHub issue titled "Production smoke test failed", or adds
   a comment to the one already open. The issue carries the run link and the
@@ -240,30 +260,24 @@ smoke test as the `deploy` job every hour against
 - The check covers both languages, the stylesheet and its cache header,
   `robots.txt`, the sitemap, the favicon, the security headers, and the custom
   404.
-- It can be run by hand from the **Actions** tab (`workflow_dispatch`).
-- Cloudflare Web Analytics stays the traffic analytics; this is an uptime and
-  correctness check, not traffic analytics.
 - A failed deploy opens its own `incident` issue, "Production deploy failed",
   assigned to the infrastructure members and `@Zyxavy`. Close it by hand once a
   deploy succeeds. See "Who gets told, and where" in `docs/architecture.md`.
 
-### Turning on Cloudflare Web Analytics
+### Cloudflare Web Analytics
 
-Web Analytics needs no cookies and no consent banner, which fits the privacy
-rules in the project charter. `@Zyxavy` or an infrastructure member does this
-once, in the Cloudflare dashboard:
+Keep activation on hold pending the [privacy review](https://github.com/BetterPalo/BetterPalo/issues/115).
+The repository includes no analytics beacon. Only a maintainer with dashboard
+access can confirm whether Cloudflare injects one or retains traffic data.
 
-1. Go to **Analytics & Logs > Web Analytics** and choose **Add a site**.
-2. For the Worker on `betterpalo.betterpalogov.workers.dev`, pick automatic
-   setup if it is offered. Otherwise copy the JS snippet's token.
-3. With a token, add the beacon to `src/layouts/Base.astro` just before
-   `</body>`, as a `<script defer>` tag that loads
-   `https://static.cloudflareinsights.com/beacon.min.js` with
-   `data-cf-beacon='{"token": "<token>"}'`. Add `static.cloudflareinsights.com`
-   to the script sources if a Content-Security-Policy is ever added to
-   `public/_headers`.
-4. After the next deploy, check that page views arrive within a few minutes.
-5. Do it again for `betterpalo.org` after the domain switch (#12).
+1. Check the production hostname in Cloudflare Web Analytics. Record the
+   setting, data collected, access and retention in #115 without account
+   identifiers or tokens.
+2. Compare a fresh browser session with both privacy pages. Check requests
+   and storage before and after loading the map. Report any discrepancy.
+3. Record approval or deferral in [#11](https://github.com/BetterPalo/BetterPalo/issues/11).
+   Before enabling analytics, update both disclosures. After activation,
+   verify page views, network requests and cookie behavior on the live site.
 
 ## Cloudflare
 
