@@ -1,4 +1,4 @@
-# Ask Pali — a guide to BetterPalo services
+# Ask Mola — a guide to BetterPalo services
 
 **Proposed for a v3 experiment · December 20, 2026**
 
@@ -11,14 +11,14 @@ in [release planning](https://github.com/BetterPalo/BetterPalo/issues/104).
 Chat introduces remote processing, recurring costs and the risk of sending a
 resident on a wasted trip. Neither the mascot nor the pilot blocks a release.
 
-## Meet Pali
+## Meet Mola
 
-![Pali, a smiling rice ball in a blue bowl of coconut milk, waves. Smaller poses show Pali thinking, reading a guide and smiling.](pali.png)
+![Mola, a smiling rice ball in a blue bowl of coconut milk, waves. Smaller poses show Mola thinking, reading a guide and smiling.](mola.png)
 
 *AI-generated concept for resident review. Create lightweight production
 assets separately.*
 
-Pali takes its shape from **molabola**, a dish Palo families traditionally
+Mola takes its name and shape from **molabola**, a dish Palo families traditionally
 prepare on Good Friday. Cooks roll glutinous rice dough into balls and simmer
 them in coconut milk with sugar and ginger. The town celebrates the dish at
 its [Ultimate Molabola Festival](https://pia.gov.ph/features/molabola-an-enduring-holy-week-delicacy-in-palo-leyte/).
@@ -34,26 +34,26 @@ in every pose, including the small icon.
 - Test a simplified 40px bowl and a larger waving pose on a phone. Keep the
   label visible. Avoid municipal seals and any suggestion of LGU endorsement.
 - Use the curious expression for clarification. Reserve the smile for finding
-  a guide. Never imply that a request was approved. Omit Pali on emergency
+  a guide. Never imply that a request was approved. Omit Mola on emergency
   pages and in printed checklists.
 - Start with static artwork. Give decorative images empty alt text. Convey
   every state in words. Review asset provenance and licensing before release.
 
 ## What a resident sees
 
-Offer **Ask Pali** / **Tanungin si Pali** beside search on service pages.
+Offer **Ask Mola** / **Tanungin si Mola** beside search on service pages.
 Open only on request. Keep search and direct guide links visible throughout.
-Explain before sending that Pali is an unofficial AI guide, questions go to
+Explain before sending that Mola is an unofficial AI guide, questions go to
 Cloudflare, and residents should leave out names, IDs and contact details.
 Never forward an existing search automatically.
 
 > **Resident** — Ano ang kailangan para sa cedula?
 >
-> **Pali** — Para sa sarili mo o para sa isang korporasyon?
+> **Mola** — Para sa sarili mo o para sa isang korporasyon?
 >
 > **Resident** — Para sa sarili ko.
 >
-> **Pali** — Magdala ng anumang ID na inisyu ng gobyerno. Pumunta sa
+> **Mola** — Magdala ng anumang ID na inisyu ng gobyerno. Pumunta sa
 > Office of the Municipal Treasurer.
 >
 > **Tingnan ang buong gabay** · Citizen’s Charter 2026, 2nd edition,
