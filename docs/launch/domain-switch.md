@@ -17,11 +17,11 @@ step 4 is deployed.
    `public/robots.txt` to edit.
 5. **Change the repository variable** `PRODUCTION_URL` to
    `https://betterpalo.org` (Settings > Secrets and variables > Actions >
-   Variables). The deploy smoke test and the hourly monitor use it.
+   Variables). The deploy smoke test and the scheduled monitor use it.
 6. **Update the words** in:
    - `PRODUCT.md` (the Name line)
-   - `docs/maintainers.md` (the smoke test and monitoring addresses, and Web
-     Analytics step 2)
+   - `docs/maintainers.md` (the smoke test and monitoring addresses, and the
+     analytics review)
    - ADR 0010 (the "Revised" note and the Domain line)
 7. **Deploy**, then check:
    - `https://betterpalo.org/sitemap-index.xml` lists `betterpalo.org` URLs.
@@ -31,4 +31,4 @@ step 4 is deployed.
 8. **Keep workers.dev on** (`workers_dev: true` in `wrangler.jsonc`) for a few
    weeks so old shared links still work. The canonical tags already point
    search engines at the new domain.
-9. Add the new domain to Web Analytics (`docs/maintainers.md`).
+9. Repeat the [analytics review](../maintainers.md#cloudflare-web-analytics) for the new domain.
