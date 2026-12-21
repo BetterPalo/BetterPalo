@@ -1,0 +1,123 @@
+id: outpatient-consultation
+related:
+  - medical-and-health-certificate
+name: Provision of Outpatient Consultation at the Municipal Health Office
+category: health
+office: Office of the Municipal Health Officer
+classification: simple
+transaction_type: G2C – government to the transacting public
+description: >
+  For outpatient consultation at the Rural Health Unit (RHU), start at the
+  Barangay Health Station. Staff send an electronic referral called a QReferral.
+eligibility: All residents of Palo, Leyte
+requirements:
+  - document: Growth Monitoring Chart
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Health Officer
+    conditions: Only children need the chart. The Charter lists no documents for adults.
+steps:
+  - step: 1
+    applicant_action: Get a QReferral at the Barangay Health Station.
+    office_action: Staff ask about your symptoms and medical history and check your vital signs. They send the QReferral to the RHU through the electronic medical record (EMR) system.
+    responsible: Barangay health worker, midwife or nurse on duty
+    max_time: 15 minutes
+  - step: 2
+    applicant_action: Go to the RHU once it accepts the QReferral.
+    office_action: Staff check that the RHU received and accepted your QReferral in the EMR system.
+    responsible: Triage nurse, midwife or EMR staff on duty
+    max_time: 10 minutes
+  - step: 3
+    applicant_action: Give your name at triage.
+    office_action: Staff check your identity and referral. They explain the service and requirements and prepare you for triage.
+    responsible: Triage nurse, midwife or EMR staff on duty
+    max_time: 10 minutes
+  - step: 4
+    applicant_action: Take part in the triage assessment.
+    office_action: Staff record vital signs, ask about your medical history and assess you.
+    responsible: Nurse or midwife on duty
+    max_time: 10 minutes
+  - step: 5
+    applicant_action: Undergo priority screening.
+    office_action: Staff immediately refer patients with emergency symptoms or abnormal vital signs to the attending physician.
+    responsible: Nurse or midwife on duty
+    max_time: 10 minutes
+  - step: 6
+    applicant_action: Register at the frontline desk for your EMR code and record.
+    office_action: Staff create or retrieve your record and assign a code. They prepare any previous records or family folder you need.
+    responsible: EMR staff on duty
+    max_time: 10 minutes
+  - step: 7
+    applicant_action: Get a priority number and wait for consultation.
+    office_action: Staff issue the number and direct you to the waiting area.
+    responsible: null
+    max_time: 10 minutes
+  - step: 8
+    applicant_action: See the physician when your number is called.
+    office_action: >
+      The physician reviews your records and referral and examines you.
+      If you need medicine or tests, the physician issues an electronic
+      prescription or laboratory request. The physician explains where to
+      take the printed prescription and family folder if you need them.
+    responsible: Physician
+    max_time: 15 minutes
+  - step: 9
+    applicant_action: Go to the Municipal Health Office nurse if the physician orders an injection or asks the nurse to give you medicine.
+    office_action: The nurse checks the order and administers the prescribed treatment.
+    responsible: Nurse
+    max_time: 10 minutes
+  - step: 10
+    applicant_action: Show your EMR code and record at the RHU pharmacy to get a printed prescription and any available medicines.
+    office_action: Staff check the printed prescription, dispense available medicines and explain their use.
+    responsible: RHU pharmacy
+    max_time: 10 minutes
+  - step: 11
+    applicant_action: Go to the RHU laboratory if the physician requests tests.
+    office_action: Staff check the request and perform the tests. If the laboratory cannot perform a test, staff refer you elsewhere and explain how to return with the results.
+    responsible: RHU laboratory
+    max_time: 1 hour
+  - step: 12
+    applicant_action: Collect your laboratory results if tested.
+    office_action: Staff release the results.
+    responsible: RHU laboratory
+    max_time: 10 minutes
+  - step: 13
+    applicant_action: Return to the physician with your laboratory results for interpretation and any medication instructions.
+    office_action: The physician reviews your results and explains the next steps, prescribes medicine or gives follow-up advice.
+    responsible: Physician
+    max_time: 10 minutes
+  - step: 14
+    applicant_action: If referred for a higher level of care, follow the transfer instructions for the receiving hospital.
+    office_action: The physician prepares an electronic or paper referral, coordinates with the hospital when needed and gives instructions to you or your guardian.
+    responsible: Physician
+    max_time: 10 minutes
+fees:
+  - amount: None
+    purpose: All 14 steps in the municipal service table
+    where_to_pay: null
+    conditions: null
+    basis: null
+processing_time: 3 hours and 20 minutes
+application_channels:
+  - type: walk-in
+    location: Barangay Health Station, then the Rural Health Unit after referral acceptance
+notes: >
+  Adults need no checklist documents. Step 1 still calls for a QReferral.
+  The Charter does not say how the RHU tells you it accepted your referral.
+  The total includes steps that only some patients need. The Charter gives no wait times.
+  It lists no fees or processing times for outside services. The Charter
+  cannot confirm medicine supplies. Step 7 gives a name without a job title.
+source_pages: '140–144, 255'
+complaint_procedure: >
+  Start with the office concerned. If the office cannot resolve your complaint,
+  contact the immediate supervisor, the Municipal Mayor or another office with
+  jurisdiction. Get a complaint form at the Administrative Office, fill it out
+  and return it there. Put feedback forms in the Municipal Building suggestion box.
+effective_date: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+edition: 2026 (2nd Edition)
+# Team retrieval date from the Charter inventory. Saved copy reviewed 2026-12-21.
+retrieved: 2026-11-06
+verified_by: null
+last_verified: null
+status: needs_confirmation

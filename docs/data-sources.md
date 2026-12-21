@@ -48,23 +48,30 @@ reproduced in the packet and corroborated by the archive copy.
 [Council archive copy](https://palosb.com/official_website/assets/uploads/ordinances/MUNICIPAL_ORDINANCE_NO._2026-08_AN_ORDINANCE_INTEGRATING_THE_ISSUANCE_OF_BARANGAY_CLEARANCE_AND_THE_COLLECTION_OF_THE_CORRESPONDING_BARANGAY_CLEARANCE_FEE_BY_THE_MUNICIPALITY_OF_PALO_LEYTE..pdf)
 
 Use the council session date recorded in the municipality's document. Record
-any independently verified approval or effectivity dates separately. The
-ownership of the broader Palo council archive remains a separate source lead.
+any independently verified approval or effectivity dates separately.
+
+The [December 21, 2026 council archive review](research/council-archive-review.md)
+matched both September entries to their listings and scans. The review found
+no independent confirmation of who publishes the archive. The August 18
+minutes and a provincial packet identify Appropriation Ordinance 2026-02.
+A personnel ordinance shares that number. The appropriation ordinance lists
+an effectivity date before the mayor's approval. Distinguish the two series
+and confirm the dates before adding the August record to the index or export.
 
 ## Civic records
 
 The [transparency source checks](research/transparency-sources.md) record the
 publisher, coverage, and navigation for each portal. Zyxavy documented the
 December 8, 2026 source checks in PR #102. The December 9 recheck confirmed
-access to the COMPASS snapshot and PhilGEPS bid notice. The COA and DILG
-checks below still have limitations.
+access to the COMPASS snapshot and PhilGEPS bid notice. The December 21 checks
+did not change which records qualify for publication.
 
 | Source | Palo coverage and period | Publication |
 | --- | --- | --- |
 | Department of Budget and Management, COMPASS | FY 2026 Palo snapshot, with Leyte and Palo selected. The all-barangays view includes municipal and barangay transfers. | Link to the snapshot and explain how to select fiscal year and government tier. |
-| Commission on Audit | CY 2025 Palo LDRRMF compliance report entry. The entry and annual archive returned HTTP 403 during the earlier download attempt. | Give archive navigation. A downloadable Palo report remains unconfirmed. |
-| DILG Full Disclosure Policy | The filing portal did not resolve. The Palo directory listed no filing during the check. | Link the policy overview. A Palo filing and its quarterly filter remain unconfirmed. |
-| PhilGEPS | Palo historical bid notice 11436802, published November 2024. PhilGEPS marks it awarded. The public search has no verified shareable Palo-only filter. | Link the individual notice and preserve the procuring entity as published. Give separate instructions for looking up current bids and award notices. |
+| Commission on Audit | On December 21, 2026, the 2025 Palo disaster fund compliance entry and the annual audit index returned HTTP 403. Pages 1 to 3 of the [council's copy](research/transparency-sources.md#audit-reports) identify a broader 2025 municipal audit. | Give directions to the archive. Check the council copy against the original. The review did not reach the separate disaster fund management letter. |
+| DILG Full Disclosure Policy | On December 21, 2026, the [Palo directory and policy overview](research/transparency-sources.md#local-financial-disclosures) pointed to the same portal host. Neither address resolved. | Link to the policy overview until a reviewer confirms a Palo filing and the quarterly filter. |
+| PhilGEPS | PhilGEPS published bid 11436802 on November 6, 2024 and marks it "Awarded". The [December 21, 2026 award review](research/procurement-award-review.md) matched line 1 to award 5478784 in the fourth quarter export for 2024. | Keep the bid and buyer on the site. The team still needs to verify the award. The review found no direct award link or shareable filter for Palo alone. The export does not establish payment. |
 | BetterGov audits explorer | The community Palo dossier cites a COA volume and page. Access to the official COA download remains unconfirmed. | Keep the dossier as a discovery lead. |
 | PlaceCheck | The community zonal index lists Palo PSGC 0803739000 with a 2024 schedule year. The corresponding BIR order and its applicability remain unverified. | Keep the index as a discovery lead. |
 
@@ -91,7 +98,7 @@ entries and nothing from them is published until it reaches the register.
 | Official LGU of Palo website | [http://210.213.142.34/home/?page=home](http://210.213.142.34/home/?page=home) | 1 (unconfirmed by the LGU) | Whether it hosts the current Citizen's Charter, officials, offices, and hotlines; the LGU has not confirmed that this address is official, so record the retrieval date of each document | Reported by the team, 2026-11-06 |
 | `palo-leyte.gov.ph` | [https://www.palo-leyte.gov.ph](https://www.palo-leyte.gov.ph) | 1 (unconfirmed by the LGU) | Listed on Wikipedia as the official site; check whether it is live or replaced by the address above | Did not resolve in an automated check, 2026-11-12; recheck from a normal connection before dropping it; 2026-11-21: did not resolve (curl error 6; no DNS record for the www or apex host, over http or https) |
 | Palo BPLS (iBPLS) | [https://bpbc.ibpls.com/paloleyte/](https://bpbc.ibpls.com/paloleyte/) | 1 (unconfirmed by the LGU) | Which transactions work end to end; see the BPLS caution below | Page identifies as Palo, 2026-11-06 |
-| Sangguniang Bayan of Palo | [https://palosb.com/official_website/](https://palosb.com/official_website/) | 1 | Ordinance texts and COA report downloads; hotlines look like placeholders | Unverified |
+| Sangguniang Bayan of Palo | [https://palosb.com/official_website/](https://palosb.com/official_website/) | 1 for signed municipal records | Confirm who runs the archive. Compare audit copies with the originals and check the apparent placeholder hotlines. | The December 21, 2026 review matched individual scans to provincial copies. The archive publisher remains unconfirmed. |
 | DILG Province of Leyte, Palo profile | [https://sites.google.com/view/dilg-province-of-leyte/lgus/palo](https://sites.google.com/view/dilg-province-of-leyte/lgus/palo) | 3 | No visible update date; cross-check officials and contacts against the LGU site and the Charter | Unverified |
 | PSA 2024 Census of Population | PSA RSSO 08, "Highlights of the 2024 Census of Population (2024 POPCEN) in the Municipality of Palo", special release 25SR0837-137, released 29 December 2025, Table 4 "Total Population by Barangay, Palo, Leyte: 2024" (PDF page 3); [PDF](https://rsso08.psa.gov.ph/system/files/attachment-dir/2024POPCEN_Palo.pdf); [Leyte releases page](https://rsso08.psa.gov.ph/rsso08/leyte/all-releases) | 2 | Reference date 01 July 2024; declared official under Proclamation No. 973 dated 11 July 2025 | Table 4 transcribed into `barangays.yaml`, 2026-11-21; verified by Zyxavy, 2026-11-21; 33 rows sum to 80,291 |
 | Palo Citizen's Charter (PDF) | [http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf](http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf) | 1 | Cover says "2026 (2nd Edition)"; approval date still unconfirmed by the LGU; see [the service inventory](research/citizens-charter-2026-inventory.md) and [Verifying without an LGU reply](#verifying-without-an-lgu-reply) | Downloaded and inventoried, 2026-11-06; accepted as the source for service guides, 2026-11-12 |

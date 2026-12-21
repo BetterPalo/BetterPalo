@@ -1,0 +1,106 @@
+# MSWDO B. The Charter gives one checklist for all destinations.
+id: health-care-and-scholarship-referrals
+related: [aid-to-individuals-in-crisis]
+name: Referrals for health care and scholarships outside Palo
+category: social-welfare
+office: Office of the Municipal Social Welfare & Development Officer
+classification: simple
+transaction_type: G2C – government to the transacting public
+description: The Municipal Social Welfare and Development Office (MSWDO) prepares a social case
+  study report and referral letter for schools, the Philippine Charity Sweepstakes Office,
+  hospitals, PhilHealth or higher centers. A referral does not guarantee funding or admission.
+eligibility: Citizens can request a referral. The service helps disadvantaged people in Palo
+  seek health care or scholarships outside the municipality. The MSWDO assesses eligibility during the interview.
+requirements:
+  - document: Clinical or medical abstract, 1 original and 2 photocopies
+    copies: null
+    form: null
+    where_to_get: Physician
+    conditions: null
+  - document: Certification of family income from the Punong Barangay
+    copies: 1
+    form: original
+    where_to_get: Barangay
+    conditions: If you do not file income tax returns
+  - document: Latest payslip
+    copies: 1
+    form: photocopy
+    where_to_get: Employer
+    conditions: If employed
+  - document: Certification of property holdings
+    copies: 1
+    form: original
+    where_to_get: Office of the Municipal Assessor
+    conditions: null
+  - document: Certification that no business is registered in your name or your family's name
+    copies: 1
+    form: original
+    where_to_get: Office of the Municipal Treasurer
+    conditions: For the National Kidney Institute or Philippine Heart Center
+  - document: Statement of account
+    copies: 1
+    form: photocopy
+    where_to_get: Hospital
+    conditions: If admitted to a private hospital
+  - document: Doctor's recommendation for referral to a higher center
+    copies: 1
+    form: original
+    where_to_get: Physician
+    conditions: null
+  - document: Intake interview to assess eligibility
+    copies: null
+    form: null
+    where_to_get: MSWDO
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Ask the MSWDO for a referral for financial assistance.
+    office_action: Staff collect your details and direct you to the person handling your request.
+    responsible: MSWDO staff
+    max_time: 3 minutes
+  - step: 2
+    applicant_action: Take part in the intake interview.
+    office_action: Staff assess your case and give you a list of requirements.
+    responsible: MSWDO staff
+    max_time: 30 minutes
+  - step: 3
+    applicant_action: Submit the required documents.
+    office_action: Staff collect the documents and start the social case study report and referral letter.
+    responsible: MSWDO staff
+    max_time: 30 minutes
+  - step: 4
+    applicant_action: Wait for the report and referral letter.
+    office_action: Staff prepare the report. The officer reviews, approves and signs the report and referral letter.
+    responsible: MSWDO staff and Municipal Social Welfare and Development Officer
+    max_time: The report takes 3 days. For an unpaid hospital bill, staff prepare it on the day you request it. Review and signing take 10 minutes.
+  - step: 5
+    applicant_action: Receive the social case study report, referral letter and other documents.
+    office_action: Staff record, sort and release the documents.
+    responsible: MSWDO staff
+    max_time: 5 minutes
+fees:
+  - amount: None
+    purpose: MSWDO referral
+    where_to_pay: null
+    conditions: null
+    basis: null
+processing_time: 3 days, 1 hour and 18 minutes
+application_channels: []
+complaint_procedure:
+  Start with the office concerned. If the office cannot resolve your complaint, contact the
+  immediate supervisor, the Municipal Mayor, or the office with jurisdiction. You can submit a
+  complaint form at the Administrative Office or drop a feedback form in a suggestion box in the
+  Municipal Building.
+effective_date: null
+notes: The Charter gives one checklist for all destinations. Ask the MSWDO which documents apply
+  before collecting medical records for a school referral. For an unpaid hospital bill, only the
+  report qualifies for same-day processing.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 200–201, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-11-06
+verified_by: null
+last_verified: null
+status: needs_confirmation

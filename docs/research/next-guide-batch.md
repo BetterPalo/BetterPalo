@@ -47,6 +47,17 @@ the same entry. It counts as one guide and one Charter entry.
 | Senior Citizens A, C | `new-senior-citizen-id-and-booklets`, `social-pension-application` |
 | Treasurer A, B, C | `cedula`, `real-property-tax-payment`, `real-property-tax-clearance` |
 
+## Unpublished guide reviews
+
+The [Civil Registrar review](civil-registrar-review.md),
+[Social Welfare review](social-welfare-review.md) and
+[Municipal Health review](municipal-health-review.md) list the sources,
+drafts and questions for each office. Exclude drafts from both published
+counts. Keep each draft at `needs_confirmation` until another team member
+checks every field against the cited pages under
+[ADR 0017](../decisions/0017-verification-by-data-risk.md).
+A fluent Filipino speaker must review the Filipino text separately under #59.
+
 ## Next candidates for review
 
 Claim an entry in Civil Registrar [#114](https://github.com/BetterPalo/BetterPalo/issues/114), Social Welfare [#117](https://github.com/BetterPalo/BetterPalo/issues/117) or Municipal
