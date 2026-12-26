@@ -96,6 +96,12 @@ center and present them as an office location.
 
 ## Address and coordinate evidence
 
+The [December 26, 2026 location review](map-location-review.md) checked the
+Municipal Budget Office, Leyte Provincial Hospital and Tacuranga Barangay
+Hall. The province places the hospital in Pawing. PhilHealth lists Candahug.
+None of the three locations has a confirmed visitor entrance or coordinates
+for a map pin.
+
 | Place | Evidence | What it establishes | Coordinate status |
 | --- | --- | --- | --- |
 | Palo Municipal Building | [COMELEC 2025 Leyte canvassing venues](https://www.comelec.gov.ph/php-tpls-attachments/2025NLE/2025NLEListOfCanvassers/LEYTE.pdf#page=1) | Palo MBOC venue: “Function Hall, 2nd Floor, Municipal Building, Palo, Leyte.” | No coordinate in source. Does not state the BPLO counter address. |
