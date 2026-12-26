@@ -4,3 +4,4 @@ allowBuilds:
 
 overrides:
   '@emnapi/runtime': 1.11.3
+  'svgo@4.1.0>css-select': 7.0.0
