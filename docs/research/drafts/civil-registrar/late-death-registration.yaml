@@ -1,0 +1,107 @@
+id: late-death-registration
+related:
+  - timely-death-registration
+  - civil-registry-certified-copy
+name: Late Registration of Certificate of Death
+category: civil-registry
+office: Office of the Municipal Civil Registrar
+classification: highly_technical
+transaction_type: G2C – Government to Client
+description: Register a death in Palo, Leyte, more than 30 days after the date of death.
+eligibility: Palo residents and non-residents who died in Palo, Leyte, or within its vicinity.
+requirements:
+  - document: Completed Certificate of Death (4 copies or 1 set)
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Civil Registrar
+    conditions: null
+  - document: Negative result from PSA
+    copies: 1
+    form: original
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Burial Certificate
+    copies: 1
+    form: photocopy
+    where_to_get: Church
+    conditions: null
+  - document: Affidavit of Delayed Registration of Death
+    copies: 2
+    form: original
+    where_to_get: Office of the Municipal Civil Registrar, Public Attorney’s Office, law offices or
+      Hall of Justice
+    conditions: null
+  - document: Barangay Certificate
+    copies: 1
+    form: original
+    where_to_get: Barangay of residence
+    conditions: null
+  - document: Valid ID (TIN, PhilHealth ID, National ID, driver’s license, passport, Pag-IBIG ID,
+      UMID or SSS ID)
+    copies: 1
+    form: photocopy
+    where_to_get: null
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Ask for help getting the Certificate of Death.
+    office_action: Give the informant the form. Ask them to fill it out and get the attending
+      physician's signature.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 5 minutes
+  - step: 2
+    applicant_action: Submit the completed documents.
+    office_action: Receive and verify the documents.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes
+  - step: 3
+    applicant_action: Pay the fees at the Municipal Treasurer's Office.
+    office_action: Issue an order of payment.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 15 minutes
+  - step: 4
+    applicant_action: Submit the official receipt. Get the Health Officer's signature at the Rural
+      Health Unit and the embalmer's signature at the funeral parlor.
+    office_action: Prepare the Certificate of Death and direct the client to the Rural Health Unit
+      and funeral parlor for signatures.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 20 minutes
+  - step: 5
+    applicant_action: Return for the documents after the mandatory 10-day posting period. Confirm
+      the return date with the registrar.
+    office_action: Assign a registry number and send the certificate to the Local Civil Registrar
+      for signature. Give the informant a return date. Release the original and separate the PSA
+      and office copies. Record the certificate in the Registry Book of Death.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 minutes for registration, 11 days for the return step and 2 minutes for release
+fees:
+  - amount: PHP 200.00
+    purpose: Late registration
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+  - amount: PHP 100.00
+    purpose: Endorsement
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+processing_time: 11 days and 46 minutes
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Civil Registrar
+complaint_procedure: Raise your complaint with the office first. If the office cannot resolve
+  it, contact the immediate supervisor, the Municipal Mayor or the office with jurisdiction. You
+  can submit a complaint form at the Administrative Office. For feedback, drop the form in a
+  suggestion box in the Municipal Building.
+effective_date: null
+notes: The Charter lists a total of PHP 300.00. Step 5.2 says to return after 10 days of
+  mandatory posting. The processing time column lists 11 days.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 97–99, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-11-06
+verified_by: null
+last_verified: null
+status: needs_confirmation

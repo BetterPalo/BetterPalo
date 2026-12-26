@@ -1,0 +1,150 @@
+id: first-name-change
+related:
+  - civil-registry-certified-copy
+name: Petition for Change of First Name (R.A. 9048)
+category: civil-registry
+office: Office of the Municipal Civil Registrar
+classification: highly_technical
+transaction_type: G2C – Government to Client
+description: Apply to change the first name on a Certificate of Live Birth.
+eligibility: Parents or document owners with discrepancies in the birth certificate.
+requirements:
+  - document: Birth Certificate
+    copies: 2
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Baptismal Certificate
+    copies: 2
+    form: photocopy
+    where_to_get: Church
+    conditions: null
+  - document: Marriage Contract
+    copies: 2
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: If married
+  - document: Voter’s Affidavit
+    copies: 2
+    form: photocopy
+    where_to_get: Commission on Elections
+    conditions: null
+  - document: Employment records or Affidavit of Non-Employment
+    copies: 2
+    form: photocopy
+    where_to_get: Employer
+    conditions: null
+  - document: Form 137
+    copies: 2
+    form: photocopy
+    where_to_get: School
+    conditions: null
+  - document: Affidavit of Two Disinterested Persons
+    copies: 2
+    form: original
+    where_to_get: Public Attorney’s Office, law offices or Hall of Justice
+    conditions: null
+  - document: Medical Certificate
+    copies: 2
+    form: photocopy
+    where_to_get: Any government hospital
+    conditions: null
+  - document: Medical records or Affidavit of No Medical Record
+    copies: 2
+    form: photocopy
+    where_to_get: Hospital, Public Attorney’s Office, law offices or Hall of Justice
+    conditions: null
+  - document: Police Clearance
+    copies: 2
+    form: photocopy
+    where_to_get: Philippine National Police
+    conditions: null
+  - document: NBI Clearance
+    copies: 2
+    form: photocopy
+    where_to_get: National Bureau of Investigation
+    conditions: null
+  - document: Barangay Clearance
+    copies: 2
+    form: photocopy
+    where_to_get: Barangay
+    conditions: null
+  - document: Publication in a local newspaper
+    copies: null
+    form: null
+    where_to_get: Leyte Samar Daily Express, Sunday Punch
+    conditions: Publish in a newspaper with region-wide circulation for 2 consecutive weeks. Submit
+      an affidavit of publication and copies of the newspaper.
+steps:
+  - step: 1
+    applicant_action: Ask the frontline staff for help.
+    office_action: Explain the service and give the applicant the checklist.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 5 minutes
+  - step: 2
+    applicant_action: Submit the required documents.
+    office_action: Check that the documents are complete and that the record exists in the civil
+      registry database.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 5 minutes
+  - step: 3
+    applicant_action: Request the petition. Pay the filing fee at the Municipal Treasurer's Office.
+    office_action: Direct the applicant to the Municipal Treasurer's Office for payment.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 15 minutes
+  - step: 4
+    applicant_action: Present the official receipt. Publish the petition for 2 consecutive weeks.
+      Submit the affidavit of publication and newspaper copies.
+    office_action: Explain the publication and submission requirements.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 2 consecutive weeks
+  - step: 5
+    applicant_action: Sign the petition.
+    office_action: Process the petition and assign it a number. Ask the applicant to sign it. Give
+      the applicant a phone number to call after 3 months.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 10 days of posting
+  - step: 6
+    applicant_action: Mail the document to the PSA Central Office.
+    office_action: Tell the applicant to follow up after 4 months. Once the Civil Registrar General
+      affirms the petition, the municipal registrar annotates the document. The registrar
+      contacts the applicant and issues a Certificate of Finality with the annotated copy.
+    responsible: PSA Central Office and Office of the Municipal Civil Registrar
+    max_time: 4 weeks in the PSA Legal Division, depending on transaction volume, then 5 minutes for
+      the registrar's action after affirmation
+  - step: 7
+    applicant_action: Claim the approved petition.
+    office_action: Release the approved petition.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 5 minutes
+fees:
+  - amount: PHP 3,000.00
+    purpose: Filing fee
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+  - amount: PHP 3,000.00
+    purpose: Publication
+    where_to_pay: null
+    conditions: null
+    basis: null
+processing_time: 5 months
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Civil Registrar
+complaint_procedure: Raise your complaint with the office first. If the office cannot resolve
+  it, contact the immediate supervisor, the Municipal Mayor or the office with jurisdiction. You
+  can submit a complaint form at the Administrative Office. For feedback, drop the form in a
+  suggestion box in the Municipal Building.
+effective_date: null
+notes: The Charter lists a total of PHP 6,000.00. Step 5 says to follow up after 3 months. Step
+  6 says 4 months. Ask the registrar when to follow up and where to pay for publication.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 104–106, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-11-06
+verified_by: null
+last_verified: null
+status: needs_confirmation

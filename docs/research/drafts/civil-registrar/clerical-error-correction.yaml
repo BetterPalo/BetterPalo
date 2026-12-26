@@ -1,0 +1,121 @@
+id: clerical-error-correction
+related:
+  - civil-registry-certified-copy
+name: Petition for Correction of Clerical Error (R.A. 9048)
+category: civil-registry
+office: Office of the Municipal Civil Registrar
+classification: highly_technical
+transaction_type: G2C – Government to Client
+description: Apply to correct a clerical or typographical error in a civil registration document.
+eligibility: Parents or document owners with discrepancies in a birth, marriage or death certificate.
+requirements:
+  - document: Birth Certificate
+    copies: 2
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: null
+  - document: Baptismal Certificate
+    copies: 2
+    form: photocopy
+    where_to_get: Church
+    conditions: null
+  - document: Marriage Contract
+    copies: 2
+    form: photocopy
+    where_to_get: Philippine Statistics Authority (PSA)
+    conditions: If married
+  - document: Voter’s Certificate
+    copies: 2
+    form: photocopy
+    where_to_get: Commission on Elections
+    conditions: null
+  - document: Employment records or Affidavit of Non-Employment
+    copies: 2
+    form: photocopy
+    where_to_get: Employer
+    conditions: null
+  - document: Form 137
+    copies: 2
+    form: photocopy
+    where_to_get: School
+    conditions: null
+  - document: Affidavit of Two Disinterested Persons
+    copies: 2
+    form: original
+    where_to_get: Public Attorney’s Office, law offices or Hall of Justice
+    conditions: null
+  - document: Police Clearance
+    copies: 2
+    form: photocopy
+    where_to_get: Philippine National Police
+    conditions: null
+  - document: NBI Clearance
+    copies: 2
+    form: photocopy
+    where_to_get: National Bureau of Investigation
+    conditions: null
+  - document: Barangay Clearance
+    copies: 2
+    form: photocopy
+    where_to_get: Barangay Hall
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Ask the frontline staff for help.
+    office_action: Explain the service and give the applicant the checklist.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 5 minutes
+  - step: 2
+    applicant_action: Submit the required documents.
+    office_action: Check that the documents are complete and that the record exists in the civil
+      registry database.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 5 minutes
+  - step: 3
+    applicant_action: Request the petition. Pay the filing fee at the Municipal Treasurer's Office.
+    office_action: Direct the applicant to the Municipal Treasurer's Office for payment.
+    responsible: Office of the Municipal Treasurer (Windows 1 to 4)
+    max_time: 15 minutes
+  - step: 4
+    applicant_action: Present the official receipt and sign the petition.
+    office_action: Process the petition and assign it a number. Ask the applicant to sign it. Give
+      the applicant a phone number to call after 3 months.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 10 days of mandatory posting
+  - step: 5
+    applicant_action: Mail the signed petition and other required documents to the PSA.
+    office_action: Send the petition to the Civil Registrar General for affirmation.
+    responsible: Client
+    max_time: 4 weeks in the PSA Legal Division, depending on transaction volume
+  - step: 6
+    applicant_action: Receive the affirmed petition.
+    office_action: Once the Civil Registrar General affirms the petition, annotate the document.
+      Release the Certificate of Finality with the annotated copy.
+    responsible: Office of the Municipal Civil Registrar
+    max_time: 10 minutes
+fees:
+  - amount: PHP 1,000.00
+    purpose: Filing fee
+    where_to_pay: Office of the Municipal Treasurer
+    conditions: null
+    basis: null
+processing_time: 4 months
+application_channels:
+  - type: walk-in
+    location: Office of the Municipal Civil Registrar
+complaint_procedure: Raise your complaint with the office first. If the office cannot resolve
+  it, contact the immediate supervisor, the Municipal Mayor or the office with jurisdiction. You
+  can submit a complaint form at the Administrative Office. For feedback, drop the form in a
+  suggestion box in the Municipal Building.
+effective_date: null
+notes: The Charter names the employer as the source for employment records or the Affidavit of
+  Non-Employment. If you are unemployed, ask the registrar where to get the affidavit.
+updated: null
+update_note: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+source_pages: 103–104, 255
+edition: Palo Citizen's Charter 2026 (2nd Edition)
+retrieved: 2026-11-06
+verified_by: null
+last_verified: null
+status: needs_confirmation

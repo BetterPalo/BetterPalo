@@ -1,0 +1,90 @@
+id: animal-bite-treatment
+related: []
+name: Provision of Treatment for Rabies/Animal Bites
+category: health
+office: Office of the Municipal Health Officer
+classification: simple
+transaction_type: G2C – government to the transacting public
+description: >
+  The Municipal Health Office assesses and treats animal bites. Staff refer
+  patients who need anti-rabies vaccination to an Animal Bite Treatment Center
+  or hospital.
+eligibility: Residents of Palo, Leyte who have a bite from a dog, cat, rat or other animal.
+requirements:
+  - document: Family folder record
+    copies: null
+    form: null
+    where_to_get: Office of the Municipal Health Officer
+    conditions: null
+steps:
+  - step: 1
+    applicant_action: Ask at the frontline desk about available animal bite services.
+    office_action: Staff explain the services and program requirements.
+    responsible: null
+    max_time: 10 minutes
+  - step: 2
+    applicant_action: Go to triage for the initial assessment.
+    office_action: Staff record vital signs and assess the bite.
+    responsible: Nurse or midwife on duty
+    max_time: 10 minutes
+  - step: 3
+    applicant_action: Register at the frontline desk.
+    office_action: Staff register you and prepare the patient record or family folder.
+    responsible: null
+    max_time: 10 minutes
+  - step: 4
+    applicant_action: See the physician for an evaluation.
+    office_action: The physician examines you, assesses the bite and determines the next steps.
+    responsible: Physician
+    max_time: 10 minutes
+  - step: 5
+    applicant_action: Receive the prescription and instructions.
+    office_action: The physician prescribes necessary medicines and explains wound care and rabies prevention.
+    responsible: Physician
+    max_time: 10 minutes
+  - step: 6
+    applicant_action: If the physician prescribes medicine, go to the Municipal Health Office pharmacy.
+    office_action: Staff dispense medicines if available.
+    responsible: Municipal Health Office pharmacy
+    max_time: 10 minutes
+  - step: 7
+    applicant_action: See the nurse for a tetanus injection if your provider recommends it.
+    office_action: The nurse administers the anti-tetanus injection.
+    responsible: Nurse
+    max_time: 10 minutes
+  - step: 8
+    applicant_action: If staff refer you for anti-rabies vaccination, go to the hospital or Animal Bite Treatment Center.
+    office_action: Staff arrange the referral and provide a referral slip if indicated.
+    responsible: Physician or nurse
+    max_time: 10 minutes
+fees:
+  - amount: None
+    purpose: All eight steps in the municipal service table
+    where_to_pay: null
+    conditions: null
+    basis: null
+processing_time: 1 hour and 20 minutes
+application_channels:
+  - type: walk-in
+    location: Municipal Health Office frontline desk
+notes: >
+  The introduction mentions scratches, while the eligibility row specifies bites.
+  The checklist includes a family folder record. Staff prepare it at registration
+  in step 3. The Charter does not say whether you must bring an existing folder.
+  Steps 1 and 3 give a name without a job title. The total includes steps that
+  only some patients need. The Charter cannot confirm vaccine or medicine supplies.
+  It gives no hours, fees or treatment times for other facilities.
+source_pages: '158–159, 255'
+complaint_procedure: >
+  Start with the office concerned. If the office cannot resolve your complaint,
+  contact the immediate supervisor, the Municipal Mayor or another office with
+  jurisdiction. Get a complaint form at the Administrative Office, fill it out
+  and return it there. Put feedback forms in the Municipal Building suggestion box.
+effective_date: null
+source: http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf
+edition: 2026 (2nd Edition)
+# Team retrieval date from the Charter inventory. Saved copy reviewed 2026-12-21.
+retrieved: 2026-11-06
+verified_by: null
+last_verified: null
+status: needs_confirmation

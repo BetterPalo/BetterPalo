@@ -45,9 +45,36 @@ Units**, then look for **Region VIII / Eastern Visayas → Leyte → Palo** in t
 desired reporting year. The availability of a specific annual report download
 for Palo remains unconfirmed. [COA LGU annual audit index](https://www.coa.gov.ph/reports/annual-audit-reports/aar-local-government-units/)
 
-The Palo council archive also has a year selector for municipal audit
-reports. Treat it as a lead until the archive publisher is verified and its
-downloads can be matched to COA. [Palo council audit archive](https://palosb.com/official_website/Coa/audit_report_palo)
+### Audit records checked on December 21, 2026 for #109
+
+The Commission on Audit entry for [Palo Compliance Audit Report 2025](https://www.coa.gov.ph/wpfd_file/palo-compliance-audit-report-2025/)
+describes a management letter for January 1 through December 31, 2025.
+The letter covers the required allocation for the Local Disaster Risk
+Reduction and Management Fund. It also covers how the investment program,
+financial plan and budget align with the disaster plan. The listing gives
+July 8, 2026 as the creation date and 0.96 MB as the file size.
+
+Open the entry or search the [COA local government compliance
+archive](https://www.coa.gov.ph/reports/compliance-audit-reports/local-government-units/)
+for the exact title. Select **Download** and check the municipality, Leyte
+province, period and audit scope inside the file. The archive, the entry
+and the annual audit index all returned HTTP 403. The review confirmed
+only the indexed description. The file, direct download link and findings remain unverified.
+
+The archive has a separate annual report. In the [Palo council audit
+archive](https://palosb.com/official_website/Coa/audit_report_palo), choose
+**2025** under LGU Palo COA Audit Reports. Select **View/Download**. The row dated
+July 2, 2026 opens a [141-page scanned annual audit report for the
+Municipality of Palo, Province of Leyte, year ended December 31,
+2025](https://palosb.com/official_website/assets/uploads/Audit_Report_Palo/ANNUAL_AUDIT_REPORT_ON_THE_MUNICIPALITY_OF_PALO_PROVINCE_OF_LEYTE_FOR_THE_YEAR_ENDED_DECEMBER_31,2025.pdf).
+The title here follows the archive filename. PDF page 1 is the May 21,
+2026 transmittal from COA Regional Office VIII to the Palo council.
+Page 2 is a blank action plan form. The executive summary on page 3
+describes a municipal financial and compliance audit. The disaster fund
+was one of several subjects. The scan does not establish what the separate
+management letter says. Confirm who runs the archive and compare the scan
+with the Commission on Audit original before citing it as a verified copy.
+See the [council archive review for #108 and #116](council-archive-review.md).
 
 ## Local financial disclosures
 
@@ -61,6 +88,26 @@ readers to the policy overview until a public filing route is confirmed.
 The Palo council archive has a candidate FY 2026 annual budget document,
 Appropriation Ordinance No. 2025-03. Keep it as a source lead until the
 publisher is verified. [Budget ordinance PDF](https://palosb.com/official_website/assets/uploads/Appropriation_Ordinance/APPROPRIATION%20ORDINANCE%20NO%202025-03.pdf)
+
+### Filing search on December 21, 2026 for #109
+
+The [DILG Region XII policy overview](https://sarangani.region12.dilg.gov.ph/program-and-projects/full-disclosure-policy/)
+loaded in Chromium and lists the [default portal page](https://fdpp.dilg.gov.ph/fdpp/default).
+The [DILG Leyte Palo directory](https://sites.google.com/view/dilg-province-of-leyte/lgus/palo)
+links to the [portal homepage](https://fdpp.dilg.gov.ph/). Both portal URLs
+failed with `ERR_NAME_NOT_RESOLVED`. Google Public DNS also returned
+`NXDOMAIN` for the hostname. Neither route reached a filing search.
+
+These search steps still need testing. Follow the portal link on either
+DILG page. Look for the Municipality of Palo in Leyte, Eastern Visayas,
+Region VIII. Select a reporting year, a quarterly document and a quarter
+if available. Compare the issuing local government, title, year and quarter
+in the file with the search result.
+Record which filters work and test the link in a new browser session.
+
+The review confirmed none of those details or a stable filing link.
+The failed lookup gives no evidence about whether Palo filed. Leave the
+portal and budget ordinance out of the guide as filing examples.
 
 ## Procurement notices
 
@@ -76,6 +123,9 @@ Palo-only results URL was not established.
 [Open Opportunities](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/SplashOpenOpportunitiesUI.aspx?ClickFrom=OpenOpp&menuIndex=3),
 [Recent Award Notices](https://notices.philgeps.gov.ph/GEPSNONPILOT/Tender/RecentAwardNoticeUI.aspx?menuIndex=3),
 [PhilGEPS public search help](https://notices.philgeps.gov.ph/GEPS/helppages/public/helppagecontent.htm)
+
+The [procurement award review for #120](procurement-award-review.md)
+explains how to find award 5478784 in the PhilGEPS export.
 
 ## Community references
 
