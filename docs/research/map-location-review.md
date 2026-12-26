@@ -66,11 +66,29 @@ address, visitor route, regular service hours or accessible entrance was
 confirmed. The [location schema](../../src/lib/schemas/location.ts) has no
 barangay hall category. Add a category before entering a hall record.
 
+## Other records checked on December 26, 2026
+
+OpenStreetMap contributors mapped [Tacuranga Barangay Hall](https://www.openstreetmap.org/way/245204185).
+The [Overpass `out center` option](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL)
+returns the midpoint of the building's bounding box. It gives no entrance
+location or measured accuracy. The [Palo Municipal Hall outline](https://www.openstreetmap.org/way/104951146)
+does not locate the Budget Office in the Municipal Annex Building.
+[OpenStreetMap's reuse terms](https://www.openstreetmap.org/copyright)
+require attribution under the Open Database License 1.0.
+
+PhilHealth lists a separate facility, Palo One Stop Health Shop, in Luntad.
+See [row 305 on page 12 of the August 31, 2026 outpatient list](https://www.philhealth.gov.ph/partners/providers/facilities/contracted/specializedoutpatient-contractedlist_083126.pdf#page=12)
+and [row 3066 on page 132 of the November 30, 2026 YAKAP list](https://www.philhealth.gov.ph/partners/providers/facilities/accredited/YAKAP.pdf#page=132).
+Neither entry resolves the Leyte Provincial Hospital address or establishes
+that the health shop occupies the building mapped as
+[Palo Rural Health Unit](https://www.openstreetmap.org/way/104951138).
+
 ## Coordinates and reuse
 
 The 2024 notice identifies an intersection and floor. The hospital
 directories agree only on the municipality, and the hall notice gives
-only the barangay. None supplies coordinates, measured accuracy or
+only the barangay. None of these notices or directories supplies
+coordinates, measured accuracy or
 permission to reuse a point. Leave latitude and longitude unset for all
 three locations.
 
