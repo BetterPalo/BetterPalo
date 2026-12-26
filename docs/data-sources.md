@@ -66,7 +66,7 @@ checks below still have limitations.
 | DILG Full Disclosure Policy | The filing portal did not resolve. The Palo directory listed no filing during the check. | Link the policy overview. A Palo filing and its quarterly filter remain unconfirmed. |
 | PhilGEPS | Palo historical bid notice 11436802, published November 2024. PhilGEPS marks it awarded. The public search has no verified shareable Palo-only filter. | Link the individual notice and preserve the procuring entity as published. Give separate instructions for looking up current bids and award notices. |
 | BetterGov audits explorer | The community Palo dossier cites a COA volume and page. Access to the official COA download remains unconfirmed. | Keep the dossier as a discovery lead. |
-| PlaceCheck | The community zonal index lists Palo PSGC 0803739000 with a 2024 schedule year. The corresponding BIR order and its applicability remain unverified. | Keep the index as a discovery lead. |
+| PlaceCheck | The [December 26, 2026 comparison](research/community-source-checks.md) found that PlaceCheck's classifications and values for Palo, geographic code 0803739000, match the Bureau of Internal Revenue schedule under Department of Finance Order 011-2024. | Check for later orders and confirm which row applies to the parcel. |
 
 | Index | Sample source and coverage | Reuse and review |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ entries and nothing from them is published until it reaches the register.
 | Palo Citizen's Charter (PDF) | [http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf](http://210.213.142.34/home/homepage_data/pdf_chart/20260512/20260512.pdf) | 1 | Cover says "2026 (2nd Edition)"; approval date still unconfirmed by the LGU; see [the service inventory](research/citizens-charter-2026-inventory.md) and [Verifying without an LGU reply](#verifying-without-an-lgu-reply) | Downloaded and inventoried, 2026-11-06; accepted as the source for service guides, 2026-11-12 |
 | Palo Tourism Portal | Project copy of the portal (no public URL recorded) | 5 | Spot names, descriptions, and offers; confirm each with the tourism office. Place types are the team's classification, not the portal's | Ported 2026-11-14; the portal cited no official sources |
 | Citizen's Charter announcement | LGU Facebook page (via Govserv mirror) | 4 / 5 | The linked download goes to a third-party PDFfiller page; do not use it | Rejected as a source |
-| BetterGov audits explorer | [Palo community dossier](https://audits.bettergov.ph/lgu/mun-palo-leyte) | 6 (community) | Compare its findings with the official COA publication before using them | Palo page loaded on 2026-12-09. See [the source check](research/transparency-sources.md#community-references). |
+| BetterGov audits explorer | [Palo community dossier](https://audits.bettergov.ph/lgu/mun-palo-leyte) | 6 (community) | Compare its findings with the official COA publication before using them | The [December 26, 2026 check](research/community-source-checks.md) found the same inventory balance in the dossier and BetterGov's copy of the report. The Commission on Audit page returned HTTP 403. |
 | Scribd upload "PALO-Leyte" | [https://www.scribd.com/document/566303202/PALO-Leyte](https://www.scribd.com/document/566303202/PALO-Leyte) | 5 | Unknown content and date; open it to see whether it is an older Charter edition. Research lead only | Found in web search, 2026-11-12; not opened |
 
 ## Link checks
